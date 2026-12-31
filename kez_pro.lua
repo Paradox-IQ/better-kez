@@ -354,23 +354,23 @@ local localization = qLocalization.new({
 		kez_builtin_kez_warn = "Disable built-in Kez script!",
 		kez_builtin_kez_warn_tip = "Turn off Heroes -> Hero List -> Kez -> Main Settings -> Enable so it does not send conflicting orders.",
 		kez_ks_warn = "Kill Stealer is enabled.",
-		kez_ks_warn_tip = "Kill Stealer may cast or stop attacks during your combo. Disable General -> Kill Stealer -> Enable if conflicts occur.",
+		kez_ks_warn_tip = "Kill Stealer may cast or stop attacks during your combo.\nDisable General -> Kill Stealer -> Enable if conflicts occur.",
 
 		kez_gear_extra = "Style and Debug",
 		kez_play_preset = "Playstyle Preset",
-		kez_play_preset_tip = "Sets combat thresholds. Aggressive also enables dodges, parries, saves and escape options.",
+		kez_play_preset_tip = "Adjusts both ultimates, chase hook and combat thresholds.\nAggressive restores dodges, parries, saves and escapes. Other styles keep those settings.\nExperimental W on Invoker is always your choice.",
 		kez_pp_aggro = "Aggressive (Default)",
 		kez_pp_balanced = "Balanced",
 		kez_pp_safe = "Safe",
 		kez_apply_preset = "Apply Preset",
-		kez_apply_preset_tip = "Applies the selected style. Hotkeys, spending mode and disabled inventory items stay unchanged.",
+		kez_apply_preset_tip = "Aggressive restores dodges, parries, saves and escapes.\nAll styles keep your hotkeys, spending mode and item permissions.",
 		kez_debug_trace = "Debug Combat Trace",
-		kez_debug_trace_tip = "Writes CAST/SKIP decision changes to debug.log. Leave off during normal play.",
+		kez_debug_trace_tip = "Logs combat decisions, defense settings and events, startup and combo summaries to debug.log. Off by default.",
 		kez_manual_pause_ms = "Manual Input Pause",
 		kez_manual_pause_ms_tip = "Pause duration in milliseconds after manual Stop/Hold.",
 
 		kez_combo_key = "Combo Key",
-		kez_combo_key_tip = "Hold to run Auto or the selected slot. Releasing stops new combo orders. Changes to the slot apply on the next press.",
+		kez_combo_key_tip = "Hold to run Auto or the selected slot. Releasing stops new combo orders.\nChanges to the slot apply on the next press.",
 		kez_escape_key = "Tree Escape",
 		kez_escape_key_tip = "Hold to Grappling Claw to the best active tree toward cursor (with fallbacks).",
 
@@ -394,6 +394,7 @@ local localization = qLocalization.new({
 		kez_stack_miss = "Hit not confirmed",
 		kez_stack_late = "Pull window closed",
 		kez_stack_missed = "Camp check missed at :00",
+		kez_stack_checking = "Waiting for your stack count",
 		kez_stack_echo = "Could not line up Echo",
 		kez_stack_claw = "Claw did not reach the camp",
 		kez_stack_boxes = "Clear %d  ·  blocked %d  ·  unseen %d",
@@ -416,7 +417,7 @@ local localization = qLocalization.new({
 		kez_cursor_radius = "Target Search Radius",
 		kez_cursor_radius_tip = "Maximum distance from cursor to acquire a combat target.",
 		kez_combo_slot_active = "Combo Mode",
-		kez_combo_slot_active_tip = "Each new press starts from step 1. Strict order waits for the current step. Changes to the sequence apply on your next press.",
+		kez_combo_slot_active_tip = "Each new press starts from step 1. Strict order waits for the current step.\nChanges to the sequence apply on your next press.",
 		kez_cs_auto = "Auto",
 		kez_cs_1 = "Custom Slot 1",
 		kez_cs_2 = "Custom Slot 2",
@@ -475,11 +476,11 @@ local localization = qLocalization.new({
 		kez_grenade_hp = "Min HP After Blood Grenade",
 		kez_grenade_hp_tip = "Keep at least this much HP after paying 75 HP cost and losing the last grenade bonus.",
 		kez_blink_min_dist = "Blink Min Distance",
-		kez_blink_min_dist_tip = "Normal entry checks the distance to the enemy. Blink behind checks the distance to the landing point, so a nearby enemy can still qualify.",
+		kez_blink_min_dist_tip = "Normal entry checks the distance to the enemy.\nBlink behind checks the distance to the landing point, so a nearby enemy can still qualify.",
 		kez_blink_max_dist = "Blink Max Engage Distance",
 		kez_blink_max_dist_tip = "Maximum range to initiate with Blink.",
 		kez_blink_behind_e = "Blink Behind -> Katana E",
-		kez_blink_behind_e_tip = "With Shard, try to interrupt a channel, finish a target, heal or use expiring bleed. Check range, facing and protection again on landing.",
+		kez_blink_behind_e_tip = "With Shard, blink behind for interrupts, kills, healing or expiring bleed.\nAlso applies to Blink immediately followed by Katana E in a slot. Recheck facing and range on landing.",
 		kez_mom_safe = "Safe Mask of Madness",
 		kez_mom_safe_tip = "Wait until key spells are on cooldown before casting Mask of Madness.",
 
@@ -496,11 +497,13 @@ local localization = qLocalization.new({
 		kez_linken_items_tip = "Drag to set priority. Urn, Vessel and Essence Distiller never pop Linken.",
 
 		kez_combo_abilities = "Combo Abilities",
-		kez_combo_abilities_tip = "Auto permissions. Katana R also permits dodging with Raptor. To parry in Auto, enable Sai E and Attack Parry. Manual slots and Escape have separate controls.",
+		kez_manual_echo_cursor = "Manual Katana Q to cursor",
+		kez_manual_echo_cursor_tip = "Use your normal Echo Slash key. Kez turns towards the cursor with a short step.\nStop or another order cancels the turn. Queued casts or unsafe steps keep normal aim.\nDisable the same option in the original Kez script.",
+		kez_combo_abilities_tip = "Auto permissions. Katana R also permits dodging with Raptor. To parry in Auto,\nenable Sai E and Attack Parry. Manual slots and Escape have separate controls.",
 		kez_aghs_cycle = "Aghs 3s Cycle",
-		kez_aghs_cycle_tip = "After switching weapons, checks the Scepter window before spending a paired cooldown. Strict slots keep their step order.",
+		kez_aghs_cycle_tip = "After switching weapons, checks the Scepter window before spending a paired cooldown.\nStrict slots keep their step order.",
 		kez_first_stance = "First Move Stance",
-		kez_first_stance_tip = "Preferred opening discipline in Auto combo (urgent executes, interrupts and saves always take priority).",
+		kez_first_stance_tip = "Auto accounts for escape spells, distance and attack speed. A chosen stance takes priority\nover preserving a paired cooldown. Urgent kills, interrupts and saves can go first.",
 		kez_spend = "Auto combo spending",
 		kez_spend_tip = "Aggressive uses the usual opening.\nAdaptive checks up to two attacks, Toss, Toss plus a hit, or one Echo Slash.\nEconomy also considers a third hit on an immobilized target.\nCustom slots keep their order.",
 		kez_spend_fast = "Aggressive",
@@ -531,7 +534,7 @@ local localization = qLocalization.new({
 		kez_katana_shard_heal_hp = "Shard: Heal Below HP",
 		kez_katana_shard_heal_hp_tip = "With Shard, burst bleed stacks to lifesteal when HP drops below this threshold.",
 		kez_raptor_mode = "Raptor Dance",
-		kez_raptor_mode_tip = "Check where enemies will be at each strike, including when control expires. Save R for a reliable kill, a real fight or meaningful healing.",
+		kez_raptor_mode_tip = "Check where enemies will be at each strike, including when control expires.\nCompares a full Dance and follow-up with attacks, enemy saves and useful healing.",
 		kez_gear_raptor = "Raptor Settings",
 		kez_rm_smart = "Smart",
 		kez_rm_always = "Always in Combo",
@@ -541,7 +544,7 @@ local localization = qLocalization.new({
 		kez_raptor_heal_hp = "Raptor: Heal Below HP",
 		kez_raptor_heal_hp_tip = "Allow Raptor Dance lifesteal when HP is below this percentage (real heroes only).",
 		kez_ravens_veil_mode = "Raven's Veil",
-		kez_ravens_veil_mode_tip = "Smart weighs a mark against quick attacks, available mana, enemy responses and nearby fighters. A passive bystander does not justify R.",
+		kez_ravens_veil_mode_tip = "Smart weighs a mark against quick attacks, available mana,\nenemy responses and nearby fighters. A passive bystander does not justify R.",
 		kez_gear_veil = "Veil Settings",
 		kez_vm_smart = "Smart",
 		kez_vm_always = "Always in Combo",
@@ -552,30 +555,34 @@ local localization = qLocalization.new({
 		kez_claw_save_for_chase_tip = "Save Claw at close range against a rooted or stunned enemy, or when a nearby support can push the target away.",
 
 		kez_auto_dodge = "Auto-Dodge",
-		kez_auto_dodge_tip = "Checks when each threat will land. Gives timed Claw a chance against Tornado, and keeps expensive saves for threats that will still connect.",
+		kez_auto_dodge_tip = "Checks travel time and the landing area. Prefers a safe step or a basic spell.\nDiagonal Q and the experimental W on Invoker have separate switches.",
 		kez_gear_dodge = "Auto-Dodge Settings",
 		kez_dodge_special = "Supernova and Wheel",
-		kez_dodge_special_tip = "Needs a visible Phoenix egg and a reliable timer. Turn away from the Wheel. If blocked, Claw can reach a tree when enabled.",
+		kez_dodge_special_tip = "Needs a visible Phoenix egg and a reliable timer. Turn away from the Wheel. If blocked,\nClaw can reach a tree when enabled.",
 		kez_dodge_return = "Glimpse and X",
-		kez_dodge_return_tip = "Time Katana W to a safe tree or Q around the Glimpse return. Movement clicks are considered. Damage can still apply. An early X can be too fast.",
-		kez_dodge_tornado = "Claw vs Tornado",
-		kez_dodge_tornado_tip = "Try Katana W on Invoker before walking. Claw must latch during the lift and land safely. Damage still applies. With Q enabled, Kez can turn to dash diagonally.",
+		kez_dodge_return_tip = "Time Katana W to a safe tree or Q around the Glimpse return. Movement clicks are considered.\nDamage can still apply. An early X can be too fast.",
+		kez_dodge_return_tree = "Claw to a tree vs Glimpse",
+		kez_dodge_return_tree_tip = "Aim W at a tree so the pull starts after the return. If the timing or landing is unsafe, check Q instead.",
+		kez_dodge_tornado = "Diagonal Q vs Tornado",
+		kez_dodge_tornado_tip = "After checking a sidestep, allow a turn for a diagonal Echo Slash. Requires Q dodges.",
+		kez_dodge_tornado_claw = "W on Invoker (experimental)",
+		kez_dodge_tornado_claw_tip = "Try W on Invoker only when walking and a safe Q are unavailable.\nA hit may still lift and damage Kez. Off by default.",
 		kez_dodge_use_raptor = "Dodge with Raptor Dance",
-		kez_dodge_use_raptor_tip = "Also enable Katana R in Combo Abilities. The 0.2 s protection is at the start. Low HP saves have a separate switch.",
+		kez_dodge_use_raptor_tip = "Also enable Katana R in Combo Abilities. The 0.2 s protection is at the start.\nLow HP saves have a separate switch.",
 		kez_dodge_use_veil = "Dodge with Raven's Veil",
 		kez_dodge_use_veil_tip = "Disjoints targeted spell projectiles with Raven's Veil.",
 		kez_dodge_echo = "Side dash with Q",
-		kez_dodge_echo_tip = "Dash off the line or out of the area if there is time. Against Tornado, Kez may turn towards Invoker at an angle. Checks the exit and reflected damage.",
+		kez_dodge_echo_tip = "Dash off the line or out of the area if there is time. Against Tornado,\nKez may turn towards Invoker at an angle. Checks the exit and reflected damage.",
 		kez_dodge_use_claw_tree = "Dodge with Claw to Tree",
-		kez_dodge_use_claw_tree_tip = "Only grab a tree if the pull can clear the danger or restore your position after Glimpse. Checks flight, pull time and the landing.",
+		kez_dodge_use_claw_tree_tip = "Only grab a tree if the pull can clear a projectile or an area. Glimpse has its own switch.",
 		kez_dodge_use_items = "Dodge with Items",
 		kez_dodge_use_items_tip = "Allows Blink, Flicker, Manta, Eul, Wind Waker, BKB and Minotaur Horn for dodging.",
 
 		kez_auto_parry = "Attack Parry (E)",
-		kez_auto_parry_tip = "Faces incoming hero attacks, including damaging attack effects. While using Auto, E on the Sai row must also be enabled.",
+		kez_auto_parry_tip = "Faces incoming hero attacks, including damaging attack effects. While using Auto,\nE on the Sai row must also be enabled.",
 		kez_gear_parry = "Parry Settings",
 		kez_parry_mode = "Parry Trigger",
-		kez_parry_mode_tip = "Dangerous Only covers crits, empowered and lethal hits. Both selective modes watch for an attack that fills the Madness meter.",
+		kez_parry_mode_tip = "Dangerous Only covers crits, empowered and lethal hits. Both selective modes watch for an\nattack that fills the Madness meter.",
 		kez_pm_danger = "Dangerous Only",
 		kez_pm_heavy = "Dangerous + Heavy",
 		kez_pm_all = "All Hero Hits",
@@ -599,14 +606,14 @@ local localization = qLocalization.new({
 		kez_save_hp_pct = "Auto-Save Below, % HP",
 		kez_save_hp_pct_tip = "Health percentage threshold for automatic survival reactions.",
 		kez_save_use_raptor = "Save with Raptor Dance",
-		kez_save_use_raptor_tip = "At low HP, use Katana R to heal off nearby heroes or remove a dispellable effect. This works independently of the dodge switch.",
+		kez_save_use_raptor_tip = "At low HP, use Katana R to heal off nearby heroes or remove a dispellable effect.\nThis works independently of the dodge switch.",
 		kez_save_use_veil = "Save with Raven's Veil",
 		kez_save_use_veil_tip = "Allow Raven's Veil dispel and invisibility to escape lethal danger.",
 		kez_save_use_items = "Save with Items",
-		kez_save_use_items_tip = "Allow Satanic, BKB, Minotaur Horn, Manta, Eul, Wind Waker and Flicker as auto-saves. Disabled inventory items stay disabled.",
+		kez_save_use_items_tip = "Allow Satanic, BKB, Minotaur Horn, Manta, Eul, Wind Waker and Flicker as auto-saves.\nDisabled inventory items stay disabled.",
 
 		kez_bkb_smart = "Smart BKB Timing",
-		kez_bkb_smart_tip = "Conserves BKB against isolated disabled enemies. In a safe duel, Adaptive and Economy can prefer Disperser or Manta against removable silence or root.",
+		kez_bkb_smart_tip = "Conserves BKB against isolated disabled enemies. In a safe duel,\nAdaptive and Economy can prefer Disperser or Manta against removable silence or root.",
 		kez_bm_safe = "Blade Mail Guard",
 		kez_bm_safe_tip = "Checks return damage from Blade Mail and active Spiked Carapace. Checks when Blade Mail, BKB and Satanic expire.",
 		kez_rupture_safe = "Rupture / Coil Guard",
@@ -626,24 +633,26 @@ local localization = qLocalization.new({
 		kez_escape_fallback_tip = "If no tree is usable, try available alternatives. Root blocks Blink, Echo and Flicker. Veil may still be possible.",
 
 		kez_builder_toggle = "Open / Close Combo Builder",
-		kez_builder_toggle_tip = "Drag the title to move the window. Drag a step to reorder, right-click to remove. Tabs select the slot to edit. The underline marks the combat mode. Edits take effect on the next press.",
+		kez_builder_toggle_tip = "Drag the title to move the window. Drag a step to reorder, right-click to remove.\nTabs select the slot to edit. The underline marks the combat mode.\nEdits take effect on the next press.",
 		kez_builder_scale = "Builder HUD Scale",
 		kez_builder_scale_tip = "Visual scale percentage for the Combo Builder window.",
 		kez_builder_preset = "Pro Combo Preset",
-		kez_builder_preset_tip = "Choose a starting sequence. Check the destination slot on the load button before applying.",
+		kez_builder_preset_tip = "Q then W opens in range. W then Q closes a gap. Both Katana presets leave R to Auto.\nThe load button shows which slot will change.",
 		kez_bp_aghs = "Aghs Full Burst",
 		kez_bp_silence = "Fast Silence Gank",
 		kez_bp_bleed = "Melee Bleed Shred",
 		kez_bp_double_ult = "Double Ult Teamfight",
+		kez_bp_qw = "No Aghs · Katana Q then W",
+		kez_bp_wq = "No Aghs · Katana W then Q",
 		kez_builder_apply_preset = "Load Preset to Slot",
-		kez_builder_apply_preset_tip = "Replaces the slot shown on the button. With the editor closed, this is the selected combo slot. Auto uses the last custom slot.",
+		kez_builder_apply_preset_tip = "Replaces the slot shown on the button. With the editor closed,\nthis is the selected combo slot. Auto uses the last custom slot.",
 		kez_builder_apply_to = "Load into slot %d",
 		kez_builder_undo = "Undo preset",
 		kez_builder_undo_slot = "Restore slot %d",
 		kez_builder_undo_tip = "Undo the last preset replacement. Other slots and keybinds stay as they are.",
 		kez_builder_restored = "Restored slot %d.",
 		kez_cfg_preset = "Selected Config",
-		kez_cfg_preset_tip = "Load applies the selected settings. Save updates the selected name. Type a new name to save a copy. Binds stay local.",
+		kez_cfg_preset_tip = "Load applies the selected settings. Save updates the selected name.\nType a new name to save a copy. Binds stay local.",
 		kez_cfg_std = "Standard",
 		kez_cfg_load = "Load Config",
 		kez_cfg_name = "Config Name",
@@ -690,11 +699,33 @@ local localization = qLocalization.new({
 		kez_hs_cls = "Classic",
 		kez_hs_glow = "Glow",
 		kez_hs_arc = "Arcane",
-		kez_hud_drag_mode = "Panel Drag Mode",
-		kez_hud_drag_mode_tip = "Prevents accidental dragging of HUD panels in combat.",
+		kez_hud_drag_mode = "Cooldown Panel Drag",
+		kez_hud_drag_mode_tip = "Applies to cooldowns. Drag the quick panel and combo editor by their headers.",
 		kez_hd_lock = "Locked",
 		kez_hd_ctrl = "Ctrl + Drag",
 		kez_hd_free = "Always Drag",
+		kez_quick_panel = "Quick Combo Panel",
+		kez_quick_panel_tip = "Click the header to expand or collapse. Drag to move.\nChoose Auto or slot 1-4 here. Editor tabs only select what to edit.",
+		kez_quick_drag = "Click to expand · Drag to move",
+		kez_quick_fold = "Click to collapse · Drag to move",
+		kez_quick_auto = "AUTO",
+		kez_quick_slot = "Slot %d",
+		kez_quick_mode = "Start with %s on the next press",
+		kez_quick_tabs = "Edit only · Select combat mode on the quick panel",
+		kez_quick_edit = "Edit %s",
+		kez_quick_close = "Close editor",
+		kez_quick_agh = "%d · Needs Aghs",
+		kez_quick_empty = "%d · Empty",
+		kez_quick_empty_tip = "Add steps in the editor or select Auto",
+		kez_quick_warn = "Two ults need Aghs · Try Auto or a Katana preset",
+		kez_quick_skills = "Auto abilities",
+		kez_quick_katana = "Katana",
+		kez_quick_sai = "Sai",
+		kez_quick_wait = "Waiting for saved slots",
+		kez_hud_distiller_on = "Offense on · Ally heal on",
+		kez_hud_distiller_heal = "HEAL",
+		kez_hud_distiller_off = "Offense off · Ally heal on",
+		kez_hud_distiller_solo = "Offense only · Ally heal off",
 		kez_draw_hud_panel = "Off-Stance CDs Panel",
 		kez_draw_hud_panel_tip = "Use the gear to choose which off-stance abilities and Aghanim's timer to show. The strip hides when empty.",
 		kez_gear_alt_cd = "Show on the panel",
@@ -703,7 +734,7 @@ local localization = qLocalization.new({
 		kez_alt_cd_e = "E · Katana / Parry",
 		kez_alt_cd_r = "R · Ultimates",
 		kez_alt_cd_aghs = "Aghanim's window",
-		kez_alt_cd_aghs_tip = "Show the time left to keep the paired ability ready after switching weapons. Works even with all four ability icons hidden.",
+		kez_alt_cd_aghs_tip = "Show the time left to keep the paired ability ready after switching weapons.\nWorks even with all four ability icons hidden.",
 		kez_alt_cd_mode = "Off-Stance Display",
 		kez_alt_cd_mode_tip = "Show hidden stance abilities only while on cooldown, or always.",
 		kez_ac_cd = "Only on CD",
@@ -717,7 +748,7 @@ local localization = qLocalization.new({
 		kez_draw_tree_preview_tip = "Highlights the selected Grappling Claw escape tree.",
 
 		kez_inv_badges = "Inventory ON/OFF Badges",
-		kez_inv_badges_tip = "Click to allow automatic use, including saves, dodges and escape where supported. POP means Linken only. Alt passes clicks through. Item and neutral switches still apply.",
+		kez_inv_badges_tip = "Click to allow automatic use, including saves, dodges and escape where supported.\nPOP means Linken only. Alt passes clicks through. Item and neutral switches still apply.",
 		kez_inv_badge_ctrl = "Require Ctrl + LMB",
 		kez_inv_badge_ctrl_tip = "When on, hold Ctrl to toggle inventory badges.",
 
@@ -725,10 +756,6 @@ local localization = qLocalization.new({
 		kez_badge_off = "OFF",
 		kez_badge_pop = "POP",
 		kez_hud_aghs = "AGHS %.1fs",
-		kez_hud_kill = "EXECUTE!",
-		kez_hud_parry_on = "PARRY",
-		kez_hud_dodge = "DODGE",
-		kez_hud_ready = "Ready",
 		kez_hud_items_off = "Items disabled",
 		kez_hud_neutral_off = "Neutrals disabled",
 		kez_hud_shield_off = "Linken breaker off",
@@ -765,6 +792,7 @@ local localization = qLocalization.new({
 		kez_bld_block_disarmed = "Disarmed",
 		kez_bld_block_immune = "Target protected",
 		kez_bld_block_path = "Unsafe approach",
+		kez_bld_block_back = "No safe Blink + E from behind",
 		kez_bld_block_muted = "Items muted",
 		kez_bld_auto_tab = "Auto",
 		kez_bld_auto_hint = "Select abilities",
@@ -851,8 +879,6 @@ local localization = qLocalization.new({
 		kez_upd_toast_latest = "[Kez Pro] Already on the latest version (%s)",
 		kez_upd_toast_local = "[Kez Pro] Local build %s - update check unavailable",
 		kez_upd_toast_dup_found = "[Kez Pro] Found %d duplicate file(s) in scripts/. Remove extra copies manually.",
-		kez_upd_toast_dedup = "[Kez Pro] Removed %d duplicate copy(ies), kept %s.",
-		kez_upd_toast_dedup_lock = "[Kez Pro] Found %d locked duplicate file(s) in scripts/.",
 
 		kez_nt_ash = "Self armor & slow aura in melee fights.",
 		kez_nt_kobold = "Bonus movement speed burst for chase or escape.",
@@ -890,30 +916,30 @@ local localization = qLocalization.new({
 		kez_builtin_kez_warn = "Отключи встроенный Kez!",
 		kez_builtin_kez_warn_tip = "Выключи Heroes -> Hero List -> Kez -> Main Settings -> Enable, чтобы скрипты не спорили за приказы.",
 		kez_ks_warn = "Включён Kill Stealer",
-		kez_ks_warn_tip = "Kill Stealer может отдавать касты или стопы во время комбо. При конфликте выключи General -> Kill Stealer -> Enable.",
+		kez_ks_warn_tip = "Kill Stealer может отдавать касты или стопы во время комбо.\nПри конфликте выключи General -> Kill Stealer -> Enable.",
 
 		kez_gear_extra = "Стиль и отладка",
 		kez_play_preset = "Пресет стиля",
-		kez_play_preset_tip = "Меняет боевые пороги. Агрессивный стиль также включает додж, парирование, сейвы и приёмы отхода.",
+		kez_play_preset_tip = "Меняет обе ульты, крюк для погони и боевые пороги.\nАгрессивный включает додж, парирование, сейвы и отход. Остальные стили сохраняют эти настройки.\nЭкспериментальный W в Инвокера включается отдельно.",
 		kez_pp_aggro = "Агрессивный (по умолчанию)",
 		kez_pp_balanced = "Сбалансированный",
 		kez_pp_safe = "Осторожный",
 		kez_apply_preset = "Применить пресет",
-		kez_apply_preset_tip = "Применяет настройки стиля. Сохраняет бинды, режим расхода и запреты на предметы.",
+		kez_apply_preset_tip = "Агрессивный стиль включает додж, парирование, сейвы и отход.\nВсе стили сохраняют бинды, режим расхода и запреты на предметы.",
 		kez_debug_trace = "Трассировка боя (Debug)",
-		kez_debug_trace_tip = "Записывает причины применения и пропуска в debug.log при смене решения. Для обычной игры можно выключить.",
+		kez_debug_trace_tip = "Пишет в debug.log решения в бою, настройки и события защиты, загрузку скрипта и итоги комбо.\nПо умолчанию выключено.",
 		kez_manual_pause_ms = "Пауза после ручного стопа",
 		kez_manual_pause_ms_tip = "Пауза в миллисекундах после ручного Stop / Hold.",
 
 		kez_combo_key = "Клавиша комбо",
-		kez_combo_key_tip = "Пока клавиша зажата, работает \"Авто\" или выбранный слот. После отпускания новые команды комбо прекратятся. Изменения слота вступят в силу при следующем нажатии.",
+		kez_combo_key_tip = "Пока клавиша зажата, работает \"Авто\" или выбранный слот.\nПосле отпускания новые команды комбо прекратятся. Изменения слота\nвступят в силу при следующем нажатии.",
 		kez_escape_key = "Побег к дереву",
 		kez_escape_key_tip = "Ищет дерево в сторону курсора и притягивается к нему крюком. Запасные способы выхода включаются отдельно.",
 
 		kez_bind_combo_name = "Kez Pro: Комбо",
 		kez_bind_escape_name = "Kez Pro: Побег к дереву",
 		kez_stack_key = "Тройной стак",
-		kez_stack_key_tip = "Если HUD включён, нажми до :43 для отметки на миникарте.\nВстань там с катаной и готовыми Q и W. Зажми заново с :43 по :47. Отпусти для отмены. На выходе возможна смена стойки.",
+		kez_stack_key_tip = "Если HUD включён, нажми до :43 для отметки на миникарте.\nВстань там с катаной и готовыми Q и W. Зажми заново с :43 по :47.\nОтпусти для отмены. На выходе возможна смена стойки.",
 		kez_bind_stack_name = "Kez Pro: Тройной стак",
 		kez_stack_start = "Начни у лагеря в :43-:47",
 		kez_stack_approach = "Подойди к крипам первого лагеря",
@@ -930,6 +956,7 @@ local localization = qLocalization.new({
 		kez_stack_miss = "Удар не подтверждён",
 		kez_stack_late = "Время отвода прошло",
 		kez_stack_missed = "Не удалось проверить лагеря к :00",
+		kez_stack_checking = "Жду подтверждения стака в статистике",
 		kez_stack_echo = "Эхо не прошло по лагерю",
 		kez_stack_claw = "Не получилось зацепиться",
 		kez_stack_boxes = "Свободно %d  ·  занято %d  ·  не видно %d",
@@ -952,7 +979,7 @@ local localization = qLocalization.new({
 		kez_cursor_radius = "Радиус поиска цели",
 		kez_cursor_radius_tip = "Максимальная дистанция от курсора для захвата цели.",
 		kez_combo_slot_active = "Режим комбо",
-		kez_combo_slot_active_tip = "Новое нажатие начинает связку сначала. Строгий порядок ждёт готовности шага. Изменения связки вступают в силу со следующего нажатия.",
+		kez_combo_slot_active_tip = "Новое нажатие начинает связку сначала. Строгий порядок ждёт готовности шага.\nИзменения связки вступают в силу со следующего нажатия.",
 		kez_cs_auto = "Авто",
 		kez_cs_1 = "Свой слот 1",
 		kez_cs_2 = "Свой слот 2",
@@ -1011,11 +1038,11 @@ local localization = qLocalization.new({
 		kez_grenade_hp = "Мин. HP после гранаты",
 		kez_grenade_hp_tip = "Сохранять минимум столько HP после цены 75 HP и потери бонуса последней гранаты.",
 		kez_blink_min_dist = "Мин. дистанция Blink",
-		kez_blink_min_dist_tip = "При обычном входе проверяется расстояние до врага. Для захода за спину учитывается длина прыжка до точки за врагом, даже если сам враг ближе.",
+		kez_blink_min_dist_tip = "При обычном входе проверяется расстояние до врага. Для захода за спину учитывается длина\nпрыжка до точки за врагом, даже если сам враг ближе.",
 		kez_blink_max_dist = "Макс. дистанция Blink",
 		kez_blink_max_dist_tip = "Максимальная дистанция входа через Blink.",
 		kez_blink_behind_e = "Blink за спину -> Katana E",
-		kez_blink_behind_e_tip = "С Шардом заходит за спину для срыва каста, добивания, отхила или взрыва спадающих стаков. После прыжка ещё раз проверяет дальность, разворот и защиту врага.",
+		kez_blink_behind_e_tip = "С Шардом заходит за спину для срыва каста, добивания, отхила или взрыва стаков.\nРаботает и в слоте для Blink сразу перед E катаны. После прыжка снова проверяет угол и дальность.",
 		kez_mom_safe = "Безопасный Mask of Madness",
 		kez_mom_safe_tip = "Ждёт КД ключевых скиллов, чтобы MoM не заткнул собственное комбо.",
 
@@ -1032,11 +1059,13 @@ local localization = qLocalization.new({
 		kez_linken_items_tip = "Перетащи для смены порядка. Urn, Vessel и Essence Distiller не сбивают Линку.",
 
 		kez_combo_abilities = "Способности в комбо",
-		kez_combo_abilities_tip = "Разрешения для \"Авто\". R катаны также разрешает додж ультой. Для E в саях включи \"Парирование\" в защите. У побега и ручных слотов свои настройки.",
+		kez_manual_echo_cursor = "Ручной Q катаны по курсору",
+		kez_manual_echo_cursor_tip = "Обычная клавиша Echo Slash. Кез делает короткий шаг к курсору в момент нажатия.\nСтоп или другой приказ отменяет доворот. С Shift или при опасном шаге Q работает как в игре.\nВыключи такую же опцию в оригинальном скрипте Кеза.",
+		kez_combo_abilities_tip = "Разрешения для \"Авто\". R катаны также разрешает додж ультой.\nДля E в саях включи \"Парирование\" в защите. У побега и ручных слотов свои настройки.",
 		kez_aghs_cycle = "Цикл Аганима (3с)",
-		kez_aghs_cycle_tip = "После смены стойки проверяет, можно ли нажать скилл без общего КД. В строгом слоте порядок сохраняется, даже если придётся подождать.",
+		kez_aghs_cycle_tip = "После смены стойки проверяет, можно ли нажать скилл без общего КД.\nВ строгом слоте порядок сохраняется, даже если придётся подождать.",
 		kez_first_stance = "Стойка первого хода",
-		kez_first_stance_tip = "Предпочтительная стартовая стойка в \"Авто\" (срочное добивание, сбитие ТП и сейв всегда важнее).",
+		kez_first_stance_tip = "Авто учитывает эскейпы, дистанцию и скорость атаки. Выбор стойки важнее сохранения парного КД.\nСрочное добивание, сбитие ТП и сейв могут сработать раньше.",
 		kez_spend = "Расход в \"Авто\"",
 		kez_spend_tip = "Агрессивный открывает бой обычным комбо.\nАдаптивный проверяет до двух ударов, сайленс с ударом или без него и первый удар Q.\nЭкономный допускает третий удар по обездвиженной цели.\nПорядок в слотах сохраняется.",
 		kez_spend_fast = "Агрессивный",
@@ -1063,11 +1092,11 @@ local localization = qLocalization.new({
 		kez_katana_execute_tip = "Жмёт E для добивания стаками, сбития ТП с Шардом в спину или перед спадением стаков.",
 		kez_gear_katana = "Настройки Katana E",
 		kez_katana_min_stacks = "E катаны · мин. урон",
-		kez_katana_min_stacks_tip = "Сколько урона должно накопиться в кровотечении, чтобы нажать E перед его окончанием. Для добивания действует отдельный расчёт.",
+		kez_katana_min_stacks_tip = "Сколько урона должно накопиться в кровотечении, чтобы нажать E перед его окончанием.\nДля добивания действует отдельный расчёт.",
 		kez_katana_shard_heal_hp = "Шард: хил HP",
 		kez_katana_shard_heal_hp_tip = "С Шардом взрывает стаки ради вампиризма при HP ниже порога.",
 		kez_raptor_mode = "Raptor Dance",
-		kez_raptor_mode_tip = "Оценивает, где будет враг к каждому удару и когда закончится контроль. Бережёт ульт для добивания, драки с несколькими врагами или заметного отхила.",
+		kez_raptor_mode_tip = "Оценивает, где будет враг к каждому удару и когда закончится контроль.\nСравнивает серию и добивание с обычными ударами. Учитывает сейвы, отхил и число бойцов.",
 		kez_gear_raptor = "Настройки Raptor Dance",
 		kez_rm_smart = "Умный",
 		kez_rm_always = "Всегда в комбо",
@@ -1077,7 +1106,7 @@ local localization = qLocalization.new({
 		kez_raptor_heal_hp = "Raptor: хил HP",
 		kez_raptor_heal_hp_tip = "При таком HP или ниже разрешает R катаны ради отхила. Нужен хотя бы один настоящий герой в зоне удара.",
 		kez_ravens_veil_mode = "Raven's Veil",
-		kez_ravens_veil_mode_tip = "Проверяет, успеешь ли добить с руки, хватит ли маны на продолжение и кто ещё вступил в драку. Вторая цель без метки сама по себе не повод жать R.",
+		kez_ravens_veil_mode_tip = "Проверяет добивание с руки, ману, сейвы и участие других врагов в драке.\nПротив БКБ нужен доступный удар по метке. Сайленс не подойдёт.",
 		kez_gear_veil = "Настройки Raven's Veil",
 		kez_vm_smart = "Умный",
 		kez_vm_always = "Всегда в комбо",
@@ -1088,22 +1117,26 @@ local localization = qLocalization.new({
 		kez_claw_save_for_chase_tip = "Вплотную к цели бережёт крюк, если враг в стане или корнях либо рядом есть саппорт, который может оттолкнуть цель.",
 
 		kez_auto_dodge = "Авто-додж",
-		kez_auto_dodge_tip = "Учитывает движение и время до попадания. Против Торнадо сначала ищет момент для крюка. Если хватает Q или W, бережёт ульт и предметы.",
+		kez_auto_dodge_tip = "Проверяет время до попадания и место выхода. Если хватает шага, Q или W, бережёт ульт и предметы.\nДля Торнадо отдельно настраиваются Q наискосок и экспериментальный W в Инвокера.",
 		kez_gear_dodge = "Настройки авто-доджа",
 		kez_dodge_special = "Яйцо и колесо",
-		kez_dodge_special_tip = "Ждёт взрыва видимого яйца Феникса по таймеру. От колеса Кез отворачивается. Если путь закрыт, может зацепиться за дерево при включённом додже крюком.",
+		kez_dodge_special_tip = "Ждёт взрыва видимого яйца Феникса по таймеру. От колеса Кез отворачивается.\nЕсли путь закрыт, может зацепиться за дерево при включённом додже крюком.",
 		kez_dodge_return = "Глимпс и крест Кункки",
-		kez_dodge_return_tip = "От Глимпса Кез пробует W в безопасное дерево или Q в момент возврата. Учитывает твои клики на движение. Урон остаётся. На ранний возврат Кункки можно не успеть.",
-		kez_dodge_tornado = "Крюк против Торнадо",
-		kez_dodge_tornado_tip = "Сначала пробует W в Инвокера. Крюк должен зацепиться во время подъёма, а влёт быть безопасным. Урон остаётся. Если включён Q, Кез может развернуться для рывка наискосок.",
+		kez_dodge_return_tip = "От Глимпса Кез пробует W в безопасное дерево или Q в момент возврата.\nУчитывает твои клики на движение. Урон остаётся. На ранний возврат Кункки можно не успеть.",
+		kez_dodge_return_tree = "W в дерево от Глимпса",
+		kez_dodge_return_tree_tip = "Кез зацепится за дерево так, чтобы подтянуться после возврата.\nЕсли нет безопасного дерева или не хватает времени, проверит Q.",
+		kez_dodge_tornado = "Q наискосок от Торнадо",
+		kez_dodge_tornado_tip = "Если шагом не выйти, разрешить разворот перед рывком. Требуется включить додж через Q.",
+		kez_dodge_tornado_claw = "W в Инвокера (эксперимент)",
+		kez_dodge_tornado_claw_tip = "Пробовать крюк в Инвокера, когда шагом и через Q не спастись.\nКеза всё равно может подбросить и ранить. По умолчанию выключено.",
 		kez_dodge_use_raptor = "Додж через Raptor Dance",
-		kez_dodge_use_raptor_tip = "Включи R катаны в \"Способностях в комбо\". Неуязвимость длится 0,2 с в начале ульта. Автосейв при низком HP настраивается отдельно.",
+		kez_dodge_use_raptor_tip = "Включи R катаны в \"Способностях в комбо\". Неуязвимость длится 0,2 с в начале ульта.\nАвтосейв при низком HP настраивается отдельно.",
 		kez_dodge_use_veil = "Додж через Raven's Veil",
 		kez_dodge_use_veil_tip = "Сбрасывает летящие таргетные снаряды скиллов через Raven's Veil.",
 		kez_dodge_echo = "Уход через Q катаны",
-		kez_dodge_echo_tip = "Рывок из зоны удара, если Кез успевает выйти. Против Торнадо может развернуться по диагонали к Инвокеру. Проверяет место выхода и отражение урона.",
+		kez_dodge_echo_tip = "Рывок из зоны удара, если Кез успевает выйти. Против Торнадо может развернуться по диагонали\nк Инвокеру. Проверяет место выхода и отражение урона.",
 		kez_dodge_use_claw_tree = "Додж крюком к дереву",
-		kez_dodge_use_claw_tree_tip = "Крюк уводит с пути снаряда, из зоны удара или возвращает после Глимпса. Учитывает время полёта, скорость подтягивания и опасность у дерева.",
+		kez_dodge_use_claw_tree_tip = "Крюк уводит с пути снаряда или из зоны удара. Для Глимпса есть отдельная настройка.",
 		kez_dodge_use_items = "Додж предметами",
 		kez_dodge_use_items_tip = "Разрешает Blink, Flicker, Manta, Eul, Wind Waker, BKB и Minotaur Horn для доджа.",
 
@@ -1111,7 +1144,7 @@ local localization = qLocalization.new({
 		kez_auto_parry_tip = "Блокирует атаки героев и эффекты ударов спереди. Во время \"Авто\" также должна быть разрешена E в ряду саев.",
 		kez_gear_parry = "Настройки парирования",
 		kez_parry_mode = "Режим парирования",
-		kez_parry_mode_tip = "В режиме \"Только опасные\" Кез парирует криты, усиленные и смертельные удары. В обоих выборочных режимах он также реагирует на удар, который заполнит шкалу Бекса.",
+		kez_parry_mode_tip = "В режиме \"Только опасные\" Кез парирует криты, усиленные и смертельные удары.\nВ обоих выборочных режимах он также реагирует на удар, который заполнит шкалу Бекса.",
 		kez_pm_danger = "Только опасные",
 		kez_pm_heavy = "Опасные + сильные",
 		kez_pm_all = "Все тычки",
@@ -1135,20 +1168,20 @@ local localization = qLocalization.new({
 		kez_save_hp_pct = "Автосейв ниже, % HP",
 		kez_save_hp_pct_tip = "Порог здоровья для автоматического спасения.",
 		kez_save_use_raptor = "Сейв через Raptor Dance",
-		kez_save_use_raptor_tip = "При низком HP Кез может дать R катаны для отхила об героев рядом или для снятия эффекта. Работает независимо от настройки доджа.",
+		kez_save_use_raptor_tip = "При низком HP Кез может дать R катаны для отхила об героев рядом или для снятия эффекта.\nРаботает независимо от настройки доджа.",
 		kez_save_use_veil = "Сейв через Raven's Veil",
 		kez_save_use_veil_tip = "Диспел и уход в инвиз при критическом HP.",
 		kez_save_use_items = "Сейв предметами",
-		kez_save_use_items_tip = "Разрешает Satanic, BKB, Minotaur Horn, Manta, Eul, Wind Waker и Flicker. Снятая в инвентаре метка запрещает и автосейв.",
+		kez_save_use_items_tip = "Разрешает Satanic, BKB, Minotaur Horn, Manta, Eul, Wind Waker и Flicker.\nСнятая в инвентаре метка запрещает и автосейв.",
 
 		kez_bkb_smart = "Умный тайминг BKB",
-		kez_bkb_smart_tip = "Бережёт БКБ против одиночной цели в контроле. В адаптивном и экономном режимах может снять сайленс или корни Дисперсером либо Мантой, если нет другой угрозы.",
+		kez_bkb_smart_tip = "Бережёт БКБ против одиночной цели в контроле. В адаптивном и экономном режимах может снять\nсайленс или корни Дисперсером либо Мантой, если нет другой угрозы.",
 		kez_bm_safe = "Защита от Blade Mail",
 		kez_bm_safe_tip = "Проверяет возврат урона от Blade Mail и шипов Никса. Учитывает, когда закончатся Blade Mail, БКБ и Satanic.",
 		kez_rupture_safe = "Защита от Rupture",
 		kez_rupture_safe_tip = "Блокирует суицидальные рывки и блинки под активным Rupture или Dream Coil.",
 		kez_eul_timing = "Тайминг Eul / Banish",
-		kez_eul_timing_tip = "Прикидывает время удара к приземлению после Еула, если цель остаётся на месте. Сайленс ждёт, пока враг станет доступен для каста.",
+		kez_eul_timing_tip = "Прикидывает время удара к приземлению после Еула, если цель остаётся на месте. Сайленс ждёт,\nпока враг станет доступен для каста.",
 		kez_invis_guard = "Защита инвиза",
 		kez_invis_guard_tip = "Бережёт только что нажатый инвиз 1.35с от случайного сбития.",
 		kez_silver_edge_break = "Сначала тычка Silver Edge",
@@ -1159,27 +1192,29 @@ local localization = qLocalization.new({
 		kez_escape_boost_tip = "При погоне без доступного крюка сменит катану на саи, если ускорение поможет оторваться.",
 		kez_escape_rush = "Фалькон против замедления",
 		kez_escape_rush_tip = "При отходе потратит Q в саях, если замедление ещё долго действует. Эхо катаны может уйти на перезарядку.",
-		kez_escape_fallback_tip = "Если нет подходящего дерева, ищет другой выход. В корнях пропускает Blink, Эхо и Flicker, но может уйти в инвиз через R саев.",
+		kez_escape_fallback_tip = "Если нет подходящего дерева, ищет другой выход. В корнях пропускает Blink, Эхо и Flicker,\nно может уйти в инвиз через R саев.",
 
 		kez_builder_toggle = "Открыть / закрыть конструктор",
-		kez_builder_toggle_tip = "За заголовок можно двигать окно. Перетащи шаг, чтобы сменить порядок, или удали его правой кнопкой. Вкладка выбирает слот для правки, черта показывает боевой режим. Изменения действуют со следующего нажатия.",
+		kez_builder_toggle_tip = "За заголовок можно двигать окно. Перетащи шаг, чтобы сменить порядок,\nили удали его правой кнопкой. Вкладка выбирает слот для правки,\nчерта показывает боевой режим. Изменения действуют со следующего нажатия.",
 		kez_builder_scale = "Масштаб конструктора",
 		kez_builder_scale_tip = "Масштаб окна конструктора комбо в процентах.",
 		kez_builder_preset = "Пресет про-комбо",
-		kez_builder_preset_tip = "Выбери готовую связку. На кнопке загрузки указан слот, который она заменит.",
+		kez_builder_preset_tip = "Q + W для входа с удара, W + Q для сближения. В обоих пресетах катаны R решает Авто.\nНа кнопке загрузки указан слот, который изменится.",
 		kez_bp_aghs = "Связка с Аганимом",
 		kez_bp_silence = "Вход с сайленсом",
 		kez_bp_bleed = "Фалькон и удары катаной",
 		kez_bp_double_ult = "Две ульты в драке",
+		kez_bp_qw = "Без Аганима · Катана Q + W",
+		kez_bp_wq = "Без Аганима · Катана W + Q",
 		kez_builder_apply_preset = "Загрузить пресет в слот",
-		kez_builder_apply_preset_tip = "Меняет слот, указанный на кнопке. Если редактор закрыт, берётся выбранный слот комбо. В режиме \"Авто\" используется последний ручной слот.",
+		kez_builder_apply_preset_tip = "Меняет слот, указанный на кнопке. Если редактор закрыт, берётся выбранный слот комбо.\nВ режиме \"Авто\" используется последний ручной слот.",
 		kez_builder_apply_to = "Загрузить в слот %d",
 		kez_builder_undo = "Отменить замену",
 		kez_builder_undo_slot = "Вернуть слот %d",
 		kez_builder_undo_tip = "Отменить последнюю замену пресетом. Остальные слоты и бинды сохранятся.",
 		kez_builder_restored = "Слот %d восстановлен.",
 		kez_cfg_preset = "Выбранный конфиг",
-		kez_cfg_preset_tip = "\"Загрузить\" применит настройки. \"Сохранить\" обновит выбранный конфиг. Для копии введи новое имя. Бинды сохранятся.",
+		kez_cfg_preset_tip = "\"Загрузить\" применит настройки. \"Сохранить\" обновит выбранный конфиг.\nДля копии введи новое имя. Бинды сохранятся.",
 		kez_cfg_std = "Стандарт",
 		kez_cfg_load = "Загрузить конфиг",
 		kez_cfg_name = "Имя конфига",
@@ -1226,20 +1261,42 @@ local localization = qLocalization.new({
 		kez_hs_cls = "Классика",
 		kez_hs_glow = "Неон",
 		kez_hs_arc = "Аркана",
-		kez_hud_drag_mode = "Перетаскивание панели",
-		kez_hud_drag_mode_tip = "Защита от случайного сдвига панели в драке.",
+		kez_hud_drag_mode = "Перенос панели КД",
+		kez_hud_drag_mode_tip = "Настройка панели перезарядок. Быструю панель и редактор можно двигать за заголовок.",
 		kez_hd_lock = "Заблокировано",
 		kez_hd_ctrl = "Ctrl + ЛКМ",
 		kez_hd_free = "Всегда ЛКМ",
+		kez_quick_panel = "Быстрая панель комбо",
+		kez_quick_panel_tip = "ЛКМ по заголовку раскрывает и сворачивает панель. Потяни за него, чтобы переместить.\nЗдесь выбирают Авто или слот 1-4. Вкладки редактора только для правки.",
+		kez_quick_drag = "ЛКМ раскрыть · Потяни за заголовок",
+		kez_quick_fold = "ЛКМ свернуть · Потяни за заголовок",
+		kez_quick_auto = "АВТО",
+		kez_quick_slot = "Слот %d",
+		kez_quick_mode = "При следующем нажатии · %s",
+		kez_quick_tabs = "Вкладка для правки · Режим на быстрой панели",
+		kez_quick_edit = "Изменить · %s",
+		kez_quick_close = "Закрыть редактор",
+		kez_quick_agh = "%d · Нужен Аганим",
+		kez_quick_empty = "%d · Пусто",
+		kez_quick_empty_tip = "Добавь шаги в редакторе или выбери Авто",
+		kez_quick_warn = "Для двух ульт нужен Аганим · Выбери Авто или пресет катаны",
+		kez_quick_skills = "Умения в Авто",
+		kez_quick_katana = "Катана",
+		kez_quick_sai = "Саи",
+		kez_quick_wait = "Жду загрузки слотов",
+		kez_hud_distiller_on = "Атака вкл · Лечение союзников вкл",
+		kez_hud_distiller_heal = "ХИЛ",
+		kez_hud_distiller_off = "Атака выкл · Лечение союзников вкл",
+		kez_hud_distiller_solo = "Только атака · Лечение союзников выкл",
 		kez_draw_hud_panel = "Панель КД второй стойки",
-		kez_draw_hud_panel_tip = "В шестерёнке выбери, какие кнопки второй стойки и таймер Аганима показывать. Если показывать нечего, панель исчезает.",
+		kez_draw_hud_panel_tip = "В шестерёнке выбери, какие кнопки второй стойки и таймер Аганима показывать.\nЕсли показывать нечего, панель исчезает.",
 		kez_gear_alt_cd = "Что показывать",
 		kez_alt_cd_q = "Q · Эхо / Фалькон",
 		kez_alt_cd_w = "W · Крюк / сайленс",
 		kez_alt_cd_e = "E · Катана / парирование",
 		kez_alt_cd_r = "R · Ульты",
 		kez_alt_cd_aghs = "Окно Аганима",
-		kez_alt_cd_aghs_tip = "Сколько ещё можно нажать скилл после смены стойки, не отправляя парный скилл на КД. Таймер можно оставить без иконок.",
+		kez_alt_cd_aghs_tip = "Сколько ещё можно нажать скилл после смены стойки, не отправляя парный скилл на\nКД. Таймер можно оставить без иконок.",
 		kez_alt_cd_mode = "Показ КД второй стойки",
 		kez_alt_cd_mode_tip = "Показывать скиллы скрытой стойки только на перезарядке или всегда.",
 		kez_ac_cd = "Только на КД",
@@ -1253,7 +1310,7 @@ local localization = qLocalization.new({
 		kez_draw_tree_preview_tip = "Подсвечивает выбранное дерево для Grappling Claw.",
 
 		kez_inv_badges = "Метки ВКЛ/ВЫКЛ в инвентаре",
-		kez_inv_badges_tip = "ЛКМ разрешает автоматическое применение, включая сейв, додж и отход, где они доступны. ПОП снимает только Линку. Alt отдаёт клик игре. Общие переключатели сохраняют силу.",
+		kez_inv_badges_tip = "ЛКМ разрешает автоматическое применение, включая сейв, додж и отход, где они доступны.\nПОП снимает только Линку. Alt отдаёт клик игре. Общие переключатели сохраняют силу.",
 		kez_inv_badge_ctrl = "Требовать Ctrl + ЛКМ",
 		kez_inv_badge_ctrl_tip = "Если включено, клик по метке работает только с зажатым Ctrl.",
 
@@ -1261,10 +1318,6 @@ local localization = qLocalization.new({
 		kez_badge_off = "ВЫКЛ",
 		kez_badge_pop = "ПОП",
 		kez_hud_aghs = "АГАНИМ %.1fс",
-		kez_hud_kill = "КАЗНИТЬ!",
-		kez_hud_parry_on = "БЛОК",
-		kez_hud_dodge = "ДОДЖ",
-		kez_hud_ready = "Готов",
 		kez_hud_items_off = "Предметы выключены",
 		kez_hud_neutral_off = "Нейтралки выключены",
 		kez_hud_shield_off = "Сбитие Линки выкл",
@@ -1301,6 +1354,7 @@ local localization = qLocalization.new({
 		kez_bld_block_disarmed = "Обезоруживание",
 		kez_bld_block_immune = "Цель защищена",
 		kez_bld_block_path = "Опасный вход",
+		kez_bld_block_back = "Нет безопасного Blink + E в спину",
 		kez_bld_block_muted = "Предметы недоступны",
 		kez_bld_auto_tab = "Авто",
 		kez_bld_auto_hint = "Выбери способности",
@@ -1387,8 +1441,6 @@ local localization = qLocalization.new({
 		kez_upd_toast_latest = "[Kez Pro] У вас последняя версия (%s)",
 		kez_upd_toast_local = "[Kez Pro] Локальная сборка %s - проверка обновлений недоступна",
 		kez_upd_toast_dup_found = "[Kez Pro] Найдены дубликаты (%d шт.) в scripts/. Удали лишние копии вручную.",
-		kez_upd_toast_dedup = "[Kez Pro] Удалены дубликаты (%d шт.), оставлен %s.",
-		kez_upd_toast_dedup_lock = "[Kez Pro] Найдены заблокированные дубликаты (%d шт.) в scripts/.",
 
 		kez_nt_ash = "Броня и аура замедления в ближней драке.",
 		kez_nt_kobold = "Рывок скорости бега для погони или отхода.",
@@ -1422,28 +1474,47 @@ local K = {
 	DB_KEY = "kez_pro",
 	CFG_PREFIX = "KEZCFG1",
 	ORDER_TAG = "kez_pro",
+	TRACE_BUILD = 17,
 	FINGERPRINT_KEY = "kez_group_main",
-	VERSION = "v1.0.0",
-	DUP_GUARD_MIN_VER = { 1, 0, 0 },
+	VERSION = "v1.1.0",
 	CHANGELOG = {
 		ru = {
-			"Адаптивное комбо в режиме Авто: оценивает добивание с руки, доступные сейвы врага, ману и цену следующего шага, плюс выбор приоритетных целей без экономии.",
-			"Две стойки, Аганим и Шард: дисциплина окна Аганима, быстрый переход после Falcon Rush в Катану, умный взрыв кровотечения и прыжок Blink за спину под Шард для срыва ТП или казни.",
-			"Умные ульты: Raptor Dance считает попадания с учётом выхода из контроля и рисков отражения, Raven's Veil бережётся от лишней траты на пассивных соседей.",
-			"Конструктор комбо и профили: 4 своих слота с автосменой стойки и умными предметами, подсказки для всех способностей и полный экспорт и импорт конфигов без сброса биндов.",
-			"Защита и утилиты: парирование опасных ударов с мгновенной отменой, додж скиллов, Глимпса, креста, Торнадо, яйца и колеса без конфликта со штатным Dodger, побег к дереву и ручной тройной стак по одной кнопке.",
-			"Предметы патча 7.42, кликабельные метки ВКЛ и ВЫКЛ в инвентаре, компактная полоска перезарядок второй стойки, трассировка боя в debug.log и автообновление через 6 источников.",
+			"Ручная Q катаны и защита: доворот работает на бегу и у стены, не срывается после Blink или W и не блокирует уклонение, парирование и сейвы (в том числе при выключенной опции).",
+			"Кинжал PA и автопарирование: резерв бесплатного окна E и D -> E вместо слива Manta на дистанции 520-1200, учёт параллельных непарируемых станов и времени разворота, восстановление после краткого меню.",
+			"Додж и Глимпс: добавлена волна Hoodwink Sharpshooter и корректный выход из волны при смещении, исправлена утечка метки Глимпса на союзнике.",
+			"Ульты и боевая логика: мгновенное добивание выше Raptor Dance, хил по реальным целям рядом, массовая Raven's Veil, защита от Blade Mail под запретом хила, точный блок Vanguard/Crimson для ближнего боя и Dagon по ethereal.",
+			"Конструктор и Быстрая панель: исправлена связка Blink за спину -> E с Шардом (свап до прыжка, fallback и защита от зависания), панель уходит под карточку обновления, не мешает магазину и не пропускает ПКМ.",
+			"Обновления и FPS: исправлен повтор загрузки и сравнение версий в автообновлении, адаптация карточки под светлую тему, убраны пустые вызовы и лишние сбросы от крипов.",
 		},
 		en = {
-			"Adaptive Auto combo: weighs quick basic-hit finishes, enemy saves, mana and the cost of the next move, with per-enemy priority overrides.",
-			"Two stances, Scepter and Shard: Scepter window discipline, Falcon Rush into Katana swap, smart bleed bursts and Shard Blink behind to cancel TP or execute.",
-			"Smart ultimates: Raptor Dance checks each strike against targets leaving control and reflection risks, while Raven's Veil avoids wasting itself on passive bystanders.",
-			"Combo Builder and profiles: 4 custom slots with auto-swap and smart items, tooltips for all 8 skills and full config import/export without touching keybinds.",
-			"Defense and utilities: dangerous-hit Attack Parry with instant cancel, Auto-Dodge for skillshots, Glimpse, X, Tornado, Supernova and Wheel alongside built-in Dodger, Tree Escape and one-key manual Triple Stack.",
-			"Patch 7.42 items, clickable ON/OFF inventory badges, optional off-stance cooldown strip, combat trace in debug.log and 6-source auto-updater.",
+			"Manual Katana Q and defense: cursor turn handles moving and wall steps, skips stale post-Blink/W casts, and never blocks dodge, parry or saves (even when the option is off).",
+			"PA Dagger and Auto-Parry: reserves the free E / D->E window instead of burning Manta at 520-1200 range, checks concurrent unparryable stuns and turn time, and recovers from brief menu interruptions.",
+			"Dodge and Glimpse: added Hoodwink Sharpshooter wave with accurate trailing exit checks, and fixed Glimpse attachment leak on allied heroes.",
+			"Ultimates and combat math: instant finishes outrank Raptor Dance, low-HP heal uses any real enemy in range, group Raven's Veil ignores single-target flags, Blade Mail safety under heal block, melee Vanguard/Crimson block, and Dagon vs ethereal.",
+			"Builder and Quick Panel: fixed Shard Blink-behind -> E slot flow (pre-swap, fallback, no strict deadlock), avoids overlapping the update card, yields to the Dota shop, and blocks right-click pass-through.",
+			"Updater and FPS: fixed consecutive version tracking and failed-download retries, themed the update card for light Umbrella themes, removed dead hot-path calls and creep modifier cache churn.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.0",
+			ru = {
+				"Ручная Q катаны и защита: доворот работает на бегу и у стены, не срывается после Blink или W и не блокирует уклонение, парирование и сейвы (в том числе при выключенной опции).",
+				"Кинжал PA и автопарирование: резерв бесплатного окна E и D -> E вместо слива Manta на дистанции 520-1200, учёт параллельных непарируемых станов и времени разворота, восстановление после краткого меню.",
+				"Додж и Глимпс: добавлена волна Hoodwink Sharpshooter и корректный выход из волны при смещении, исправлена утечка метки Глимпса на союзнике.",
+				"Ульты и боевая логика: мгновенное добивание выше Raptor Dance, хил по реальным целям рядом, массовая Raven's Veil, защита от Blade Mail под запретом хила, точный блок Vanguard/Crimson для ближнего боя и Dagon по ethereal.",
+				"Конструктор и Быстрая панель: исправлена связка Blink за спину -> E с Шардом (свап до прыжка, fallback и защита от зависания), панель уходит под карточку обновления, не мешает магазину и не пропускает ПКМ.",
+				"Обновления и FPS: исправлен повтор загрузки и сравнение версий в автообновлении, адаптация карточки под светлую тему, убраны пустые вызовы и лишние сбросы от крипов.",
+			},
+			en = {
+				"Manual Katana Q and defense: cursor turn handles moving and wall steps, skips stale post-Blink/W casts, and never blocks dodge, parry or saves (even when the option is off).",
+				"PA Dagger and Auto-Parry: reserves the free E / D->E window instead of burning Manta at 520-1200 range, checks concurrent unparryable stuns and turn time, and recovers from brief menu interruptions.",
+				"Dodge and Glimpse: added Hoodwink Sharpshooter wave with accurate trailing exit checks, and fixed Glimpse attachment leak on allied heroes.",
+				"Ultimates and combat math: instant finishes outrank Raptor Dance, low-HP heal uses any real enemy in range, group Raven's Veil ignores single-target flags, Blade Mail safety under heal block, melee Vanguard/Crimson block, and Dagon vs ethereal.",
+				"Builder and Quick Panel: fixed Shard Blink-behind -> E slot flow (pre-swap, fallback, no strict deadlock), avoids overlapping the update card, yields to the Dota shop, and blocks right-click pass-through.",
+				"Updater and FPS: fixed consecutive version tracking and failed-download retries, themed the update card for light Umbrella themes, removed dead hot-path calls and creep modifier cache churn.",
+			},
+		},
 		{
 			ver = "v1.0.0",
 			ru = {
@@ -1738,6 +1809,14 @@ local K = {
 				"kez_falcon_rush",
 				"kez_kazurai_katana",
 			},
+		},
+		{
+			name = "katana_qw", auto_swap = true, smart_items = true, strict = false,
+			actions = { "kez_echo_slash", "kez_grappling_claw" },
+		},
+		{
+			name = "katana_wq", auto_swap = true, smart_items = true, strict = false,
+			actions = { "kez_grappling_claw", "kez_echo_slash" },
 		},
 	},
 	ACTION_TOKENS = {},
@@ -2237,90 +2316,6 @@ function H.upd_detect_duplicates()
 	return #files - 1, files
 end
 
-function H.upd_consolidate_files()
-	local sdir = H.upd_scripts_dir()
-	if not sdir then
-		return 0, 0, false
-	end
-	local files = H.upd_scan_files(true)
-	if #files <= 1 then
-		return 0, 0, false
-	end
-	local best = nil
-	local canon = nil
-	local had_prefix_old = false
-	for i = 1, #files do
-		local f = files[i]
-		if f.is_canon then
-			canon = f
-		end
-		if H.upd_ver_cmp(f.ver_t, K.DUP_GUARD_MIN_VER) < 0 then
-			had_prefix_old = true
-		end
-		if not best then
-			best = f
-		else
-			local cmp = H.upd_ver_cmp(f.ver_t, best.ver_t)
-			if cmp > 0 or (cmp == 0 and f.is_canon and not best.is_canon) then
-				best = f
-			end
-		end
-	end
-	local my_ver_t = H.upd_parse_ver(K.VERSION)
-	if not best or (my_ver_t and H.upd_ver_cmp(best.ver_t, my_ver_t) < 0) then
-		return 0, #files, false
-	end
-	local canon_path = sdir .. "/" .. K.UPD_FILE
-	local canon_ok = false
-	if canon and H.upd_ver_cmp(canon.ver_t, best.ver_t) == 0 then
-		local cb = H.upd_read_file(canon.path)
-		if cb and H.upd_validate_script(cb, canon.ver) then
-			canon_ok = true
-			canon_path = canon.path
-		end
-	end
-	if not canon_ok then
-		local src_bytes = H.upd_read_file(best.path)
-		if src_bytes and H.upd_validate_script(src_bytes, best.ver) then
-			if src_bytes:sub(1, 3) == "\239\187\191" then
-				src_bytes = src_bytes:sub(4)
-			end
-			if H.upd_write_file(canon_path, src_bytes) and H.upd_read_file(canon_path) == src_bytes then
-				canon_ok = true
-			end
-		end
-	end
-	if not canon_ok then
-		return 0, #files - 1, false
-	end
-	local canon_low = canon_path:lower()
-	local canon_bytes = H.upd_read_file(canon_path)
-	local removed = 0
-	local locked = 0
-	for i = 1, #files do
-		local f = files[i]
-		if f.path:lower() ~= canon_low and not f.is_canon then
-			local cmp_canon = H.upd_ver_cmp(f.ver_t, best.ver_t)
-			local f_bytes = H.upd_read_file(f.path)
-			local safe_rm = (cmp_canon < 0) or (canon_bytes ~= nil and f_bytes == canon_bytes)
-			if safe_rm then
-				if H.upd_path_safe(f.path) and os and type(os.remove) == "function" then
-					os.remove(f.path)
-				end
-				if H.upd_read_file(f.path) == nil then
-					removed = removed + 1
-				else
-					locked = locked + 1
-				end
-			else
-				locked = locked + 1
-			end
-		end
-	end
-	local need_reload = had_prefix_old or (my_ver_t ~= nil and H.upd_ver_cmp(best.ver_t, my_ver_t) > 0)
-	return removed, locked, need_reload
-end
-
 do
 	local inst_key = "__" .. K.DB_KEY .. "_inst"
 	local scan_key = "__" .. K.DB_KEY .. "_scan"
@@ -2551,7 +2546,7 @@ do
 	ui.lbl_items_cond = g_items:Label("kez_lbl_items_cond", "\u{f1de}")
 	ui.lbl_items_cond:ToolTip("kez_lbl_items_cond_tip")
 	local g_cond = ui.lbl_items_cond:Gear("kez_gear_items_cond", "\u{f0c9}")
-	ui.items_enable = g_cond:Switch("kez_items_enable", true, "\u{f290}")
+	ui.items_enable = g_cond:Switch("kez_items_enable", true, "panorama/images/items/blink_png.vtex_c")
 	ui.items_enable:ToolTip("kez_items_enable_tip")
 	ui.neutrals_enable = g_cond:Switch("kez_neutrals_enable", true, "panorama/images/items/minotaur_horn_png.vtex_c")
 	ui.neutrals_enable:ToolTip("kez_neutrals_enable_tip")
@@ -2606,9 +2601,12 @@ do
 
 	ui.combo_abilities = g_sk:MultiSelect("kez_combo_abilities", K.MS_DEFAULTS.combo_abilities, true)
 	ui.combo_abilities:ToolTip("kez_combo_abilities_tip")
+	ui.manual_echo_cursor = g_sk:Switch("kez_manual_echo_cursor", true, K.ICONS.kez_echo_slash)
+	ui.manual_echo_cursor:ToolTip("kez_manual_echo_cursor_tip")
 	ui.aghs_cycle = g_sk:Switch("kez_aghs_cycle", true, "panorama/images/items/ultimate_scepter_png.vtex_c")
 	ui.aghs_cycle:ToolTip("kez_aghs_cycle_tip")
 	ui.spend = g_sk:Combo("kez_spend", { "kez_spend_fast", "kez_spend_auto", "kez_spend_low" }, 1)
+	ui.spend:Image(K.ICONS.kez_switch_weapons)
 	ui.spend:ToolTip("kez_spend_tip")
 	local g_spend = ui.spend:Gear("kez_gear_spend", "\u{f0c9}")
 	ui.force_burst = g_spend:MultiSelect("kez_force_burst", {}, true)
@@ -2655,7 +2653,7 @@ do
 	ui.escape_rush = g_esc:Switch("kez_escape_rush", true, K.ICONS.kez_falcon_rush)
 	ui.escape_rush:ToolTip("kez_escape_rush_tip")
 
-	ui.auto_dodge = g_def:Switch("kez_auto_dodge", true, "\u{f3ed}")
+	ui.auto_dodge = g_def:Switch("kez_auto_dodge", true, K.ICONS.kez_echo_slash)
 	ui.auto_dodge:ToolTip("kez_auto_dodge_tip")
 	local g_ddg = ui.auto_dodge:Gear("kez_gear_dodge", "\u{f0c9}")
 	ui.dodge_echo = g_ddg:Switch("kez_dodge_echo", true, K.ICONS.kez_echo_slash)
@@ -2666,20 +2664,24 @@ do
 	ui.dodge_use_veil:ToolTip("kez_dodge_use_veil_tip")
 	ui.dodge_use_raptor = g_ddg:Switch("kez_dodge_use_raptor", true, K.ICONS.kez_raptor_dance)
 	ui.dodge_use_raptor:ToolTip("kez_dodge_use_raptor_tip")
-	ui.dodge_special = g_ddg:Switch("kez_dodge_special", true, "\u{f185}")
+	ui.dodge_special = g_ddg:Switch("kez_dodge_special", true, K.ICONS.kez_switch_weapons)
 	ui.dodge_special:ToolTip("kez_dodge_special_tip")
 	ui.dodge_return = g_ddg:Switch("kez_dodge_return", true, K.ICONS.kez_echo_slash)
 	ui.dodge_return:ToolTip("kez_dodge_return_tip")
-	ui.dodge_tornado = g_ddg:Switch("kez_dodge_tornado", true, K.ICONS.kez_grappling_claw)
+	ui.dodge_return_tree = g_ddg:Switch("kez_dodge_return_tree", true, K.ICONS.kez_grappling_claw)
+	ui.dodge_return_tree:ToolTip("kez_dodge_return_tree_tip")
+	ui.dodge_tornado = g_ddg:Switch("kez_dodge_tornado", true, K.ICONS.kez_echo_slash)
 	ui.dodge_tornado:ToolTip("kez_dodge_tornado_tip")
+	ui.dodge_tornado_claw = g_ddg:Switch("kez_dodge_tornado_claw", false, K.ICONS.kez_grappling_claw)
+	ui.dodge_tornado_claw:ToolTip("kez_dodge_tornado_claw_tip")
 	ui.dodge_use_items = g_ddg:Switch("kez_dodge_use_items", true, "panorama/images/items/manta_png.vtex_c")
 	ui.dodge_use_items:ToolTip("kez_dodge_use_items_tip")
 
-	ui.auto_save = g_def:Switch("kez_auto_save", true, "\u{f21e}")
+	ui.auto_save = g_def:Switch("kez_auto_save", true, K.ICONS.kez_raptor_dance)
 	ui.auto_save:ToolTip("kez_auto_save_tip")
 	local g_sav = ui.auto_save:Gear("kez_gear_save", "\u{f0c9}")
 	ui.save_hp_pct = g_sav:Slider("kez_save_hp_pct", 10, 55, 28, "%d%%")
-	ui.save_hp_pct:Icon("\u{f21e}")
+	ui.save_hp_pct:Image("panorama/images/items/heart_png.vtex_c")
 	ui.save_hp_pct:ToolTip("kez_save_hp_pct_tip")
 	ui.save_use_raptor = g_sav:Switch("kez_save_use_raptor", true, K.ICONS.kez_raptor_dance)
 	ui.save_use_raptor:ToolTip("kez_save_use_raptor_tip")
@@ -2688,15 +2690,15 @@ do
 	ui.save_use_items = g_sav:Switch("kez_save_use_items", true, "panorama/images/items/satanic_png.vtex_c")
 	ui.save_use_items:ToolTip("kez_save_use_items_tip")
 
-	ui.invis_guard = g_def:Switch("kez_invis_guard", true, "\u{f070}")
+	ui.invis_guard = g_def:Switch("kez_invis_guard", true, K.ICONS.kez_ravens_veil)
 	ui.invis_guard:ToolTip("kez_invis_guard_tip")
 
 	ui.auto_parry = g_def:Switch("kez_auto_parry", true, K.ICONS.kez_shodo_sai)
 	ui.auto_parry:ToolTip("kez_auto_parry_tip")
 	local g_par = ui.auto_parry:Gear("kez_gear_parry", "\u{f0c9}")
-	ui.parry_melee = g_par:Switch("kez_parry_melee", true, "\u{f6e8}")
+	ui.parry_melee = g_par:Switch("kez_parry_melee", true, "panorama/images/items/quelling_blade_png.vtex_c")
 	ui.parry_melee:ToolTip("kez_parry_melee_tip")
-	ui.parry_ranged = g_par:Switch("kez_parry_ranged", true, "\u{f05b}")
+	ui.parry_ranged = g_par:Switch("kez_parry_ranged", true, "panorama/images/items/dragon_lance_png.vtex_c")
 	ui.parry_ranged:ToolTip("kez_parry_ranged_tip")
 	ui.parry_mode = g_par:Combo("kez_parry_mode", { "kez_pm_danger", "kez_pm_heavy", "kez_pm_all" }, 0)
 	ui.parry_mode:Image(K.ICONS.kez_shodo_sai)
@@ -2754,7 +2756,7 @@ do
 	ui.builder_scale = g_bld:Slider("kez_builder_scale", 75, 135, 100, "%d%%")
 	ui.builder_scale:Icon("\u{f065}")
 	ui.builder_scale:ToolTip("kez_builder_scale_tip")
-	ui.builder_preset = g_bld:Combo("kez_builder_preset", { "kez_bp_aghs", "kez_bp_silence", "kez_bp_bleed", "kez_bp_double_ult" }, 0)
+	ui.builder_preset = g_bld:Combo("kez_builder_preset", { "kez_bp_aghs", "kez_bp_silence", "kez_bp_bleed", "kez_bp_double_ult", "kez_bp_qw", "kez_bp_wq" }, 0)
 	ui.builder_preset:Icon("\u{f02d}")
 	ui.builder_preset:ToolTip("kez_builder_preset_tip")
 	ui.builder_apply_preset = g_bld:Button("kez_builder_apply_preset", function() end)
@@ -2780,6 +2782,8 @@ do
 	ui.hud_drag_mode = g_vis:Combo("kez_hud_drag_mode", { "kez_hd_lock", "kez_hd_ctrl", "kez_hd_free" }, 1)
 	ui.hud_drag_mode:Icon("\u{f0b2}")
 	ui.hud_drag_mode:ToolTip("kez_hud_drag_mode_tip")
+	ui.quick_panel = g_vis:Switch("kez_quick_panel", true, "\u{f0c9}")
+	ui.quick_panel:ToolTip("kez_quick_panel_tip")
 	ui.draw_hud_panel = g_vis:Switch("kez_draw_hud_panel", false, "\u{f2d0}")
 	ui.draw_hud_panel:ToolTip("kez_draw_hud_panel_tip")
 	local g_alt = ui.draw_hud_panel:Gear("kez_gear_alt_cd", "\u{f0c9}")
@@ -2795,7 +2799,7 @@ do
 	ui.target_ind_style = g_vis:Combo("kez_target_ind_style", { "kez_tis_chevron", "kez_tis_ring", "kez_tis_off" }, 0)
 	ui.target_ind_style:Icon("\u{f05b}")
 	ui.target_ind_style:ToolTip("kez_target_ind_style_tip")
-	ui.draw_tree_preview = g_vis:Switch("kez_draw_tree_preview", true, K.ICONS.kez_grappling_claw)
+	ui.draw_tree_preview = g_vis:Switch("kez_draw_tree_preview", true, "\u{f1bb}")
 	ui.draw_tree_preview:ToolTip("kez_draw_tree_preview_tip")
 
 	ui.inv_badges = g_inv:Switch("kez_inv_badges", true, "\u{f02b}")
@@ -2875,8 +2879,6 @@ local state = {
 	was_in_combo = false,
 	was_in_escape = false,
 	active_mode = nil,
-	hud_reason = "",
-	hud_reason_kind = "idle",
 	target = nil,
 	target_lost_at = nil,
 	target_locked_once = false,
@@ -2885,7 +2887,6 @@ local state = {
 	expected_stance = nil,
 	last_swap_at = -999,
 	cast_lock_until = 0,
-	echo_last_pulse_at = -999,
 	parry_started_at = -999,
 	parry_procced_at = -999,
 	parry_expected_at = 0,
@@ -2951,8 +2952,6 @@ local state = {
 		last_notarget_at = {},
 		serial = 0,
 	},
-	trace_last_key = "",
-	trace_last_at = -999,
 	trace_dup_count = 0,
 	trace_skip_key = "",
 	trace_skip_at = -999,
@@ -2992,11 +2991,6 @@ local R = {
 	imgs = {},
 	tsz_cache = {},
 	tsz_count = 0,
-	ring_cos = nil,
-	ring_sin = nil,
-	ring_sx = {},
-	ring_sy = {},
-	ring_vis = {},
 	theme_cache = nil,
 	theme_last_at = -999,
 	theme_next_at = -999,
@@ -3007,13 +3001,11 @@ local R = {
 	panel_time = 0,
 	panel_dt = 0.016,
 	panel_clk = 0,
-	kb_anim = {},
 	lower_hud_panel = nil,
 	inv_rects_at = -999,
 	inv_rects_w = 0,
 	inv_rects_h = 0,
 	inv_panels = {},
-	inv_rects = {},
 	inv_slots = { 0, 1, 2, 3, 4, 5, "neutral" },
 	inv_badge_cache = {},
 	inv_badge_cache_at = -999,
@@ -3021,12 +3013,16 @@ local R = {
 	inv_lbl_cache = nil,
 	inv_hits = {},
 	vis_press = nil,
-	key_names = nil,
 }
 
 function H.sync_cfg()
 	cfg.enable = ui.enable:Get() == true
 	cfg.debug_trace = ui.debug_trace:Get() == true
+	if not cfg.debug_trace then
+		state.tick_cache.defense_profile, state.tick_cache.lift_at = nil, nil
+		state.fight_log = nil
+		state.trace_skip_key, state.trace_skip_dup = "", 0
+	end
 	cfg.manual_pause_ms = ui.manual_pause_ms:Get()
 	cfg.target_mode = ui.target_mode:Get()
 	cfg.cursor_radius = ui.cursor_radius:Get()
@@ -3058,6 +3054,8 @@ function H.sync_cfg()
 	cfg.reflect_safe = ui.reflect_safe:Get() == true
 
 	cfg.aghs_cycle = ui.aghs_cycle:Get() == true
+	cfg.manual_echo_cursor = ui.manual_echo_cursor:Get() == true
+	if not cfg.enable or not cfg.manual_echo_cursor then state.tick_cache.manual_echo = nil end
 	cfg.first_stance = ui.first_stance:Get()
 	cfg.spend = ui.spend:Get()
 	cfg.falcon_katana_swap = ui.falcon_katana_swap:Get() == true
@@ -3076,7 +3074,9 @@ function H.sync_cfg()
 	cfg.dodge_use_veil = ui.dodge_use_veil:Get() == true
 	cfg.dodge_special = ui.dodge_special:Get() == true
 	cfg.dodge_return = ui.dodge_return:Get() == true
+	cfg.dodge_return_tree = ui.dodge_return_tree:Get() == true
 	cfg.dodge_tornado = ui.dodge_tornado:Get() == true
+	cfg.dodge_tornado_claw = ui.dodge_tornado_claw:Get() == true
 	cfg.dodge_echo = ui.dodge_echo:Get() == true
 	cfg.dodge_use_claw_tree = ui.dodge_use_claw_tree:Get() == true
 	cfg.dodge_use_items = ui.dodge_use_items:Get() == true
@@ -3111,6 +3111,11 @@ function H.sync_cfg()
 	cfg.hide_under_menu = ui.hide_under_menu:Get() == true
 	cfg.hud_style = ui.hud_style:Get()
 	cfg.hud_drag_mode = ui.hud_drag_mode:Get()
+	cfg.quick_panel = ui.quick_panel:Get() == true
+	if not cfg.quick_panel and R.quick then
+		R.quick.visible = false
+		if R.gesture and R.gesture.owner == "quick" then H.cancel_ui_gesture() end
+	end
 	cfg.draw_hud_panel = ui.draw_hud_panel:Get() == true
 	local filter = (ui.alt_cd_q:Get() and 1 or 0) + (ui.alt_cd_w:Get() and 2 or 0)
 		+ (ui.alt_cd_e:Get() and 4 or 0) + (ui.alt_cd_r:Get() and 8 or 0) + (ui.alt_cd_aghs:Get() and 16 or 0)
@@ -3124,11 +3129,11 @@ function H.sync_cfg()
 	cfg.draw_tree_preview = ui.draw_tree_preview:Get() == true
 	cfg.inv_badges = ui.inv_badges:Get() == true
 	cfg.inv_badge_ctrl = ui.inv_badge_ctrl:Get() == true
-	cfg.defense_profile = string.format("dodge=%d lineQ=%d treeW=%d glimpse=%d tornado=%d katR=%d saiR=%d items=%d parry=%d save=%d special=%d",
+	cfg.defense_profile = cfg.debug_trace and string.format("dodge=%d lineQ=%d treeW=%d glimpse=%d tornado=%d katR=%d saiR=%d items=%d parry=%d save=%d special=%d glimpseW=%d tornadoW=%d",
 		cfg.auto_dodge and 1 or 0, cfg.dodge_echo and 1 or 0, cfg.dodge_use_claw_tree and 1 or 0, cfg.dodge_return and 1 or 0,
 		cfg.dodge_tornado and 1 or 0, cfg.dodge_use_raptor and 1 or 0, cfg.dodge_use_veil and 1 or 0,
 		cfg.dodge_use_items and cfg.items_enable and 1 or 0, cfg.auto_parry and 1 or 0, cfg.auto_save and 1 or 0,
-		cfg.dodge_special and 1 or 0)
+		cfg.dodge_special and 1 or 0, cfg.dodge_return_tree and 1 or 0, cfg.dodge_tornado_claw and 1 or 0) or nil
 end
 
 function H.builder_destination()
@@ -3220,6 +3225,7 @@ function H.refresh_disabled()
 	ui.linken_items:Disabled(not link_on)
 
 	ui.combo_abilities:Disabled(not on)
+	ui.manual_echo_cursor:Disabled(not on)
 	ui.aghs_cycle:Disabled(not on)
 	ui.first_stance:Disabled(not on)
 	ui.spend:Disabled(not on)
@@ -3243,7 +3249,9 @@ function H.refresh_disabled()
 	ui.dodge_use_veil:Disabled(not dodge_on)
 	ui.dodge_special:Disabled(not dodge_on)
 	ui.dodge_return:Disabled(not dodge_on)
-	ui.dodge_tornado:Disabled(not dodge_on)
+	ui.dodge_return_tree:Disabled(not dodge_on or not cfg.dodge_return)
+	ui.dodge_tornado:Disabled(not dodge_on or not cfg.dodge_echo)
+	ui.dodge_tornado_claw:Disabled(not dodge_on)
 	ui.dodge_echo:Disabled(not dodge_on)
 	ui.dodge_use_claw_tree:Disabled(not dodge_on)
 	ui.dodge_use_items:Disabled(not dodge_on)
@@ -3271,6 +3279,7 @@ function H.refresh_disabled()
 	ui.hide_under_menu:Disabled(not draw_on)
 	ui.hud_style:Disabled(not draw_on)
 	ui.hud_drag_mode:Disabled(not draw_on)
+	ui.quick_panel:Disabled(not draw_on)
 	ui.draw_hud_panel:Disabled(not draw_on)
 	local panel_on = draw_on and cfg.draw_hud_panel
 	ui.alt_cd_q:Disabled(not panel_on)
@@ -3303,7 +3312,7 @@ function H.apply_play_preset()
 		ui.save_hp_pct:Set(28)
 		ui.katana_min_stacks:Set(350)
 		for _, option in ipairs({ "auto_dodge", "auto_parry", "auto_save", "dodge_echo", "dodge_use_claw_tree",
-			"dodge_use_veil", "dodge_use_raptor", "dodge_special", "dodge_return", "dodge_tornado",
+			"dodge_use_veil", "dodge_use_raptor", "dodge_special", "dodge_return", "dodge_return_tree", "dodge_tornado",
 			"dodge_use_items", "save_use_raptor", "save_use_veil", "save_use_items",
 			"parry_melee", "parry_ranged", "parry_cancel", "escape_fallback", "escape_boost", "escape_rush" }) do
 			ui[option]:Set(true)
@@ -3353,16 +3362,16 @@ do
 		ui.bkb_smart, ui.bkb_distance, ui.satanic_hp, ui.bloodstone_hp, ui.blade_mail_hp, ui.grenade_hp,
 		ui.blink_min_dist, ui.blink_max_dist, ui.blink_behind_e, ui.silver_edge_break, ui.mom_safe, ui.team_pipe, ui.team_crimson,
 		ui.team_greaves, ui.team_bearing, ui.team_shivas, ui.distiller_ally, ui.distiller_ally_hp,
-		ui.linken_enable, ui.linken_talon_pop, ui.reflect_safe, ui.aghs_cycle, ui.first_stance, ui.spend, ui.falcon_katana_swap,
+		ui.linken_enable, ui.linken_talon_pop, ui.reflect_safe, ui.manual_echo_cursor, ui.aghs_cycle, ui.first_stance, ui.spend, ui.falcon_katana_swap,
 		ui.katana_execute, ui.katana_min_stacks, ui.katana_shard_heal_hp, ui.raptor_mode,
 		ui.raptor_min_enemies, ui.raptor_heal_hp, ui.ravens_veil_mode, ui.ravens_veil_min_enemies,
-		ui.claw_save_for_chase, ui.escape_fallback, ui.escape_boost, ui.escape_rush, ui.auto_dodge, ui.dodge_special, ui.dodge_return, ui.dodge_tornado, ui.dodge_use_raptor, ui.dodge_use_veil,
+		ui.claw_save_for_chase, ui.escape_fallback, ui.escape_boost, ui.escape_rush, ui.auto_dodge, ui.dodge_special, ui.dodge_return, ui.dodge_return_tree, ui.dodge_tornado, ui.dodge_tornado_claw, ui.dodge_use_raptor, ui.dodge_use_veil,
 		ui.dodge_echo, ui.dodge_use_claw_tree, ui.dodge_use_items, ui.auto_parry, ui.parry_mode, ui.parry_cancel,
 		ui.parry_swap_mode, ui.parry_min_dmg_pct, ui.parry_melee, ui.parry_ranged, ui.auto_save, ui.save_hp_pct,
 		ui.save_use_raptor, ui.save_use_veil, ui.save_use_items, ui.bm_safe,
 		ui.rupture_safe, ui.eul_timing, ui.invis_guard,
 		ui.builder_scale, ui.draw_enable, ui.hide_under_menu, ui.hud_style, ui.hud_drag_mode,
-		ui.draw_hud_panel, ui.alt_cd_mode, ui.target_ind_style,
+		ui.quick_panel, ui.draw_hud_panel, ui.alt_cd_mode, ui.target_ind_style,
 		ui.alt_cd_q, ui.alt_cd_w, ui.alt_cd_e, ui.alt_cd_r, ui.alt_cd_aghs,
 		ui.draw_tree_preview, ui.inv_badges, ui.inv_badge_ctrl,
 	}
@@ -3380,13 +3389,6 @@ function H.clamp(v, lo, hi)
 	if v < lo then return lo end
 	if v > hi then return hi end
 	return v
-end
-
-function H.dist2d(a, b)
-	if not a or not b then return 999999 end
-	local dx = a.x - b.x
-	local dy = a.y - b.y
-	return math.sqrt(dx * dx + dy * dy)
 end
 
 function H.dist2d_xy(ax, ay, bx, by)
@@ -3511,8 +3513,14 @@ function H.ab_enabled_in_ui(name)
 	if not name then return false end
 	return ui.combo_abilities:Get(name) == true
 end
+function H.slot_steps_active()
+	if not state.locked_slot then return false end
+	local plan = state.custom_plan or state.locked_plan
+	local actions = plan and plan.actions
+	return actions ~= nil and #actions > 0 and (state.custom_step_idx or 1) <= #actions
+end
 function H.allow_auto_parry()
-	return cfg.auto_parry and (state.active_mode ~= "COMBO" or state.locked_slot ~= nil or H.ab_enabled_in_ui("kez_shodo_sai"))
+	return cfg.auto_parry and (state.active_mode ~= "COMBO" or H.slot_steps_active() or H.ab_enabled_in_ui("kez_shodo_sai"))
 end
 
 
@@ -3768,14 +3776,14 @@ end
 function H.cache_fountains(me, now)
 	if state.fountain_pos and state.enemy_fountain_pos then return end
 	local t = now or (GameRules and type(GameRules.GetGameTime) == "function" and GameRules.GetGameTime()) or 0
-	if t >= (state.fountain_scan_at or -999) and (t - (state.fountain_scan_at or -999)) < 2.0 then
-		return
-	end
+	local tc = state.tick_cache
+	local elapsed = t - (state.fountain_scan_at or -999)
+	if elapsed >= 0 and elapsed < (tc.fountain_wait or 2) then return end
+	local count = (state.fountain_pos and 1 or 0) + (state.enemy_fountain_pos and 1 or 0)
 	state.fountain_scan_at = t
 	if not NPCs or type(NPCs.GetAll) ~= "function" then return end
 	local my_team = Entity.GetTeamNum(me)
-	local list = NPCs.GetAll()
-	if not list then return end
+	local list = NPCs.GetAll() or {}
 	for i = 1, #list do
 		local u = list[i]
 		if u and Entity.IsEntity(u) and NPC.GetUnitName(u) == "dota_fountain" then
@@ -3786,18 +3794,48 @@ function H.cache_fountains(me, now)
 				else
 					state.enemy_fountain_pos = p
 				end
+				if state.fountain_pos and state.enemy_fountain_pos then return end
 			end
 		end
 	end
-end
-
-function H.is_in_enemy_fountain(x, y)
-	local ef = state.enemy_fountain_pos
-	if not ef then return false end
-	return H.dist2d_xy(x, y, ef.x, ef.y) <= 1050
+	local progress = count == 0 and (state.fountain_pos or state.enemy_fountain_pos)
+	tc.fountain_wait = (progress or elapsed < 0) and 2 or math.min(16, (tc.fountain_wait or 1) * 2)
 end
 
 local CHRONO_RADIUS_TALENT = "special_bonus_unique_faceless_void_2"
+
+function H.add_zone_point(zones, my_team, kind, ux, uy, mod, victim)
+	local chrono = kind == "chronosphere"
+	local caster = type(Modifier.GetCaster) == "function" and Modifier.GetCaster(mod) or nil
+	local visible = caster and Entity.IsEntity(caster) and Entity.IsNPC(caster) and not H.no_vision(caster)
+	if not chrono then
+		if visible and Entity.GetTeamNum(caster) == my_team then return end
+		if not visible and Entity.GetTeamNum(victim) ~= my_team then return end
+	end
+	local radius = chrono and 500 or 420
+	if visible then
+		local spell = type(Modifier.GetAbility) == "function" and Modifier.GetAbility(mod) or nil
+		if not spell then
+			spell = NPC.GetAbility(caster, chrono and "faceless_void_chronosphere" or "enigma_black_hole")
+		end
+		if chrono and H.talent_learned(NPC.GetAbility(caster, CHRONO_RADIUS_TALENT)) then
+			radius = 625
+		end
+		if spell and Entity.IsAbility(spell) then
+			radius = math.max(radius, Ability.GetLevelSpecialValueFor(spell, "radius", -1) or 0)
+		end
+	elseif chrono and caster then
+		radius = 625
+	end
+	for z_i = 1, #zones do
+		local z = zones[z_i]
+		if z.kind == kind and z.x == ux and z.y == uy then
+			z.r = math.max(radius, z.r)
+			return
+		end
+	end
+	zones[#zones + 1] = { x = ux, y = uy, r = radius, kind = kind }
+end
 
 function H.get_danger_zones(me, now)
 	if not me or not Entity.IsEntity(me) then
@@ -3806,44 +3844,16 @@ function H.get_danger_zones(me, now)
 	local t = now or (GameRules and type(GameRules.GetGameTime) == "function" and GameRules.GetGameTime()) or 0
 	local tc = state.tick_cache
 	local zones = tc and tc.danger_zones or nil
-	if not tc or tc.danger_at ~= t or not zones then
-		zones = {}
+	if not tc or tc.danger_at ~= t or tc.danger_me ~= me or tc.danger_serial ~= state.orders.serial or not zones then
+		if zones then
+			for i = #zones, 1, -1 do zones[i] = nil end
+		else
+			zones = {}
+		end
 		local mx, my, mz = H.unit_xy(me)
 		if mx and my and Heroes and type(Heroes.InRadius) == "function" then
 			local my_team = Entity.GetTeamNum(me)
 			local list = Heroes.InRadius(Vector(mx, my, mz or 0), 2150, my_team, Enum.TeamType.TEAM_BOTH, false, true)
-			local function add_zone_point(kind, ux, uy, mod, victim)
-				local chrono = kind == "chronosphere"
-				local caster = type(Modifier.GetCaster) == "function" and Modifier.GetCaster(mod) or nil
-				local visible = caster and Entity.IsEntity(caster) and Entity.IsNPC(caster) and not H.no_vision(caster)
-				if not chrono then
-					if visible and Entity.GetTeamNum(caster) == my_team then return end
-					if not visible and Entity.GetTeamNum(victim) ~= my_team then return end
-				end
-				local radius = chrono and 500 or 420
-				if visible then
-					local spell = type(Modifier.GetAbility) == "function" and Modifier.GetAbility(mod) or nil
-					if not spell then
-						spell = NPC.GetAbility(caster, chrono and "faceless_void_chronosphere" or "enigma_black_hole")
-					end
-					if chrono and H.talent_learned(NPC.GetAbility(caster, CHRONO_RADIUS_TALENT)) then
-						radius = 625
-					end
-					if spell and Entity.IsAbility(spell) then
-						radius = math.max(radius, Ability.GetLevelSpecialValueFor(spell, "radius", -1) or 0)
-					end
-				elseif chrono and caster then
-					radius = 625
-				end
-				for z_i = 1, #zones do
-					local z = zones[z_i]
-					if z.kind == kind and z.x == ux and z.y == uy then
-						z.r = math.max(radius, z.r)
-						return
-					end
-				end
-				zones[#zones + 1] = { x = ux, y = uy, r = radius, kind = kind }
-			end
 			if list then
 				for i = 1, #list do
 					local u = list[i]
@@ -3853,8 +3863,8 @@ function H.get_danger_zones(me, now)
 						if chrono or pull then
 							local ux, uy = H.unit_xy(u)
 							if ux and uy then
-								if chrono then add_zone_point("chronosphere", ux, uy, chrono, u) end
-								if pull then add_zone_point("black_hole", ux, uy, pull, u) end
+								if chrono then H.add_zone_point(zones, my_team, "chronosphere", ux, uy, chrono, u) end
+								if pull then H.add_zone_point(zones, my_team, "black_hole", ux, uy, pull, u) end
 							end
 						end
 					end
@@ -3873,6 +3883,7 @@ function H.get_danger_zones(me, now)
 		end
 		if tc then
 			tc.danger_at = t
+			tc.danger_me, tc.danger_serial = me, state.orders.serial
 			tc.danger_zones = zones
 		end
 	end
@@ -4008,7 +4019,79 @@ function H.is_escaper_hero(enemy)
 	return ESCAPER_HEROES[NPC.GetUnitName(enemy)] == true
 end
 
+do
+	local IMMUNE_STATE = Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE
+	local IMMUNE_QUERY = { [IMMUNE_STATE] = true }
+	function H.known_immunity(unit, fallback)
+		if type(NPC.GetStatesDuration) == "function" then
+			local durations = NPC.GetStatesDuration(unit, IMMUNE_QUERY, true)
+			local left = type(durations) == "table" and durations[IMMUNE_STATE]
+			if type(left) == "number" and left > 0 and left < math.huge then return left end
+		end
+		if fallback and fallback > 0 and fallback < math.huge then return fallback end
+	end
+end
+
+function H.invalidate_unit_snapshot(unit, clear_danger)
+	if not unit then return end
+	local tc = state.tick_cache
+	if unit == state.life_hero then
+		tc.self_at, tc.window_at = nil, nil
+	elseif tc.enemies and tc.enemies[unit] then
+		tc.enemies[unit] = nil
+	end
+	if tc.danger_at and (clear_danger or unit == state.life_hero or Entity.IsHero(unit)) then tc.danger_at = nil end
+end
+
+function H.modifier_control_mask(tc, mn)
+	local cache = tc.control_masks
+	if cache and cache[mn] ~= nil then return cache[mn] end
+	if not cache or tc.control_mask_count >= 512 then
+		cache = {}
+		tc.control_masks, tc.control_mask_count = cache, 0
+	end
+	local mask = 0
+	local mlo = mn:lower()
+	if mlo:find("stun", 1, true) or mlo:find("bash", 1, true) or mlo:find("shackle", 1, true)
+		or mlo:find("dismember", 1, true) or mlo:find("fiends_grip", 1, true) or mlo:find("lasso", 1, true)
+		or mlo:find("ravage", 1, true) or mlo:find("berserkers_call", 1, true) or mlo:find("duel", 1, true)
+		or mlo:find("hex", 1, true) or mlo:find("voodoo", 1, true) or mlo:find("sheep", 1, true)
+	then
+		mask = mask + 1
+	end
+	if mlo:find("silence", 1, true) or mlo:find("orchid", 1, true) or mlo:find("bloodthorn", 1, true)
+		or mlo:find("ancient_seal", 1, true) or mlo == "modifier_doom_bringer_doom"
+	then
+		mask = mask + 2
+	end
+	if mlo:find("root", 1, true) or mlo:find("atos", 1, true) or mlo:find("entangle", 1, true)
+		or mlo:find("frostbite", 1, true) or mlo:find("pit_of_malice", 1, true) or mlo:find("gungir", 1, true)
+		or mlo:find("gleipnir", 1, true) or mlo:find("searing_chains", 1, true) or mlo:find("overgrowth", 1, true)
+	then
+		mask = mask + 4
+	end
+	cache[mn] = mask
+	tc.control_mask_count = tc.control_mask_count + 1
+	return mask
+end
+
 function H.inspect_enemy(me, enemy, now)
+	local tc, serial = state.tick_cache, state.orders.serial
+	local cache = tc.enemies
+	if not cache then
+		cache = {}
+		tc.enemies = cache
+	end
+	if tc.enemy_at ~= now or tc.enemy_tick ~= state.last_sim_tick or tc.enemy_me ~= me or tc.enemy_serial ~= serial then
+		for unit in pairs(cache) do cache[unit] = nil end
+		tc.enemy_at, tc.enemy_tick, tc.enemy_me, tc.enemy_serial = now, state.last_sim_tick, me, serial
+	elseif cache[enemy] then
+		local c = cache[enemy]
+		if c.linken and not NPC.IsLinkensProtected(enemy) then
+			c.linken = NPC.HasModifier(enemy, "modifier_item_sphere_target") == true
+		end
+		return c
+	end
 	local info = {
 		debuff_immune = NPC.HasState(enemy, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) == true,
 		linken = NPC.IsLinkensProtected(enemy) == true,
@@ -4070,7 +4153,7 @@ function H.inspect_enemy(me, enemy, now)
 				elseif mn == "modifier_item_nullifier_mute" then
 					info.nullify_rem = math.max(info.nullify_rem or 0, die > 0 and rem or math.huge)
 				elseif info.debuff_immune and (mn == "modifier_black_king_bar_immune" or mn == "modifier_item_minotaur_horn_immune") then
-					info.immune_rem = math.max(info.immune_rem or 0, die > 0 and rem or math.huge)
+					info.immune_rem = math.max(info.immune_rem or 0, rem)
 				end
 				local is_item_prefix = mn:sub(1, 14) == "modifier_item_"
 				if is_item_prefix then
@@ -4161,25 +4244,10 @@ function H.inspect_enemy(me, enemy, now)
 					elseif SAVE_BUFFS[mn] then
 						info.has_dispellable_save = true
 					elseif rem > 0 then
-						local mlo = mn:lower()
-						if mlo:find("stun", 1, true) or mlo:find("bash", 1, true) or mlo:find("shackle", 1, true)
-							or mlo:find("dismember", 1, true) or mlo:find("fiends_grip", 1, true) or mlo:find("lasso", 1, true)
-							or mlo:find("ravage", 1, true) or mlo:find("berserkers_call", 1, true) or mlo:find("duel", 1, true)
-							or mlo:find("hex", 1, true) or mlo:find("voodoo", 1, true) or mlo:find("sheep", 1, true)
-						then
-							if rem > info.stun_rem then info.stun_rem = rem end
-						end
-						if mlo:find("silence", 1, true) or mlo:find("orchid", 1, true) or mlo:find("bloodthorn", 1, true)
-							or mlo:find("ancient_seal", 1, true) or mlo == "modifier_doom_bringer_doom"
-						then
-							if rem > info.silence_rem then info.silence_rem = rem end
-						end
-						if mlo:find("root", 1, true) or mlo:find("atos", 1, true) or mlo:find("entangle", 1, true)
-							or mlo:find("frostbite", 1, true) or mlo:find("pit_of_malice", 1, true) or mlo:find("gungir", 1, true)
-							or mlo:find("gleipnir", 1, true) or mlo:find("searing_chains", 1, true) or mlo:find("overgrowth", 1, true)
-						then
-							if rem > info.root_rem then info.root_rem = rem end
-						end
+						local mask = H.modifier_control_mask(tc, mn)
+						if mask & 1 ~= 0 and rem > info.stun_rem then info.stun_rem = rem end
+						if mask & 2 ~= 0 and rem > info.silence_rem then info.silence_rem = rem end
+						if mask & 4 ~= 0 and rem > info.root_rem then info.root_rem = rem end
 					end
 				end
 			end
@@ -4223,6 +4291,8 @@ function H.inspect_enemy(me, enemy, now)
 	if not info.linken and not Entity.IsDormant(enemy) then
 		state.linken_pop_pending[enemy] = nil
 	end
+	if info.debuff_immune then info.immune_rem = H.known_immunity(enemy, info.immune_rem) end
+	cache[enemy] = info
 	return info
 end
 
@@ -4288,17 +4358,15 @@ function H.inspect_self(me, now)
 					info.has_aura_fountain = true
 				elseif mn == "modifier_kez_falcon_rush" and rem > info.falcon_rush_rem then
 					info.falcon_rush_rem = rem
-				elseif mn == "modifier_black_king_bar_immune" or mn == "modifier_item_minotaur_horn_immune" or mn == "modifier_item_minotaur_horn" or mn:find("debuff_immune", 1, true) then
+				elseif mn == "modifier_black_king_bar_immune" or mn == "modifier_item_minotaur_horn_immune" then
 					if rem > info.bkb_rem then info.bkb_rem = rem end
 				end
 			end
 		end
 	end
-	info.immune_confirmed = info.debuff_immune and info.bkb_rem or 0
+	info.immune_confirmed = info.debuff_immune and H.known_immunity(me, info.bkb_rem) or 0
+	info.bkb_rem = info.immune_confirmed
 	if info.satanic_active and cfg.bm_safe then info.satanic_heal = not H.healing_disabled(me) end
-	if info.debuff_immune and info.bkb_rem <= 0 then
-		info.bkb_rem = 99
-	end
 	if info.has_aura_fountain and state.fountain_pos then
 		local mx, my = H.unit_xy(me)
 		if mx and my and H.dist2d_xy(mx, my, state.fountain_pos.x, state.fountain_pos.y) <= 1200 then
@@ -4336,6 +4404,8 @@ end
 
 function H.reset_sequence(retarget)
 	H.clear_step()
+	state.step_blink_rear_at = nil
+	state.step_blink_rear_target = nil
 	state.custom_step_idx = 1
 	state.custom_plan = nil
 	state.custom_pair_wait = nil
@@ -4359,7 +4429,9 @@ function H.begin_sequence()
 		if sl then
 			local actions = {}
 			for i = 1, #sl.actions do actions[i] = sl.actions[i] end
-			state.finish_watch, state.finish_continue = nil, nil
+			local w = state.finish_watch
+			if not w or not w.toss or w.serial ~= state.orders.serial then state.finish_watch = nil end
+			state.finish_continue = nil
 			state.locked_slot = n
 			state.locked_plan = { auto_swap = sl.auto_swap, smart_items = sl.smart_items, strict = sl.strict, actions = actions }
 		end
@@ -4515,12 +4587,8 @@ function H.acquire_target(me, now)
 	return set_target(nil)
 end
 
-function H.set_hud_reason(text, kind)
-	state.hud_reason = text or ""
-	state.hud_reason_kind = kind or "idle"
-end
-
 function H.write_log(msg)
+	if not cfg.debug_trace then return end
 	if not R.kez_logger and Logger then R.kez_logger=Logger("KezPro") end
 	local sink=R.kez_logger
 	if sink and type(sink.info)=="function" then sink:info(msg)
@@ -4528,6 +4596,7 @@ function H.write_log(msg)
 end
 
 function H.defense_log(now, event, skill, why, eta)
+	if not cfg.debug_trace then return end
 	local detail = ""
 	if event == "SEEN" then
 		detail = string.format(" Q=%d W=%d lag=%.0fms", H.ab_enabled_in_ui("kez_echo_slash") and 1 or 0,
@@ -4541,19 +4610,19 @@ function H.defense_log(now, event, skill, why, eta)
 			end
 		end
 	end
-	H.write_log(string.format("[KezPro][DEF] build=15 t=%.3f %s %s %s eta=%.3f stance=%s%s",
-		now, event, skill, why or "-", eta or -1, state.stance or "-", detail))
+	H.write_log(string.format("[KezPro][DEF] build=%d t=%.3f %s %s %s eta=%.3f stance=%s%s",
+		K.TRACE_BUILD, now, event, skill, why or "-", eta or -1, state.stance or "-", detail))
 end
 
 function H.trace(act, tgt, res, why, now)
+	if not cfg.debug_trace then return end
 	if res == "CAST" and (act == "kez_raptor_dance" or act == "kez_ravens_veil"
 		or (type(why)=="string" and (why:sub(1, 7) == "return_" or why:sub(1, 6) == "dodge_"))) then
 		H.defense_log(now, "ORDER", act, why)
 	end
-	if not cfg.debug_trace then return end
 	local ser = state.orders and state.orders.serial or 0
 	local fl = state.fight_log
-	if res ~= "PLAN" and fl and state.active_mode == "COMBO" then
+	if res ~= "PLAN" and fl and state.active_mode == "COMBO" and why ~= "manual_echo" and why ~= "manual_echo_turn" then
 		if res == "CAST" then
 			state.fight_casts = (state.fight_casts or 0) + 1
 		elseif res == "SKIP" and not state.first_skip then
@@ -4589,12 +4658,12 @@ function H.trace(act, tgt, res, why, now)
 	local owner = me and Entity.IsEntity(me) and Entity.GetIndex and Entity.GetIndex(me) or 0
 	local active = state.active_mode or "IDLE"
 	local target = active == "COMBO" and enemy and Entity.IsEntity(enemy) and not H.no_vision(enemy)
-	local spend = target and not state.locked_slot and H.spend_mode(enemy) or -1
+	local spend = target and not H.slot_steps_active() and H.spend_mode(enemy) or -1
 	local stamp = type(GameRules.GetDOTATime) == "function" and GameRules.GetDOTATime(false, false) or nil
 	local tick = state.last_sim_tick
-	H.write_log(string.format("[KezPro][TRACE] t=%.3f ser=%d st=%s step=%s act=%s tgt=%s#%d res=%s why=%s%s build=15 tick=%s game=%.3f owner=%d mode=%s press=%d slot=%d spend=%d",
+	H.write_log(string.format("[KezPro][TRACE] t=%.3f ser=%d st=%s step=%s act=%s tgt=%s#%d res=%s why=%s%s build=%d tick=%s game=%.3f owner=%d mode=%s press=%d slot=%d spend=%d",
 		now, ser, tostring(state.stance), step_s, tostring(act), tname, tidx, tostring(res), tostring(why), suffix,
-		tostring(tick or "?"), tonumber(stamp) or -1, owner, active, state.press_seq or 0, state.locked_slot or 0, spend))
+		K.TRACE_BUILD, tostring(tick or "?"), tonumber(stamp) or -1, owner, active, state.press_seq or 0, state.locked_slot or 0, spend))
 end
 
 function H.note_sent(ab, now, extra_lock)
@@ -4625,7 +4694,7 @@ function H.note_sent(ab, now, extra_lock)
 	state.orders.next_order_at = math.max(state.orders.next_order_at, now + 0.036)
 	state.orders.serial = state.orders.serial + 1
 	state.orders.last_ab, state.orders.last_target, state.orders.last_action = ab, nil, nm
-	if state.active_mode == "COMBO" and not state.locked_slot and cp == 0 and
+	if state.active_mode == "COMBO" and not H.slot_steps_active() and cp == 0 and
 		(nm == "kez_switch_weapons" or nm == "kez_falcon_rush" or nm == "item_black_king_bar" or nm == "item_satanic") then
 		local tc = state.tick_cache
 		tc.fast_at, tc.fast_serial, tc.fast_press = now, state.orders.serial, state.press_seq
@@ -4636,7 +4705,7 @@ end
 function H.confirmed_step(me, now)
 	local tc, orders = state.tick_cache, state.orders
 	if not tc.fast_at or tc.fast_serial ~= orders.serial or tc.fast_press ~= state.press_seq
-		or state.active_mode ~= "COMBO" or state.locked_slot or now - tc.fast_at < 0.025
+		or state.active_mode ~= "COMBO" or H.slot_steps_active() or now - tc.fast_at < 0.025
 		or orders.next_order_at > tc.fast_at + 0.03601 or not orders.last_ab
 		or not Entity.IsAbility(orders.last_ab) or H.is_ab_in_phase(orders.last_ab) then return false end
 	local nm = orders.last_action
@@ -4668,9 +4737,24 @@ function H.issue_cast_no_target(me, ab, now, queue, why)
 	state.orders.internal = false
 	H.note_sent(ab, now, 0.14)
 	local nm = Ability.GetName(ab) or ""
+	if nm == "kez_echo_slash" then
+		state.tick_cache.echo_line = nil
+		if state.active_mode == "COMBO" and state.target and not queue then
+			local x,y = H.unit_xy(me)
+			local rot = Entity.GetRotation(me)
+			local f = rot and rot:GetForward()
+			if x and f and (f.x*f.x + f.y*f.y) > 0.9 then
+				local count,gap = H.echo_strikes(ab)
+				local cp = Ability.GetCastPoint(ab,true) or 0.20
+				state.tick_cache.echo_line = { enemy=state.target, owner=me, ab=ab, sent=now,
+					launch=now+cp+H.get_ping()+0.10, x=x, y=y, fx=f.x, fy=f.y,
+					count=count, gap=gap+0.10, n=0 }
+			end
+		end
+	end
 	if nm == "item_black_king_bar" or nm == "item_manta" or nm == "item_satanic" or nm == "item_guardian_greaves"
 		or nm == "item_minotaur_horn" or nm == "item_flicker" then H.keep_flying_toss(now) end
-	H.note_combo_skill(nm)
+	if why ~= "manual_echo" then H.note_combo_skill(nm) end
 	H.trace(nm, me, "CAST", why or "no_target", now)
 	return true
 end
@@ -5043,12 +5127,212 @@ local CC_OBSERVE_ITEMS = {
 	item_nullifier = true,
 }
 
+local DISPLACE_CAST_NAMES = {
+	item_blink = true,
+	item_swift_blink = true,
+	item_overwhelming_blink = true,
+	item_arcane_blink = true,
+	item_flicker = true,
+	item_force_staff = true,
+	item_hurricane_pike = true,
+	kez_grappling_claw = true,
+}
+
 local INVIS_CAST_NAMES = {
 	kez_ravens_veil = true,
 	item_invis_sword = true,
 	item_silver_edge = true,
 	item_glimmer_cape = true,
 }
+
+do
+	local function facing(me, dx, dy)
+		local rotation = Entity.GetRotation(me)
+		local f = rotation and rotation:GetForward()
+		if not f then return nil end
+		local len = math.sqrt(f.x*f.x + f.y*f.y)
+		if not (len > 0 and len < math.huge) then return nil end
+		return f.x*dx + f.y*dy >= 0.980 * len
+	end
+
+	local function owns_input(me)
+		if GameRules.IsPaused() or Input.IsInputCaptured() or R.vis_press or R.gesture
+			or (type(Input.IsPopupOpen) == "function" and Input.IsPopupOpen())
+			or (Menu and type(Menu.Opened) == "function" and Menu.Opened()) then return false end
+		if not Players or not Players.GetLocal or not Player or not Player.GetSelectedUnits then return false end
+		local pl = Players.GetLocal()
+		local selected = pl and Player.GetSelectedUnits(pl)
+		if not selected or #selected ~= 1 or selected[1] ~= me then return false end
+		local tp = type(Player.GetTeamPlayer) == "function" and Player.GetTeamPlayer(pl)
+		return type(tp) ~= "table" or tp.override_selection_entity == nil or tp.override_selection_entity == me
+	end
+
+	local function can_turn(me, ab, now)
+		if state.stance ~= "katana" or state.stance_observed ~= "katana" or state.expected_stance
+			or NPC.GetAbility(me, "kez_echo_slash") ~= ab
+			or H.is_any_kez_cast_phase(me) or H.is_self_channeling_or_tp(me) or H.is_parrying(me)
+			or H.is_in_raptor_dance(me) or now < state.claw_flight_until or now < state.escape_claw_until
+			or now < state.dodge_move_until or now < (state.tick_cache.manual_blink_until or 0) then return false end
+		local s = Enum.ModifierState
+		if (cfg.rupture_safe and (NPC.HasModifier(me, "modifier_bloodseeker_rupture") or NPC.HasModifier(me, "modifier_puck_coiled")))
+			or NPC.HasState(me, s.MODIFIER_STATE_STUNNED) or NPC.HasState(me, s.MODIFIER_STATE_HEXED)
+			or NPC.HasState(me, s.MODIFIER_STATE_ROOTED) or NPC.HasState(me, s.MODIFIER_STATE_SILENCED)
+			or (s.MODIFIER_STATE_COMMAND_RESTRICTED and NPC.HasState(me, s.MODIFIER_STATE_COMMAND_RESTRICTED))
+			or (s.MODIFIER_STATE_OUT_OF_GAME and NPC.HasState(me, s.MODIFIER_STATE_OUT_OF_GAME)) then return false end
+		local busy, tag = H.foreign_busy(me, now)
+		return not busy or tag == "passive_move"
+	end
+
+	local function guard_cast(me, ab, now)
+		local until_at = now + (Ability.GetCastPoint(ab, true) or 0) + H.get_ping() + 0.08
+		state.tick_cache.manual_echo = { owner=me, ab=ab, serial=state.orders.serial, at=now, deadline=until_at }
+		state.tick_cache.manual_guard = until_at
+	end
+
+	function H.aim_manual_echo(me, ab, now)
+		local tc, ord = state.tick_cache, state.orders
+		local prev = tc.manual_echo
+		tc.manual_echo = nil
+		if state.life_hero ~= me or not owns_input(me) or not Entity.IsAbility(ab) or Ability.IsHidden(ab) then return false end
+		if not H.ab_ready(ab, NPC.GetMana(me), now) then
+			if prev and not prev.dx then tc.manual_echo = prev end
+			return false
+		end
+		if not cfg.manual_echo_cursor or H.detect_stance(me) ~= "katana" or not can_turn(me, ab, now) then return false end
+		local cursor = Input.GetWorldCursorPos()
+		local x,y,z = H.unit_xy(me)
+		if not x or not cursor or not cursor.x or not cursor.y then return false end
+		local dx, dy = cursor.x-x, cursor.y-y
+		local d = math.sqrt(dx*dx + dy*dy)
+		if not (d >= 16 and d < math.huge) then return false end
+		dx, dy = dx/d, dy/d
+		if facing(me, dx, dy) ~= false then return false end
+		if prev and prev.dx and prev.ab == ab and prev.serial == ord.serial and now >= prev.at and now < prev.deadline
+			and dx*prev.dx + dy*prev.dy > 0.999 then
+			tc.manual_echo = prev
+			return true
+		end
+		H.cache_fountains(me, now)
+		if not GridNav or not GridNav.IsTraversable or not GridNav.IsTraversableFromTo then return false end
+		local origin = Vector(x, y, z)
+		local running = NPC.IsRunning(me) == true
+		local vx, vy = 0, 0
+		if running then
+			vx, vy = H.predicted_velocity(me, now)
+		end
+		local lat = running and math.min(0.16, H.get_ping() + 0.034) or 0
+		local bx, by = x + vx * lat, y + vy * lat
+		local steps = running and { math.min(math.max(d, 96), 120), math.min(d, 48), 28 } or { math.min(d, 48), 28, 18 }
+		local pos
+		for i = 1, #steps do
+			local st = steps[i]
+			local cand = Vector(bx + dx * st, by + dy * st, z)
+			if GridNav.IsTraversable(cand) and GridNav.IsTraversableFromTo(origin, cand, false) then
+				if H.is_segment_in_danger_zone(me, x, y, cand.x, cand.y, now, 24) then
+					if i == 1 then return false end
+				else
+					pos = cand
+					break
+				end
+			end
+		end
+		if not pos then return false end
+		local turn = type(NPC.GetTimeToFacePosition) == "function" and NPC.GetTimeToFacePosition(me, pos) or 0
+		local eta = turn + H.get_ping()
+		if not (turn >= 0 and eta < 0.65) then return false end
+		local p = { owner=me, ab=ab, serial=ord.serial, at=now, deadline=now + H.clamp(eta + 0.14, 0.30, 0.65),
+			dx=dx, dy=dy, x=x, y=y, tx=pos.x, ty=pos.y, running=running }
+		tc.manual_echo = p
+		if not H.issue_move(me, pos, now, "manual_echo_turn") then
+			if tc.manual_echo == p then tc.manual_echo = nil end
+			return false
+		end
+		if tc ~= state.tick_cache or tc.manual_echo ~= p then return true end
+		tc.walk = nil
+		p.serial = ord.serial
+		return true
+	end
+
+	function H.tick_manual_echo(me, now)
+		local tc = state.tick_cache
+		local p = tc.manual_echo
+		if not p then return false end
+		tc.manual_echo = nil
+		if p.owner ~= me or p.serial ~= state.orders.serial or now < p.at or now > p.deadline
+			or not Entity.IsAbility(p.ab) or p.ab ~= state.ab.echo or Ability.IsHidden(p.ab) then return false end
+		if not p.dx then
+			if not H.is_ab_in_phase(p.ab) and (Ability.GetCooldown(p.ab) or 0) > 0 then return false end
+			tc.manual_echo = p
+			return true
+		end
+		if not cfg.manual_echo_cursor or not owns_input(me) or not can_turn(me, p.ab, now)
+			or not H.ab_ready(p.ab, NPC.GetMana(me), now) then return false end
+		local x, y = H.unit_xy(me)
+		local max_disp = p.running and 140 or 80
+		if not x or H.dist2d_xy(x, y, p.x, p.y) > max_disp or H.is_segment_in_danger_zone(me,x,y,p.tx,p.ty,now,24) then return false end
+		if not facing(me, p.dx, p.dy) then
+			tc.manual_echo = p
+			return true
+		end
+		if H.issue_cast_no_target(me, p.ab, now, false, "manual_echo") then
+			guard_cast(me, p.ab, now)
+			return true
+		end
+		return false
+	end
+end
+
+function H.clear_manual_cast()
+	local tc = state.tick_cache
+	local p = tc.manual_cast
+	if not p then return end
+	if tc.manual_guard == p.deadline then tc.manual_guard = nil end
+	tc.manual_cast = nil
+end
+
+function H.manual_shift_held()
+	local bc = Enum and Enum.ButtonCode
+	if not bc or not Input or type(Input.IsKeyDown) ~= "function" then return false end
+	return (bc.KEY_LSHIFT ~= nil and Input.IsKeyDown(bc.KEY_LSHIFT, true) == true)
+		or (bc.KEY_RSHIFT ~= nil and Input.IsKeyDown(bc.KEY_RSHIFT, true) == true)
+end
+
+function H.guard_manual_cast(me, ab, nm, now, queued, prior)
+	local tick = GlobalVars and type(GlobalVars.GetIntervalPerTick) == "function" and GlobalVars.GetIntervalPerTick()
+	if not tick or tick <= 0 or tick > 0.1 then tick = 1/30 end
+	local grace = math.min(0.35, H.get_ping() + (queued and 2 or 1) * tick)
+	local tc = state.tick_cache
+	tc.manual_guard = now + grace
+	tc.manual_cast = {
+		ab=ab, owner=me, serial=state.orders.serial, at=now, deadline=tc.manual_guard, grace=grace,
+		queued=queued, prior=prior,
+		cd=Ability.GetCooldown(ab) or 0, charges=Ability.GetCurrentCharges(ab) or 0,
+		wait_bkb=nm == "item_black_king_bar" and not NPC.HasModifier(me, "modifier_black_king_bar_immune"),
+	}
+end
+
+function H.tick_manual_cast(me, now)
+	local tc = state.tick_cache
+	local p = tc.manual_cast
+	if not p then return false end
+	if p.owner == me and p.serial == state.orders.serial and now >= p.at and Entity.IsAbility(p.ab) then
+		local phase = H.is_ab_in_phase(p.ab)
+		if phase or (p.queued and not p.phase and (H.is_ab_in_phase(p.prior) or H.is_any_kez_cast_phase(me))) then
+			p.phase = phase
+			p.deadline = now + p.grace
+			tc.manual_guard = p.deadline
+			return true, true
+		end
+		if not p.phase and now <= p.deadline + 0.00001
+			and (Ability.GetCooldown(p.ab) or 0) <= p.cd
+			and (Ability.GetCurrentCharges(p.ab) or 0) >= p.charges
+			and not (p.wait_bkb and NPC.HasModifier(me, "modifier_black_king_bar_immune")) then
+			return true
+		end
+	end
+	H.clear_manual_cast()
+	return false
+end
 
 function H.on_prepare_unit_orders(data)
 	if not data then
@@ -5088,12 +5372,6 @@ function H.on_prepare_unit_orders(data)
 	if data.player and Players and type(Players.GetLocal) == "function" and data.player ~= Players.GetLocal() then
 		return true
 	end
-	if data.ability and Entity.IsAbility(data.ability) then
-		local anm = Ability.GetName(data.ability) or ""
-		if anm == "item_power_treads" then
-			return true
-		end
-	end
 	local uo = Enum and Enum.UnitOrder
 	local o = data.order
 	if not uo or not o then
@@ -5103,7 +5381,12 @@ function H.on_prepare_unit_orders(data)
 	local id = tostring(data.identifier or "")
 	local pi = Enum and Enum.PlayerOrderIssuer
 	local local_order = (id == "" or id == "unknown") and (not pi or data.orderIssuer ~= pi.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY)
-	local is_human = local_order and (now - (state.last_user_input_at or -999)) <= 0.30
+	local age = now - (state.last_user_input_at or -999)
+	local is_human = local_order and age >= 0 and age <= 0.30
+	if data.ability and Entity.IsAbility(data.ability) and Ability.GetName(data.ability) == "item_power_treads" then
+		if is_human and data.queue then state.tick_cache.parry_cancel_at = now end
+		return true
+	end
 	local is_cast = (o == uo.DOTA_UNIT_ORDER_CAST_POSITION or o == uo.DOTA_UNIT_ORDER_CAST_TARGET
 		or o == uo.DOTA_UNIT_ORDER_CAST_NO_TARGET or (uo.DOTA_UNIT_ORDER_CAST_TARGET_TREE and o == uo.DOTA_UNIT_ORDER_CAST_TARGET_TREE))
 	local is_stop = (o == uo.DOTA_UNIT_ORDER_STOP or o == uo.DOTA_UNIT_ORDER_HOLD_POSITION)
@@ -5119,6 +5402,24 @@ function H.on_prepare_unit_orders(data)
 		state.stack_attack = nil
 		H.cancel_stack(now)
 	end
+	local queued = data.queue or (is_human and H.manual_shift_held())
+	local manual_echo = is_human and not queued and o == uo.DOTA_UNIT_ORDER_CAST_NO_TARGET
+		and data.ability and data.ability == state.ab.echo
+	local turning = false
+	local prior
+	if state.tick_cache.manual_cast and (is_cast or is_stop or (not queued and (is_move or H.stack_takes_control(o, uo)))) then
+		if is_cast and queued then prior = state.tick_cache.manual_cast.ab end
+		if is_stop and local_order then is_human = true end
+		H.clear_manual_cast()
+	end
+	if is_human and (is_cast or is_stop or queued) then state.tick_cache.parry_cancel_at = now end
+	if state.tick_cache.manual_echo and not manual_echo and (queued or is_cast or is_stop or is_move or H.stack_takes_control(o, uo)) then
+		state.tick_cache.manual_echo = nil
+		if local_order and not (is_cast and is_human and data.ability and Entity.IsAbility(data.ability)) then
+			local pause = is_stop and (cfg.manual_pause_ms or 280) / 1000 or 0.18
+			state.manual_pause_until = math.max(state.manual_pause_until, now + pause)
+		end
+	end
 
 	if is_cast and data.ability and Entity.IsAbility(data.ability) then
 		local ab_nm = Ability.GetName(data.ability) or ""
@@ -5127,16 +5428,20 @@ function H.on_prepare_unit_orders(data)
 			state.invis_guard_repress = false
 			state.invis_guard_escape_repress = false
 		end
+		local cp = Ability.GetCastPoint(data.ability, true) or 0
+		if DISPLACE_CAST_NAMES[ab_nm] and not queued then
+			local disp_ttl = cp + H.get_ping() + 0.12
+			state.tick_cache.manual_blink_until = math.max(state.tick_cache.manual_blink_until or 0, now + disp_ttl)
+		end
 		if ab_nm == "kez_shodo_sai" then
 			state.parry_external = true
 			state.parry_own = false
 			state.parry_started_at = now
 		end
-		local cp = Ability.GetCastPoint(data.ability, true) or 0
 		local ttl = cp + H.get_ping() + 0.16
 		local dispel = ab_nm == "item_disperser" and o == uo.DOTA_UNIT_ORDER_CAST_TARGET and data.target and Entity.IsEntity(data.target)
 		local self_cast = (ab_nm == "item_manta" or ab_nm == "item_black_king_bar") and o == uo.DOTA_UNIT_ORDER_CAST_NO_TARGET
-		if (dispel or self_cast) and not data.queue and Ability.GetCooldown(data.ability) == 0
+		if (dispel or self_cast) and not queued and Ability.GetCooldown(data.ability) == 0
 			and H.find_ready_item(me, ab_nm, NPC.GetMana(me), now) == data.ability then
 			if ab_nm == "item_manta" then
 				state.tick_cache.manual_manta = H.dodge_note_disjoint("manta", data.ability, now)
@@ -5147,7 +5452,11 @@ function H.on_prepare_unit_orders(data)
 				end
 			end
 		end
-		ord.observed_cast[data.ability] = now + ttl
+		if manual_echo then turning = H.aim_manual_echo(me, data.ability, now) end
+		if not turning then ord.observed_cast[data.ability] = now + ttl end
+		if is_human and not state.tick_cache.manual_echo then
+			H.guard_manual_cast(me, data.ability, ab_nm, now, queued, prior)
+		end
 		if o == uo.DOTA_UNIT_ORDER_CAST_TARGET and data.target and Entity.IsEntity(data.target) and Entity.IsNPC(data.target)
 			and not NPC.IsLinkensProtected(data.target) then
 			if HARD_CC_ITEMS[ab_nm] then
@@ -5188,10 +5497,10 @@ function H.on_prepare_unit_orders(data)
 		local tc = state.tick_cache
 		if is_cast or is_stop then
 			tc.manual_move = nil
-			tc.manual_guard = now + (is_stop and pause_s or (data.ability and Entity.IsAbility(data.ability)
-				and (Ability.GetCastPoint(data.ability, true) or 0) or 0) + H.get_ping() + 0.1)
+			if is_stop then tc.manual_guard = now + pause_s
+			elseif not tc.manual_cast then tc.manual_guard = tc.manual_echo and tc.manual_echo.deadline or now + H.get_ping() + 0.1 end
 		elseif is_move then
-			local p = (o == uo.DOTA_UNIT_ORDER_MOVE_TO_POSITION and not data.queue) and data.position
+			local p = (o == uo.DOTA_UNIT_ORDER_MOVE_TO_POSITION and not queued) and data.position
 			tc.manual_move = p and p.x and p.y and { x=p.x, y=p.y, at=now } or nil
 		end
 		if is_stop then
@@ -5221,7 +5530,7 @@ function H.on_prepare_unit_orders(data)
 	elseif is_move and id == "unknown" then
 		ord.passive = { at = now, until_at = now + 0.12 }
 	end
-	return true
+	return not turning
 end
 
 function H.physical_barrier(enemy)
@@ -5297,6 +5606,17 @@ local function mana_cover(enemy, t, mult, refill)
 	return limit, ratio
 end
 
+function H.mark_crit_factor(me)
+	local mark = state.ab.parry
+	if not mark or not Entity.IsAbility(mark) then return 1 end
+	local level = math.min(4, Ability.GetLevel(mark) or 0)
+	if level <= 0 then return 1 end
+	local base = 100 + 25 * level
+	local crit = H.positive_special(mark, "base_crit_pct", base)
+	if crit <= base and H.talent_learned(H.kez_talent(me, "mark_damage")) then crit = crit + 80 end
+	return math.max(1, crit / 100)
+end
+
 local function return_limit(me, target, own, t, info, aid)
 	local item = NPC.GetItem(target, "item_blade_mail", true)
 	local active = H.positive_special(item, "active_reflection_pct", 85)
@@ -5309,13 +5629,8 @@ local function return_limit(me, target, own, t, info, aid)
 		local pct = active + H.positive_special(item, "passive_reflection_pct", 15)
 		local attack = NPC.GetTrueDamage(me) or 0
 		local dmg = math.max(attack, type(NPC.GetTrueMaximumDamage) == "function" and (NPC.GetTrueMaximumDamage(me) or 0) or 0)
-		local mark = state.ab.parry
-		if info.has_mark and info.mark_rem + 0.035 >= t and mark and Entity.IsAbility(mark) and (Ability.GetLevel(mark) or 0) > 0 then
-			local base = 100 + 25 * math.min(4, Ability.GetLevel(mark))
-			local crit = H.positive_special(mark, "base_crit_pct", base)
-			local talent = H.kez_talent(me, "mark_damage")
-			if crit <= base and H.talent_learned(talent) then crit = crit + 80 end
-			dmg = dmg * math.max(1, crit / 100)
+		if info.has_mark and info.mark_rem + 0.035 >= t then
+			dmg = dmg * H.mark_crit_factor(me)
 		end
 		raw = H.positive_special(item, "passive_reflection_constant", 10) + dmg * pct * 0.01
 		if aid == "kez_kazurai_katana" then
@@ -5505,7 +5820,7 @@ function H.carapace_risk(me, enemy, own, now, eta)
 	return H.reflect_at(own, rem, eta, false)
 end
 
-function H.contact_risk(me, enemy, own, now, aid, dist, info)
+function H.contact_risk(me, enemy, own, now, aid, dist, info, pre_delay)
 	if not cfg.bm_safe or (aid ~= "kez_talon_toss" and aid ~= "kez_grappling_claw" and aid ~= "kez_kazurai_katana") then return false end
 	local mail = info and info.blade_mail or (not info and NPC.HasModifier(enemy, "modifier_item_blade_mail_reflect"))
 	if not mail and not echo_carapace_rem(enemy, now) then return false end
@@ -5521,9 +5836,16 @@ function H.contact_risk(me, enemy, own, now, aid, dist, info)
 				+ math.max(0, dist - H.positive_special(claw, "land_distance", 75)) / H.positive_special(claw, "grapple_speed", 1800)
 		end
 	end
+	eta = eta + (pre_delay or 0)
 	if mail and H.reflect_at(own, info.bm_rem or math.huge, eta, false)
 		and return_limit(me, enemy, own, eta, info, aid) then return true end
 	return H.carapace_risk(me, enemy, own, now, eta)
+end
+
+function H.lifesteal_floor(me)
+	local prop = Enum.ModifierFunction and Enum.ModifierFunction.MODIFIER_PROPERTY_LIFESTEAL_AMPLIFY_PERCENTAGE
+	if not prop or type(NPC.GetModifierProperty) ~= "function" then return 1 end
+	return H.clamp(1 + (NPC.GetModifierProperty(me,prop) or 0)*0.01,0,1)
 end
 
 function H.mail_cost(me, enemy, own, eta, fixed)
@@ -5553,11 +5875,7 @@ function H.mail_cost(me, enemy, own, eta, fixed)
 		lift = math.min(H.positive_special(s, "unholy_lifesteal_total_tooltip", 175),
 			H.positive_special(s, "lifesteal_percent", 25) + H.positive_special(s, "unholy_lifesteal_percent", 145)) * 0.01
 	end
-	local prop = Enum.ModifierFunction and Enum.ModifierFunction.MODIFIER_PROPERTY_LIFESTEAL_AMPLIFY_PERCENTAGE
-	if prop and type(NPC.GetModifierProperty) == "function" then
-		lift = lift * H.clamp(1 + (NPC.GetModifierProperty(me, prop) or 0) * 0.01, 0, 1)
-	end
-	return math.max(0, returned - hit * lift)
+	return math.max(0, returned - hit * lift * H.lifesteal_floor(me))
 end
 
 local function echo_reflect_points(me, enemy, own, now, mx, my, delay, count, gap, spent)
@@ -5703,15 +6021,25 @@ do
 	local function enemy_caster(me, src, x, y)
 		local team = Entity.GetTeamNum(me)
 		if src then return H.is_valid_enemy_hero(src, team, true) and src or nil end
-		local enemies = Heroes.InRadius(Vector(x,y,0), 2550, team, Enum.TeamType.TEAM_ENEMY, true, true)
+		local enemies = Heroes.GetAll()
 		local found
 		for i=1,enemies and #enemies or 0 do
 			local u = enemies[i]
-			if H.is_valid_enemy_hero(u, team, false) then
+			if H.is_valid_enemy_hero(u, team, true) then
+				local fog, name = H.no_vision(u), NPC.GetUnitName(u)
 				local a = NPC.GetAbility(u, "disruptor_glimpse")
-				if a and Entity.IsAbility(a) and (Ability.GetLevel(a) or 0) > 0 then
-					if found then return nil end
-					found = u
+				local known = a and Entity.IsAbility(a)
+				if fog and name == "npc_dota_hero_rubick" and not known then return nil end
+				if (known and (Ability.GetLevel(a) or 0) > 0) or (fog and name == "npc_dota_hero_disruptor") then
+					local in_range = fog
+					if not fog then
+						local ux, uy = H.unit_xy(u)
+						in_range = ux and H.dist2d_xy(x,y,ux,uy) <= 2550
+					end
+					if in_range then
+						if found and found ~= u then return nil end
+						found = u
+					end
 				end
 			end
 		end
@@ -5808,7 +6136,9 @@ do
 			local id = Entity.GetIndex(me)
 			if not id or id<=0 or (data.entity_id~=id and data.entity_for_modifiers_id~=id) then
 				if data.index and file=="disruptor_glimpse_targetstart" and not (data.entity and Entity.IsEntity(data.entity) and Entity.IsHero(data.entity) and Entity.GetTeamNum(data.entity)==Entity.GetTeamNum(me)) then
-					w.wait_attachment={id=data.index,at=GameRules.GetGameTime()}
+					local pending = w.wait_attachment or {}
+					w.wait_attachment = pending
+					pending[data.index] = pending[data.index] or GameRules.GetGameTime()
 				end
 				return
 			end
@@ -6021,6 +6351,12 @@ do
 			w = { me = me, path = {}, count = 0, last = 0, at = now - 1 }
 			state.return_watch = w
 		end
+		if w.wait_attachment then
+			for id, at in pairs(w.wait_attachment) do
+				if now < at or now - at >= 0.16 then w.wait_attachment[id] = nil end
+			end
+			if not next(w.wait_attachment) then w.wait_attachment = nil end
+		end
 		if w.pending then outcome(w, me, now) end
 		if w.cast then confirm_order(w,me,now) end
 		local update = now-w.at>=interval
@@ -6106,6 +6442,9 @@ do
 		local max_break = H.positive_special(claw,"max_distance_break",2000)
 		local cp = Ability.GetCastPoint(claw,true) or 0
 		local here = H.count_capable_threats_at(me,x,y,z,750)
+		local out = NetChannel and type(NetChannel.GetAvgLatency) == "function" and NetChannel.GetAvgLatency(Enum.Flow.FLOW_OUTGOING)
+		local flight_floor = not turning and not NPC.IsRunning(me) and ping <= 0.12 and finite(out) and out <= ping
+			and max(0, min(0.045, out - 0.017)) or 0
 		local before = H.count_capable_threats_at(me,p.x,p.y,z,850)
 		local best, value, best_pos, wait, check
 		for i=1,#trees+#temps do
@@ -6120,7 +6459,7 @@ do
 						local turn = NPC.GetTimeToFacePosition(me,pos)
 						if finite(turn) and turn >= 0 and turn < 0.32 then
 							local launch = turn + cp + ping
-							local latest = max(0,turn-0.017) + cp + (d-18)/proj - 0.024
+							local latest = max(0,turn-0.017) + cp + flight_floor + (d-18)/proj - 0.024
 							local earliest = launch + 0.024
 							local score = d + abs((rem - (earliest+latest)*0.5)) * 300 + 50*turn
 							if (not turning or (turn<0.16 and ping<=0.08 and rem>=earliest+0.032 and rem<=latest-0.032)) and latest >= earliest + 0.034 and rem >= earliest and (not best or score < value)
@@ -6195,7 +6534,7 @@ do
 				and now>=(state.orders.observed_cast[a] or 0)
 		end
 		local can_q=H.ab_enabled_in_ui("kez_echo_slash") and ready(q)
-		local can_w=p.tag==glimpse and cfg.dodge_use_claw_tree and H.ab_enabled_in_ui("kez_grappling_claw") and ready(claw)
+		local can_w=p.tag==glimpse and cfg.dodge_return_tree and H.ab_enabled_in_ui("kez_grappling_claw") and ready(claw)
 		if not can_q and not can_w then p.reason="Q_W_unavailable" return false end
 		local cp = can_q and Ability.GetCastPoint(q,true) or 0
 		local delay = cp + ping
@@ -6235,13 +6574,12 @@ do
 			if not H.issue_cast_no_target(me,q,now,false,"return_"..p.name.."_"..p.how) then return false end
 		end
 		p.sent = true
-		if p.tag==glimpse then
+		if cfg.debug_trace and p.tag==glimpse then
 			H.defense_log(now,"COMMIT",p.name,string.format("%s via=%s distance=%.0f",tree and "W" or "Q",p.how,H.dist2d_xy(ex,ey,p.x,p.y)),rem)
 		end
 		w.pending = { name=p.name, due=due, q=chosen, x=p.x, y=p.y, ex=ex, ey=ey, how=p.how, check=check }
 		state.dodge_last_at = now
 		state.dodge_save_grace_until = max(state.dodge_save_grace_until or 0, due + 0.09)
-		H.set_hud_reason(L("kez_hud_dodge"), "cast")
 		return true
 	end
 end
@@ -6434,10 +6772,11 @@ function H.toss_eta(me, enemy, dist, ping, info, now)
 	return delay + dist / speed, delay
 end
 
-function H.finish_hp(enemy, t, heal, refill, multiple)
-	local regen = type(NPC.GetHealthRegen) == "function" and (NPC.GetHealthRegen(enemy) or 0) or 0
+function H.finish_hp(enemy, t, heal, refill, multiple, first_damage)
+	local regen = type(NPC.GetHealthRegen) == "function" and math.max(0,NPC.GetHealthRegen(enemy) or 0) or 0
 	local hp = Entity.GetHealth(enemy) or 0
-	hp = math.min(math.max(hp, Entity.GetMaxHealth(enemy) or hp), hp + math.max(0, regen) * t)
+	local before = first_damage and math.max(0, math.min(t,first_damage)) or t
+	hp = math.min(math.max(hp, Entity.GetMaxHealth(enemy) or hp), hp+regen*before) + regen*(t-before)
 	if heal and heal > 0 then hp = multiple and hp + heal or math.min(hp + heal, Entity.GetMaxHealth(enemy) or hp) end
 	if may_avoid_damage(enemy) then return math.huge end
 	local limit, ratio = mana_cover(enemy, t, nil, refill)
@@ -6451,13 +6790,18 @@ local function unit_prop(unit, property)
 	return NPC.GetModifierProperty(unit, property) or 0
 end
 
+local function equipped_passive(unit, name)
+	local it = NPC.GetItem(unit, name, true)
+	if it and Entity.IsAbility(it) and (type(Item.IsItemEnabled) ~= "function" or Item.IsItemEnabled(it)) then return it end
+end
+
 function H.basic_hit_floor(me, enemy, mult, factor, bonus)
 	local props = Enum.ModifierFunction
 	local pierce = Enum.ModifierState.MODIFIER_STATE_CANNOT_MISS
 	local true_hit = pierce and NPC.HasState(me, pierce)
 	if not true_hit then
 		local blind = Enum.ModifierState.MODIFIER_STATE_BLIND
-		if (blind and NPC.HasState(me, blind)) or NPC.GetItem(enemy, "item_butterfly", true)
+		if (blind and NPC.HasState(me, blind)) or equipped_passive(enemy, "item_butterfly")
 			or NPC.HasModifier(enemy, "modifier_windrunner_windrun") then return 0 end
 	end
 	local damage = NPC.GetTrueDamage(me) or 0
@@ -6471,14 +6815,20 @@ function H.basic_hit_floor(me, enemy, mult, factor, bonus)
 		block = math.max(0, unit_prop(enemy, props.MODIFIER_PROPERTY_PHYSICAL_CONSTANT_BLOCK))
 		damage = damage * H.clamp(1 + unit_prop(me, props.MODIFIER_PROPERTY_DAMAGEOUTGOING_PERCENTAGE) / 100, 0, 1)
 	end
-	local item = NPC.GetItem(enemy, "item_crimson_guard", true) or NPC.GetItem(enemy, "item_vanguard", true)
-	if item and Entity.IsAbility(item) then
-		local ranged = type(NPC.IsRanged) == "function" and NPC.IsRanged(enemy)
+	local item = equipped_passive(enemy, "item_crimson_guard") or equipped_passive(enemy, "item_vanguard")
+	if item then
+		local ranged = type(NPC.IsRanged) == "function" and NPC.IsRanged(me)
 		local crimson = Ability.GetName(item) == "item_crimson_guard"
 		local fallback = (crimson and 75 or 50) - (ranged and 25 or 0)
 		block = math.max(block, H.positive_special(item, ranged and "block_damage_ranged" or "block_damage_melee", fallback))
 	end
 	return math.max(0, damage - block) * mult
+end
+
+function H.echo_hit_floor(me,enemy,ab,mult)
+	local lv = math.min(4,math.max(1,Ability.GetLevel(ab) or 1))
+	local pct = H.positive_special(ab,"katana_echo_damage",15+lv*15)
+	return H.basic_hit_floor(me,enemy,mult,math.min(1,pct>1 and pct*0.01 or pct),H.positive_special(ab,"echo_base_damage",10+lv*30))
 end
 
 function H.physical_floor_mult(enemy)
@@ -6519,7 +6869,18 @@ function H.dance_velocity(e,now,mx,my,ex,ey,held)
 		local k = math.max(1,speed/v)
 		return vx*k,vy*k
 	end
-	if not held then return 0,0 end
+	if not held or NPC.IsAttacking(e) or H.is_self_channeling_or_tp(e) then return 0,0 end
+	local prev = state.vel[e]
+	if prev and now >= prev.at and now-prev.at <= 0.35 and speed > 0 then
+		local prior_speed = math.sqrt(prev.vx*prev.vx + prev.vy*prev.vy)
+		if prior_speed >= math.max(80,speed*0.40) then
+			local f = Entity.GetRotation(e)
+			local look = f and type(f.GetForward) == "function" and f:GetForward() or nil
+			if look and prev.vx*look.x + prev.vy*look.y >= prior_speed*0.8 then
+				return prev.vx*speed/prior_speed, prev.vy*speed/prior_speed
+			end
+		end
+	end
 	if speed <= 0 and type(NPC.GetBaseSpeed) == "function" then speed = NPC.GetBaseSpeed(e) or 0 end
 	if speed <= 0 then speed = 300 end
 	local dist = H.dist2d_xy(mx,my,ex,ey)
@@ -6536,6 +6897,7 @@ local function fighting_nearby(e,mx,my,now)
 	local reach = (NPC.GetAttackRange(e) or 150)+(NPC.GetAttackRangeBonus(e) or 0)+65
 	if d > math.max(750,reach) then return false end
 	if NPC.IsAttacking(e) and d <= reach then return true end
+	if d <= 425 and NPC.HasState(e,Enum.ModifierState.MODIFIER_STATE_ROOTED) then return true end
 	if NPC.IsRunning(e) then
 		local vx,vy = H.predicted_velocity(e,now)
 		local next_d = H.dist2d_xy(mx,my,x+vx*0.45,y+vy*0.45)
@@ -6591,7 +6953,7 @@ function H.calc_raptor_value(me, now, opts)
 	local meepos
 	local min_kills = secure and math.max(2, cfg.raptor_min_enemies or 2) or 0
 	local est_heal = 0
-	local bm_danger, shell_danger, bm_lethal, bm_loss = false, false, false, 0
+	local bm_danger, shell_danger, bm_lethal, bm_heavy, bm_loss = false, false, false, false, 0
 	local own = H.inspect_self(me, now)
 	local listed = list and #list or 0
 	local seen = listed > 1 and {} or nil
@@ -6650,7 +7012,13 @@ function H.calc_raptor_value(me, now, opts)
 					if not skip_inv and not unknown_immune and math.max(protected_until, ethereal_rem) <= t1 + (strikes - 1) * interval then
 						local vx,vy = H.dance_velocity(e,now,mx,my,ex,ey,held or cc_rem > 0)
 						local may_stay = (held or cc_rem > 0) and H.dist2d_xy(mx,my,ex,ey) <= rad
+						local e_max = Entity.GetMaxHealth(e) or 1000
+						local mult = H.physical_floor_mult(e)
+						local per_strike = (base_dmg + e_max * (max_hp_pct / 100)) * mult
+						local barrier = H.physical_barrier(e)
+						local e_hp_left = (Entity.GetHealth(e) or 0) + barrier
 						local hits, last_hit = 0, 0
+						local shield_rem, shield_ratio = mana_cover(e, t1 + (strikes - 1) * interval, mult)
 						for k = 1, strikes do
 							local tk = t1 + (k - 1) * interval
 							if tk >= (banish_rem - 0.03) and tk >= ethereal_rem and tk >= protected_until then
@@ -6659,20 +7027,21 @@ function H.calc_raptor_value(me, now, opts)
 								local stays = H.dist2d_xy(mx,my,ex+vx*late,ey+vy*late) <= rad
 								if inside and stays then hits, last_hit = hits + 1, tk end
 								if cfg.bm_safe and not is_illu and (inside or stays or may_stay) then
-									if bm_rem and H.reflect_at(own, bm_rem, tk, false) then
-										bm_loss = bm_loss + H.mail_cost(me, e, own, tk, base_dmg + (Entity.GetMaxHealth(e) or 1000) * max_hp_pct * 0.01)
+									if bm_rem and e_hp_left > 0 and H.reflect_at(own, bm_rem, tk, false) then
+										bm_loss = bm_loss + H.mail_cost(me, e, own, tk, base_dmg + e_max * max_hp_pct * 0.01)
 										bm_lethal = bm_loss >= own.hp + H.physical_barrier(me)
 										if bm_lethal or H.reflect_at(own, bm_rem, tk, true) then bm_danger = true end
 									end
 									if H.carapace_risk(me, e, own, now, tk) then bm_danger, shell_danger = true, true end
 								end
+								if inside and stays then
+									local absorbed = math.min(shield_rem, per_strike * shield_ratio)
+									shield_rem = shield_rem - absorbed
+									e_hp_left = e_hp_left - math.max(0, per_strike - absorbed)
+								end
 							end
 						end
 						if hits > 0 then
-							local e_max = Entity.GetMaxHealth(e) or 1000
-							local mult = H.physical_floor_mult(e)
-							local per_strike = (base_dmg + e_max * (max_hp_pct / 100)) * mult
-							local barrier = H.physical_barrier(e)
 							local limit, ratio = mana_cover(e, last_hit, mult)
 							local hit_dmg = math.max(0, per_strike * hits - math.min(limit, per_strike * hits * ratio) - barrier)
 							local usable = math.min(hit_dmg, math.max(0, Entity.GetHealth(e) or 0))
@@ -6683,10 +7052,11 @@ function H.calc_raptor_value(me, now, opts)
 								if hit_dmg > 0 then
 									if secure and (not main_secured or secured < min_kills) and hit_dmg >= (Entity.GetHealth(e) or math.huge) then
 										local strike = per_strike
+										local first_damage = last_hit - interval*(hits-1-math.floor(barrier/strike))
 										for n = 1, hits do
 											local when = last_hit - interval * (hits - n)
 											if strike * n >= H.finish_hp(e, when) + barrier then
-												if H.secure_dance_hit(me, e, own, now, when, strike * n - barrier, n, e == target_u and opts.primary or nil) then
+												if H.secure_dance_hit(me, e, own, now, when, strike * n - barrier, n, e == target_u and opts.primary or nil, first_damage) then
 													if NPC.GetUnitName(e) == "npc_dota_hero_meepo" then
 														local owner = Hero.GetPlayerID(e) or -1
 														meepos = meepos or {}
@@ -6731,8 +7101,14 @@ function H.calc_raptor_value(me, now, opts)
 			end
 		end
 	end
-	if est_heal > 0 and H.healing_disabled(me) then est_heal = 0 end
-	return { secured = secured, main_secured = main_secured, real_count = real_c, distinct_count = distinct, fighting_count = fighting, reliable_count = rel_c, total_hits = tot_hits, tgt_hits = tgt_hits, tgt_dmg = tgt_dmg, tgt_first = tgt_first, tgt_per = tgt_per, tgt_interval = tgt_interval, tgt_barrier = tgt_barrier, tgt_can_finish_attack = tgt_can_finish_attack, illu_count = illu_c, total_dmg = tot_dmg, est_heal = est_heal, radius = rad, bm_danger = bm_danger, shell_danger = shell_danger, bm_lethal = bm_lethal }
+	local no_heal = H.healing_disabled(me)
+	if est_heal > 0 then
+		est_heal = no_heal and 0 or est_heal*H.lifesteal_floor(me)
+	end
+	if cfg.bm_safe and no_heal and own.hp_pct <= 70 and bm_loss > 0 and bm_loss >= (own.hp + H.physical_barrier(me)) * 0.75 then
+		bm_heavy, bm_danger = true, true
+	end
+	return { secured = secured, main_secured = main_secured, real_count = real_c, distinct_count = distinct, fighting_count = fighting, reliable_count = rel_c, total_hits = tot_hits, tgt_hits = tgt_hits, tgt_dmg = tgt_dmg, last_strike = t1 + (strikes-1)*interval, strike_count = strikes, tgt_first = tgt_first, tgt_per = tgt_per, tgt_interval = tgt_interval, tgt_barrier = tgt_barrier, tgt_can_finish_attack = tgt_can_finish_attack, illu_count = illu_c, total_dmg = tot_dmg, est_heal = est_heal, radius = rad, bm_danger = bm_danger, shell_danger = shell_danger, bm_lethal = bm_lethal, bm_heavy = bm_heavy }
 end
 
 function H.count_unmarked_in_radius(me, radius, enough, focus, now)
@@ -6747,8 +7123,8 @@ function H.count_unmarked_in_radius(me, radius, enough, focus, now)
 			if H.is_valid_enemy_hero(e, my_team, false)
 				and not (Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME and NPC.HasState(e,Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME))
 				and not NPC.HasState(e,Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
-				and (not focus or e == focus or (not NPC.HasState(e,Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE)
-					and not NPC.HasState(e,Enum.ModifierState.MODIFIER_STATE_ATTACK_IMMUNE) and fighting_nearby(e,mx,my,now))) then
+				and (not focus or (not NPC.HasState(e,Enum.ModifierState.MODIFIER_STATE_ATTACK_IMMUNE)
+					and (e == focus or fighting_nearby(e,mx,my,now)))) then
 				local mods = NPC.GetModifiers(e)
 				local marked = false
 				if mods then
@@ -6806,18 +7182,26 @@ function H.find_behind_blink_pos(me, enemy, max_blink_rng, now)
 	local min_d = cfg.blink_min_dist or 320
 	local max_d = max_blink_rng or 1200
 	local kat_lim = H.katana_e_range(me) - 20
+	if kat_lim < 56 then return nil end
 	local offset = math.min(105, kat_lim)
-	local angles = { 0, 25, -25 }
+	local vx, vy = H.predicted_velocity(enemy, now, 1)
+	local lead = math.min(0.27, H.get_ping() + H.face_time(me, enemy) + 0.065)
+	local lx, ly = vx * lead, vy * lead
+	local delta = math.sqrt(lx * lx + ly * ly)
+	if delta > 64 then lx, ly = lx * 64 / delta, ly * 64 / delta end
+	local px, py = ex + lx, ey + ly
+	local angles = { 0, 25, -25, 40, -40 }
 	for i = 1, #angles do
 		local rad = math.rad(angles[i])
 		local cs, sn = math.cos(rad), math.sin(rad)
 		local rx = bx0 * cs - by0 * sn
 		local ry = bx0 * sn + by0 * cs
-		local tx = ex + rx * offset
-		local ty = ey + ry * offset
+		local tx = px + rx * offset
+		local ty = py + ry * offset
 		local d_jump = H.dist2d_xy(mx, my, tx, ty)
 		local d_enemy = H.dist2d_xy(tx, ty, ex, ey)
-		if d_jump >= min_d and d_jump <= max_d and d_enemy <= kat_lim then
+		local behind_now = (tx-ex)*bx0 + (ty-ey)*by0
+		if d_jump >= min_d and d_jump <= max_d and d_enemy >= 40 and d_enemy <= kat_lim and behind_now >= 0.61 * d_enemy then
 			if not H.is_pos_in_danger_zone(me, tx, ty, now, 24) then
 				local bp = Vector(tx, ty, ez or 0)
 				if not (GridNav and type(GridNav.IsTraversable) == "function") or GridNav.IsTraversable(bp) then
@@ -7253,18 +7637,7 @@ function H.item_allowed_combo(name)
 	if H.item_is_neutral(name) then
 		return cfg.neutrals_enable and (ui.neutral_items:Get(name) == true)
 	end
-	return ui.combo_items:Get(name) == true
-end
-
-function H.item_allowed_linken(name)
-	if not name or not cfg.items_enable or not cfg.linken_enable then
-		return false
-	end
-	if K.LINKEN_FORBIDDEN[name] then
-		return false
-	end
-	local norm = H.item_norm_name(name)
-	return ui.linken_items:Get(norm) == true
+	return ui.combo_items:Get(H.item_norm_name(name)) == true
 end
 
 function H.item_permission_mask(name)
@@ -7548,13 +7921,13 @@ function H.try_break_linken(me, enemy, enemy_info, mana, now, skip_items)
 		for i = 1, #list do
 			local nm = list[i]
 			if nm and not K.LINKEN_FORBIDDEN[nm] and not (skip_items and skip_items[nm]) then
-				local skip_force = enemy_info.allied_big_cc and (nm == "item_force_staff" or nm == "item_hurricane_pike")
+				local skip_force = enemy_info.allied_big_cc and (nm == "item_force_staff" or nm == "item_hurricane_pike" or nm == "item_cyclone" or nm == "item_wind_waker")
 				if not skip_force then
 					local it = (nm == "item_dagon") and H.find_ready_dagon(me, mana, now) or H.find_ready_item(me, nm, mana, now)
 					if it then
 						local rng = H.eff_cast_range(me, it, enemy)
 						if dist <= rng then
-							if nm == "item_disperser" and state.active_mode == "COMBO" and not state.locked_slot
+							if nm == "item_disperser" and state.active_mode == "COMBO" and not H.slot_steps_active()
 								and not enemy_info.is_channeling and not enemy_info.is_tp and H.item_allowed_combo(nm)
 								and H.cleanse_control(me, H.inspect_self(me, now), now) then
 								return false
@@ -7624,10 +7997,15 @@ function H.try_distiller_ally_heal(me, now)
 	if not it then return false end
 	if H.is_self_channeling_or_tp(me) or H.is_parrying(me) or H.is_in_raptor_dance(me) or H.is_any_kez_cast_phase(me) then return false end
 	if H.foreign_busy(me, now) then return false end
-	if NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_INVISIBLE)
-		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_STUNNED)
-		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_HEXED)
-		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_MUTED)
+	if H.inspect_self(me, now).in_fountain then return false end
+	local s = Enum.ModifierState
+	if NPC.HasState(me, s.MODIFIER_STATE_INVISIBLE)
+		or NPC.HasState(me, s.MODIFIER_STATE_STUNNED)
+		or NPC.HasState(me, s.MODIFIER_STATE_HEXED)
+		or NPC.HasState(me, s.MODIFIER_STATE_MUTED)
+		or (s.MODIFIER_STATE_NIGHTMARED and NPC.HasState(me, s.MODIFIER_STATE_NIGHTMARED))
+		or (s.MODIFIER_STATE_COMMAND_RESTRICTED and NPC.HasState(me, s.MODIFIER_STATE_COMMAND_RESTRICTED))
+		or (s.MODIFIER_STATE_OUT_OF_GAME and NPC.HasState(me, s.MODIFIER_STATE_OUT_OF_GAME))
 	then
 		return false
 	end
@@ -7641,8 +8019,12 @@ function H.try_distiller_ally_heal(me, now)
 	local best_pct = cfg.distiller_ally_hp or 55
 	for i = 1, #allies do
 		local a = allies[i]
+		local ax, ay = H.unit_xy(a)
+		local ally_fountain = ax and NPC.HasModifier(a, "modifier_fountain_aura_buff")
+			and state.fountain_pos and H.dist2d_xy(ax, ay, state.fountain_pos.x, state.fountain_pos.y) <= 1200
 		if a and Entity.IsEntity(a) and Entity.IsAlive(a) and not Entity.IsDormant(a) and not NPC.IsIllusion(a)
 			and not NPC.HasState(a, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
+			and not ally_fountain
 			and not (Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME ~= nil and NPC.HasState(a, Enum.ModifierState.MODIFIER_STATE_OUT_OF_GAME))
 			and not (Enum.ModifierState.MODIFIER_STATE_UNTARGETABLE ~= nil and NPC.HasState(a, Enum.ModifierState.MODIFIER_STATE_UNTARGETABLE))
 		then
@@ -7705,7 +8087,7 @@ function H.satanic_reflect_gap(me, enemy, own, now, info)
 	if H.ab_off_cd(ab.raptor, own.mana) then
 		local val = H.calc_raptor_value(me, now, { target = enemy })
 		local combo_rap = state.active_mode == "COMBO" and H.ab_enabled_in_ui("kez_raptor_dance") and plan_has_step("kez_raptor_dance") and H.raptor_allowed(me, enemy, info, own, val, own.mana)
-		local save_rap = cfg.auto_save and cfg.save_use_raptor and val.real_count >= 1 and not (cfg.bm_safe and val.bm_danger)
+		local save_rap = cfg.auto_save and cfg.save_use_raptor and val.real_count >= 1 and not H.raptor_reflect_unsafe(val, own)
 		if (combo_rap or save_rap) and val.tgt_hits > 0 and not val.bm_danger then return false, "raptor" end
 	end
 	if state.active_mode == "COMBO" and not own.rooted and not own.coiled
@@ -7771,7 +8153,7 @@ end
 
 do
 	local function dual_target(me, enemy, own, info, dist, item, now)
-		if not info.has_dispellable_save or state.active_mode ~= "COMBO" or state.locked_slot or state.custom_plan
+		if not info.has_dispellable_save or state.active_mode ~= "COMBO" or H.slot_steps_active()
 			or state.target ~= enemy or not own.basic_complete or own.basic_relief <= 0.25 or own.hp_pct <= 58
 			or own.invis or own.debuff_immune or own.disarmed or own.coiled or own.ruptured or own.muted
 			or info.is_tp or info.is_channeling or info.linken or info.lotus or info.debuff_immune or info.blade_mail or info.no_damage
@@ -7819,7 +8201,7 @@ function H.dispel_active_save(me, enemy, info, item, now, dist)
 	local ord = state.orders
 	if not info.is_channeling and ord.last_action == "item_disperser" and ord.last_target == enemy
 		and now < (ord.sent_name.item_disperser or 0) then return false end
-	if state.active_mode == "COMBO" and not state.locked_slot and info.has_dispellable_save and H.item_allowed_combo("item_disperser") then
+	if state.active_mode == "COMBO" and not H.slot_steps_active() and info.has_dispellable_save and H.item_allowed_combo("item_disperser") then
 		local own = H.inspect_self(me, now)
 		if H.cleanse_control(me, own, now) then
 			local disp = H.find_ready_item(me, "item_disperser", own.mana, now)
@@ -7882,14 +8264,15 @@ function H.try_combat_items(me, enemy, enemy_info, self_info, mana, now, phase, 
 		local planned_reason = nil
 		if blink ~= nil and dist >= blink_min and dist <= blink_max then
 			local max_jump = math.min(blink_max, blink_rng)
-			if blink_for_katana_e(me, enemy, enemy_info, self_info, mana, now, dist) then
+			local rear = blink_for_katana_e(me, enemy, enemy_info, self_info, mana - (Ability.GetManaCost(blink) or 0), now, dist)
+			if rear then
 				local behind_pos = H.find_behind_blink_pos(me, enemy, max_jump, now)
 				if behind_pos then
 					planned_bpos = behind_pos
 					planned_reason = blink_nm .. "_behind_e"
 				end
 			end
-			if not planned_bpos then
+			if not planned_bpos and not rear then
 				local want_d = math.max(0, dist - 105)
 				if want_d > max_jump then want_d = max_jump end
 				if want_d >= blink_min - 105 and want_d > 100 then
@@ -8252,7 +8635,7 @@ function H.try_neutral_items(me, enemy, enemy_info, self_info, mana, now)
 			if it then return H.issue_cast_target(it, enemy, now, false, "headband_peel") end
 		end
 	end
-	if H.item_allowed_combo("item_seeds_of_serenity") and self_info.hp_pct <= 85 then
+	if H.item_allowed_combo("item_seeds_of_serenity") and self_info.hp_pct <= 85 and not H.healing_disabled(me) then
 		local it = H.find_ready_item(me, "item_seeds_of_serenity", mana, now)
 		if it then return H.issue_cast_pos(it, mp, now, false, "seeds") end
 	end
@@ -8297,13 +8680,13 @@ function H.want_stance(me, target_stance, now)
 	return "wait"
 end
 
-function H.can_finish_behind_e(me, enemy, enemy_info, self_info, mana, now, max_rem)
-	if not cfg.katana_execute or not self_info.has_shard then return false end
+function H.can_finish_behind_e(me, enemy, enemy_info, self_info, mana, now, max_rem, slot)
+	if (not slot and not cfg.katana_execute) or not self_info.has_shard then return false end
 	if self_info.silenced or self_info.disarmed then return false end
 	if self_info.hp_pct <= 55 and H.katana_reflect(self_info, enemy_info, 0.14) then return false end
-	if H.carapace_risk(me, enemy, self_info, now, H.get_ping() + 0.14) then return false end
+	if H.contact_risk(me,enemy,self_info,now,"kez_kazurai_katana",0,enemy_info,0.14) then return false end
 	if enemy_info.out_of_game or enemy_info.untargetable then return false end
-	if not H.ab_enabled_in_ui("kez_kazurai_katana") then return false end
+	if not slot and not H.ab_enabled_in_ui("kez_kazurai_katana") then return false end
 	if enemy_info.linken or (cfg.reflect_safe and enemy_info.lotus) or enemy_info.ethereal or enemy_info.invuln then
 		return false
 	end
@@ -8313,6 +8696,7 @@ function H.can_finish_behind_e(me, enemy, enemy_info, self_info, mana, now, max_
 	if stance == "katana" then
 		if not H.ab_ready(kat, mana, now) then return false end
 	else
+		if stance ~= "sai" or (slot and not slot.auto_swap) then return false end
 		local sw = state.ab.switch
 		if not sw or not H.ab_ready(sw, 0, now) then
 			return false
@@ -8328,41 +8712,41 @@ function H.can_finish_behind_e(me, enemy, enemy_info, self_info, mana, now, max_
 	return true
 end
 
+function H.raptor_reflect_unsafe(val, own, allow_heavy)
+	return cfg.bm_safe and val.bm_danger and (val.shell_danger or val.bm_lethal or (not allow_heavy and val.bm_heavy) or own.hp_pct <= 60)
+end
+
 function H.raptor_allowed(me, enemy, enemy_info, self_info, val, mana)
-	if not val or val.real_count <= 0 or (enemy_info and enemy_info.no_damage and val.real_count < 2 and (val.tgt_hits or 0) <= 0) then
-		return false
-	end
-	if cfg.bm_safe and val.bm_danger and (val.shell_danger or val.bm_lethal or self_info.hp_pct <= 60) then
-		return false
-	end
-	local r_mode = cfg.raptor_mode or 0
-	if r_mode == 1 then
-		return (val.tgt_dmg or 0) > 0, "always"
-	end
+	if not val or val.real_count <= 0 or H.raptor_reflect_unsafe(val,self_info) then return false end
+	if enemy_info and enemy_info.no_damage and val.real_count < 2 and (val.tgt_hits or 0) <= 0 then return false end
+	local mode = cfg.raptor_mode or 0
+	if mode == 1 then return (val.tgt_dmg or 0) > 0, "always" end
 	local count = val.fighting_count or val.distinct_count or val.real_count
-	local heal = val.est_heal or 0
+	local heal = math.min(val.est_heal or 0, math.max(0,self_info.max_hp - self_info.hp))
 	if self_info.hp_pct <= (cfg.raptor_heal_hp or 45) and heal >= math.min(100, self_info.max_hp*0.06)
-		and (not val.tgt_can_finish_attack or self_info.hp_pct <= (cfg.save_hp_pct or 28)) then return true, "heal" end
-	local aoe_ok = count >= math.max(2,cfg.raptor_min_enemies or 2)
+		and (not val.tgt_can_finish_attack or count >= 2 or self_info.hp_pct <= (cfg.save_hp_pct or 28)) then return true, "heal" end
+	local group = count >= math.max(2,cfg.raptor_min_enemies or 2)
 		and ((val.reliable_count or 0) >= 1 or (val.total_hits or 0) >= 3)
-	if aoe_ok and self_info.hp_pct > (cfg.raptor_heal_hp or 45) and not enemy_info.is_channeling
-		and not val.main_secured and (val.tgt_dmg or 0) > 0 then
-		local hp = (Entity.GetHealth(enemy) or math.huge) + (val.tgt_barrier or 0)
-		if val.tgt_can_finish_attack then return false end
-		local mult = H.physical_floor_mult(enemy)
-		if hp <= (NPC.GetTrueDamage(me) or 0)*4*mult then
-			local mx,my = H.unit_xy(me)
-			local ex,ey = H.unit_xy(enemy)
-			local need = math.min(val.tgt_hits,math.ceil(hp/math.max(1,val.tgt_per)))
-			local deadline = math.min(1.40,val.tgt_first+math.max(0,need-1)*val.tgt_interval)
-			if mx and ex and H.spare_r_for_attacks(me,enemy,enemy_info,self_info,H.dist2d_xy(mx,my,ex,ey),
-				GameRules.GetGameTime(),deadline,mult,val.tgt_barrier or 0) then return false end
+	if group then
+		if count == 2 and self_info.hp_pct > (cfg.raptor_heal_hp or 45) and not enemy_info.is_channeling
+			and not val.main_secured and (val.tgt_dmg or 0) > 0 then
+			if val.tgt_can_finish_attack then return false end
+			local mult = H.physical_floor_mult(enemy)
+			local hp = (Entity.GetHealth(enemy) or math.huge) + (val.tgt_barrier or 0)
+			if hp <= (NPC.GetTrueDamage(me) or 0)*4*mult then
+				local mx,my = H.unit_xy(me)
+				local ex,ey = H.unit_xy(enemy)
+				local need = math.min(val.tgt_hits,math.ceil(hp/math.max(1,val.tgt_per)))
+				local deadline = math.min(1.40,val.tgt_first+math.max(0,need-1)*val.tgt_interval)
+				if mx and ex and H.spare_r_for_attacks(me,enemy,enemy_info,self_info,H.dist2d_xy(mx,my,ex,ey),
+					GameRules.GetGameTime(),deadline,mult,val.tgt_barrier or 0) then return false end
+			end
 		end
+		return true,"group"
 	end
-	if r_mode == 2 or aoe_ok then return aoe_ok, "group" end
-	if val.tgt_can_finish_attack or (val.tgt_hits or 0) <= 0 or (val.tgt_dmg or 0) < (Entity.GetHealth(enemy) or math.huge)
+	if mode == 2 or (val.tgt_hits or 0) <= 0 or (val.tgt_dmg or 0) <= 0
 		or enemy_info.borrowed or enemy_info.no_damage then return false end
-	return H.dance_finishes(me, enemy, enemy_info, self_info, val, mana, GameRules.GetGameTime()), "finish"
+	return H.dance_finishes(me, enemy, enemy_info, self_info, val, mana, GameRules.GetGameTime())
 end
 
 function H.echo_can_connect(me, enemy, info, now)
@@ -8541,17 +8925,17 @@ end
 
 function H.try_aghs_preserve(me, ab_name, cur_stance, enemy, enemy_info, self_info, dist, mana, now, urgent)
 	if urgent then return false end
+	if not state.first_move_done and ((cfg.first_stance == 1 and cur_stance == "katana")
+		or (cfg.first_stance == 2 and cur_stance == "sai")) then return false end
 	local wl = H.would_waste_link(me, ab_name, enemy, enemy_info, self_info, dist, mana, now)
 	if not wl then
 		return false
 	end
 	if wl == "wait_d" then
-		H.set_hud_reason("Wait Aghs D", "wait")
 		return true
 	end
 	local opp = (cur_stance == "katana") and "sai" or "katana"
 	if H.want_stance(me, opp, now) == "swapped" then
-		H.set_hud_reason("Aghs D -> " .. opp, "cast")
 		return true
 	end
 	return false
@@ -8621,13 +9005,11 @@ function H.try_cast_katana_e(me, enemy, enemy_info, self_info, exec_info, mana, 
 	end
 	local st = H.want_stance(me, "katana", now)
 	if st == "swapped" or st == "wait" then
-		H.set_hud_reason("Swap -> Katana E", "cast")
 		return true
 	elseif st ~= "ready" then
 		return false
 	end
 	if H.ab_ready(kat, mana, now) then
-		H.set_hud_reason(reason == "execute" and L("kez_hud_kill") or "Katana E", "cast")
 		return H.issue_cast_target(kat, enemy, now, false, reason or "katana_e")
 	end
 	return false
@@ -8646,17 +9028,14 @@ function H.try_cast_echo_slash(me, enemy, enemy_info, self_info, mana, now, urge
 	end
 	local st = H.want_stance(me, "katana", now)
 	if st == "swapped" or st == "wait" then
-		H.set_hud_reason("Swap -> Echo Slash", "cast")
 		return true
 	elseif st ~= "ready" then
 		return false
 	end
 	if not chk.aligned and chk.turn_pos then
-		H.set_hud_reason("Align Echo Slash", "wait")
 		return H.issue_move(me, chk.turn_pos, now, "echo_turn")
 	end
 	if H.ab_ready(echo, mana, now) then
-		H.set_hud_reason("Echo Slash", "cast")
 		return H.issue_cast_no_target(me, echo, now, false, "echo_slash")
 	end
 	return false
@@ -8680,13 +9059,11 @@ function H.try_cast_falcon_rush(me, enemy, enemy_info, self_info, mana, now, urg
 	end
 	local st = H.want_stance(me, "sai", now)
 	if st == "swapped" or st == "wait" then
-		H.set_hud_reason("Swap -> Falcon Rush", "cast")
 		return true
 	elseif st ~= "ready" then
 		return false
 	end
 	if H.ab_ready(fal, mana, now) then
-		H.set_hud_reason("Falcon Rush", "cast")
 		return H.issue_cast_no_target(me, fal, now, false, "falcon_rush")
 	end
 	return false
@@ -8712,13 +9089,11 @@ function H.try_cast_talon_toss(me, enemy, enemy_info, self_info, mana, now, urge
 	end
 	local st = H.want_stance(me, "sai", now)
 	if st == "swapped" or st == "wait" then
-		H.set_hud_reason("Swap -> Talon Toss", "cast")
 		return true
 	elseif st ~= "ready" then
 		return false
 	end
 	if H.ab_ready(toss, mana, now) then
-		H.set_hud_reason("Talon Toss", "cast")
 		local sent = H.issue_cast_target(toss, enemy, now, false, "talon_toss")
 		if sent and state.active_mode == "COMBO" and not enemy_info.is_channeling and H.spend_mode(enemy) ~= 0 then
 			H.observe_toss(me, enemy, enemy_info, dist, now, toss)
@@ -8729,7 +9104,7 @@ function H.try_cast_talon_toss(me, enemy, enemy_info, self_info, mana, now, urge
 end
 
 function H.try_cast_grappling_claw(me, enemy, enemy_info, self_info, mana, now, urgent)
-	if cfg.dodge_tornado and H.keep_tornado_claw(enemy, now) then return false end
+	if cfg.dodge_tornado_claw and H.keep_tornado_claw(enemy, now) then return false end
 	if self_info.silenced then return false end
 	if not H.ab_enabled_in_ui("kez_grappling_claw") then return false end
 	if self_info.rooted or self_info.coiled then return false end
@@ -8760,13 +9135,11 @@ function H.try_cast_grappling_claw(me, enemy, enemy_info, self_info, mana, now, 
 	end
 	local st = H.want_stance(me, "katana", now)
 	if st == "swapped" or st == "wait" then
-		H.set_hud_reason("Swap -> Grappling Claw", "cast")
 		return true
 	elseif st ~= "ready" then
 		return false
 	end
 	if H.ab_ready(claw, mana, now) then
-		H.set_hud_reason("Grappling Claw", "cast")
 		return H.issue_cast_target(claw, enemy, now, false, "grappling_claw")
 	end
 	return false
@@ -8783,47 +9156,65 @@ function H.veil_value(me, enemy, info, own, mana, now, checked)
 	local radius = H.positive_special(veil,"blast_radius",1500)-48
 	if dist > radius then return false end
 	if cfg.ravens_veil_mode == 1 then return H.count_unmarked_in_radius(me,radius,1) > 0, dist, "always" end
-	if info.has_mark or info.no_damage or info.invuln or info.untargetable
-		or info.out_of_game or info.ethereal or info.debuff_immune or info.borrowed or info.blade_mail or info.aeon
-		or own.invis or not ab.parry or not Entity.IsAbility(ab.parry) or (Ability.GetLevel(ab.parry) or 0) < 1 then return false end
+	if own.invis or not ab.parry or not Entity.IsAbility(ab.parry) or (Ability.GetLevel(ab.parry) or 0) < 1 then return false end
 	local broken = Enum.ModifierState.MODIFIER_STATE_PASSIVES_DISABLED
 	if broken and NPC.HasState(me,broken) then return false end
 	local ping = H.get_ping()
 	local wave = ping+(Ability.GetCastPoint(veil,true) or 0.30)+dist/H.positive_special(veil,"blast_speed",1500)
+	local need = cfg.ravens_veil_min_enemies or 1
+	local count = H.count_unmarked_in_radius(me,radius,math.max(3,need),enemy,now)
+	if count >= 3 and count >= need and not H.carapace_risk(me,enemy,own,now,wave) then return true,dist,"group" end
+	if info.has_mark or info.no_damage or info.invuln or info.untargetable
+		or info.out_of_game or info.ethereal or info.borrowed or info.blade_mail or info.aeon
+		or NPC.HasState(enemy,Enum.ModifierState.MODIFIER_STATE_ATTACK_IMMUNE) then return false end
+	if H.carapace_risk(me,enemy,own,now,wave) then return false end
 	local after = mana-(Ability.GetManaCost(veil) or 0)
 	local reach = H.ordinary_reach(me,own,enemy)
 	if state.stance ~= "sai" then
 		reach = math.max(100,reach-H.positive_special(ab.switch,"katana_attack_range",225)+H.positive_special(ab.switch,"sai_attack_range",150))
 	end
 	local melee = not own.disarmed and cfg.orbwalk and dist <= reach+35 and H.safe_attack_route(me,enemy,now)
-	local toss = not info.linken and not info.lotus and H.ab_enabled_in_ui("kez_talon_toss")
+	local toss = not info.debuff_immune and not info.linken and not (cfg.reflect_safe and info.lotus) and H.ab_enabled_in_ui("kez_talon_toss")
 		and H.ab_off_cd(ab.toss,after) and dist < H.eff_cast_range(me,ab.toss,enemy)-25
+		and (state.stance ~= "sai" or H.ab_ready(ab.toss,after,now))
 		and (state.orders.observed_silence[enemy] or 0) <= now
 	local rush = not own.disarmed and not own.rooted and not own.coiled and not own.ruptured
 		and cfg.orbwalk and own.falcon_rush_rem > wave+0.18 and dist <= H.positive_special(ab.falcon,"rush_range",525)
 		and H.safe_attack_route(me,enemy,now)
 	if not melee and not rush and not toss then return false end
-	if (state.orders.observed_hard_cc[enemy] or 0) > now+wave or math.max(info.stun_rem, info.hex_rem) > wave+0.55 then return false end
+	local held = math.max(info.stun_rem, info.hex_rem) > wave+0.55
+		or (state.orders.observed_hard_cc[enemy] or 0) > now+wave
 	local barrier = H.physical_barrier(enemy)
 	local hp = H.finish_hp(enemy,wave) + barrier
 	local mult = H.physical_floor_mult(enemy)
 	local hit = (melee or rush) and H.basic_hit_floor(me,enemy,mult) or 0
 	local thrown = toss and H.toss_damage(ab.toss)*mult or 0
-	if math.max(hit,thrown) >= hp or (hit > 0 and hp <= hit*2 and not NPC.IsRunning(enemy)) then return false end
 	if toss and (info.is_channeling or H.silence_before_escape(me,enemy,info,dist)) then return false end
 	if not melee and not rush and NPC.IsRunning(enemy) then
 		local vx,vy = H.predicted_velocity(enemy,now)
 		local dt = ping + (Ability.GetCastPoint(veil,true) or 0.30) + H.face_time(me,enemy)
 		if H.dist2d_xy(mx,my,ex+vx*dt,ey+vy*dt) > H.eff_cast_range(me,ab.toss,enemy)-25 then return false end
 	end
-	local need = cfg.ravens_veil_min_enemies or 1
-	local count = H.count_unmarked_in_radius(me,radius,math.max(2,need),enemy,now)
 	if count < need then return false end
-	local crit = H.positive_special(ab.parry,"base_crit_pct",100+25*(Ability.GetLevel(ab.parry) or 0))*0.01
-	local finisher = hit > 0 and hit*crit >= hp
-	if (count >= 2 or finisher) and hit > 0 and hp <= hit*4 and own.hp_pct > 55 and not info.is_channeling
+	if math.max(hit,thrown) >= hp then return false end
+	if count == 1 and H.echo_finishes(me,enemy,own,info,now,dist,wave+H.real_attack_point(me),mult,barrier) then return false end
+	local crit = H.mark_crit_factor(me)
+	local finisher = hit > 0 and hit*crit >= hp and H.veil_can_finish(me,enemy,own,info,now,dist,reach,wave,hit*crit,barrier,rush)
+	if hit > 0 and hp <= hit*5 and own.hp_pct > 55 and not info.is_channeling
 		and H.spare_r_for_attacks(me,enemy,info,own,dist,now,math.min(1.3,math.max(wave+0.28,1.1)),mult,barrier,nil,nil,hit) then return false end
+	if held and not melee and not rush then return false end
 	if count >= 2 then return true,dist,"group" end
+	if held then
+		local locked = math.max(info.stun_rem, info.hex_rem)
+		local time = math.max(wave, locked - 0.2)
+		if melee and hit > 0 and hp <= hit * 2 and locked > wave + (NPC.GetAttackTime(me) or 0.8) * 1.5 then return false end
+		local early = math.max(0,locked - wave) > H.positive_special(ab.parry,"vuln_duration",8)-0.25
+		local follow = own.has_scepter and cfg.aghs_cycle and H.ab_enabled_in_ui("kez_raptor_dance")
+			and H.ab_off_cd(ab.raptor,after) and dist < H.raptor_radius(me)-40 and info.immobile_rem > wave+H.raptor_cast_time()+0.12
+			and (own.aghs_win or (state.stance == "katana" and H.ab_ready(ab.switch,0,now)))
+		if early or not (finisher or follow or (melee and crit >= 2 and time <= 1.4 and NPC.IsAttacking(enemy))) then return false end
+		return true,dist,finisher and "mark_finish" or "lockdown"
+	end
 	local punish = (melee or rush) and ((info.is_channeling and info.channel_rem > wave+0.15)
 		or H.can_answer_soon(enemy,info,own,dist,wave+0.55,wave+0.12))
 	local duel = melee and own.hp_pct <= 55 and NPC.IsAttacking(enemy) and (H.estimate_attack_dmg(enemy,me)) >= own.hp*0.12
@@ -8845,23 +9236,41 @@ function H.try_cast_ravens_veil(me, enemy, enemy_info, self_info, mana, now, urg
 		useful, dist, reason = H.veil_value(me,enemy,enemy_info,self_info,mana,now,true)
 		if not useful then return false end
 	end
-	if not urgent and state.stance == "sai" and H.try_aghs_preserve(me, "kez_ravens_veil", "sai", enemy, enemy_info, self_info, dist, mana, now, false) then
+	if not urgent and reason ~= "group" and state.stance == "sai" and H.try_aghs_preserve(me, "kez_ravens_veil", "sai", enemy, enemy_info, self_info, dist, mana, now, false) then
 		return true
 	end
 	local st = H.want_stance(me, "sai", now)
 	if st == "swapped" or st == "wait" then
-		H.set_hud_reason("Swap -> Raven's Veil", "cast")
 		return true
 	elseif st ~= "ready" then
 		return false
 	end
 	if H.ab_ready(veil, mana, now) then
-		H.set_hud_reason("Raven's Veil", "cast")
 		local ok=H.issue_cast_no_target(me, veil, now, false, "ravens_veil")
 		if ok then H.defense_log(now,"DECISION","kez_ravens_veil",reason or "urgent") end
 		return ok
 	end
 	return false
+end
+
+local function dance_trace(me,enemy,val,now,issued,reason)
+	if not cfg.debug_trace then return end
+	local tc = state.tick_cache
+	if issued then
+		tc.dance_hold = nil
+	else
+		if state.active_mode ~= "COMBO" then return end
+		local last = tc.dance_hold
+		if last and last.enemy==enemy and last.reason==reason and last.press==state.press_seq
+			and now>=last.at and now-last.at<0.85 then return end
+		tc.dance_hold = { enemy=enemy,reason=reason,press=state.press_seq,at=now }
+	end
+	H.defense_log(now,issued and "DECISION" or "HOLD","kez_raptor_dance",
+		string.format("%s hits=%d dmg=%.0f fighting=%d hp_target=%d barrier=%.0f atk_period=%.2f ready=%.2f spend=%d slot=%d",
+			reason or (issued and "smart" or "no_gain"),val.tgt_hits or 0,val.tgt_dmg or 0,val.fighting_count or 0,
+			math.floor(Entity.GetHealth(enemy) or 0),val.tgt_barrier or 0,NPC.GetAttackTime(me) or 0,
+			math.max(0,math.max(state.attack_ready_at or 0,state.attack_impact_ready_at or 0)-now),
+			H.spend_mode(enemy),state.locked_slot or 0),val.tgt_first)
 end
 
 function H.try_cast_raptor_dance(me, enemy, enemy_info, self_info, mana, now, urgent, allow_landing, prediction)
@@ -8873,30 +9282,33 @@ function H.try_cast_raptor_dance(me, enemy, enemy_info, self_info, mana, now, ur
 	if state.stance == "sai" and not state.reset_probe and sw and Entity.IsAbility(sw)
 		and (Ability.GetCooldown(sw) or 0) > 0.05 then return false end
 	local val = prediction or H.calc_raptor_value(me, now, { target = enemy, allow_landing = allow_landing == true })
-	if val.real_count <= 0 or (enemy_info.no_damage and val.real_count < 2 and (val.tgt_hits or 0) <= 0) then return false end
-	if cfg.bm_safe and val.bm_danger and (val.shell_danger or val.bm_lethal or self_info.hp_pct <= 60) then
+	if val.real_count <= 0 or (enemy_info.no_damage and val.real_count < 2 and (val.tgt_hits or 0) <= 0) then
+		dance_trace(me,enemy,val,now,false,"no_contact")
+		return false
+	end
+	if H.raptor_reflect_unsafe(val,self_info) then
+		dance_trace(me,enemy,val,now,false,"reflect")
 		return false
 	end
 	local allow, reason = urgent,"multi_finish"
 	if not urgent then allow,reason = H.raptor_allowed(me, enemy, enemy_info, self_info, val, mana) end
-	if not allow then return false end
-	if not urgent and state.stance == "katana" and H.try_aghs_preserve(me, "kez_raptor_dance", "katana", enemy, enemy_info, self_info, val.radius, mana, now, false) then
+	if not allow then
+		dance_trace(me,enemy,val,now,false,reason)
+		return false
+	end
+	local flexible = reason == "finish" or reason == "always"
+	if not urgent and flexible and state.stance == "katana" and H.try_aghs_preserve(me, "kez_raptor_dance", "katana", enemy, enemy_info, self_info, val.radius, mana, now, false) then
 		return true
 	end
 	local st = H.want_stance(me, "katana", now)
 	if st == "swapped" or st == "wait" then
-		H.set_hud_reason("Swap -> Raptor Dance", "cast")
 		return true
 	elseif st ~= "ready" then
 		return false
 	end
 	if H.ab_ready(rd, mana, now) then
-		H.set_hud_reason("Raptor Dance", "cast")
 		local ok=H.issue_cast_no_target(me, rd, now, false, "raptor_dance")
-		if ok then
-			H.defense_log(now,"DECISION","kez_raptor_dance",string.format("%s hits=%d dmg=%.0f fighting=%d",
-				reason or "smart",val.tgt_hits,val.tgt_dmg,val.fighting_count or 0),val.tgt_first)
-		end
+		if ok then dance_trace(me,enemy,val,now,true,reason) end
 		return ok
 	end
 	return false
@@ -9025,13 +9437,11 @@ function H.try_interrupt_channel(me, enemy, enemy_info, self_info, exec_info, di
 				if state.stance ~= "katana" then
 					local st = H.want_stance(me, "katana", now)
 					if st == "swapped" or st == "wait" then
-						H.set_hud_reason("Swap -> Blink Behind", "cast")
 						return true
 					elseif st ~= "ready" then
 						return false
 					end
 				end
-				H.set_hud_reason("Blink Behind -> E", "cast")
 				return H.issue_cast_pos(bk, bpos, now, false, bk_nm .. "_int_behind")
 			end
 		end
@@ -9346,7 +9756,7 @@ do
 		if t <= time then record_heal(r, u, enemy, ab, nm, t, dist, false) end
 	end
 
-	local function health_at(r, enemy, t, spell, multiple)
+	local function health_at(r, enemy, t, spell, multiple, first_damage)
 		if multiple and r.borrow and r.borrow <= t + 0.04 then return INF end
 		local heal, refill = 0, 0
 		local factor = r.guard_at and r.guard_at <= t + 0.04 and r.guard_factor or 1
@@ -9378,7 +9788,7 @@ do
 				heal = heal + gain
 			end
 		end
-		local health = H.finish_hp(enemy, t, heal, refill, multiple)
+		local health = H.finish_hp(enemy, t, heal, refill, multiple, first_damage)
 		if cfg.debug_trace then
 			r.gain_note = factor > 1 and "guard" or (refill > 0 and "refill" or (heal > 0 and "heal" or "other"))
 		end
@@ -9386,7 +9796,7 @@ do
 		return health * factor + H.physical_barrier(enemy) * (factor - 1)
 	end
 
-	local function response(enemy, info, horizon, own, dist, landing, land_at, charge_at)
+	local function response(enemy, info, horizon, own, dist, landing, land_at, charge_at, breaks_blink_at)
 		local hard, spell_lock, move_lock = locks(info)
 		local row = kit(enemy)
 		row.item_lock = math.max(hard, info.mute_rem or 0)
@@ -9425,6 +9835,9 @@ do
 					local t = ready_time(enemy, it, true, lock, horizon, nil, nil, r)
 					if kind == "wand" or kind == "mana" or nm == "item_mekansm" or nm == "item_guardian_greaves" then
 						record_heal(r, enemy, enemy, it, nm, t, 0, kind == "wand" and can_charge(r, it))
+					elseif kind == "move" and breaks_blink_at and t > breaks_blink_at+0.05 and t <= horizon
+						and t < breaks_blink_at+H.positive_special(it,"blink_damage_cooldown",3) then
+						r.late_blink = math.min(r.late_blink or INF,t)
 					else note(kind, t, nm) end
 				end
 			end
@@ -9526,6 +9939,11 @@ do
 					row.info = info
 					local hard, spell_lock = locks(info)
 					local lifted = info.banish_rem or 0
+					if r and r.check_pressure and not r.pressure and hard <= 0 and lifted <= 0 and not info.is_channeling
+						and not info.invuln and not info.out_of_game and not info.is_tp and NPC.IsAttacking(u)
+						and here <= (NPC.GetAttackRange(u) or 150)+(NPC.GetAttackRangeBonus(u) or 0)+65
+						and not NPC.HasState(u,Enum.ModifierState.MODIFIER_STATE_DISARMED)
+						and H.estimate_attack_dmg(u,me) >= own.hp*0.25 then r.pressure = true end
 					if info.is_channeling and not info.is_tp then
 						hard = math.max(hard, info.channel_rem or 0)
 						spell_lock = math.max(spell_lock, hard)
@@ -9593,39 +10011,113 @@ do
 		return outside, extra, stop
 	end
 
-	function H.spare_r_for_attacks(me,enemy,info,own,dist,now,deadline,mult,barrier,react,stop,damage)
+	function H.echo_finishes(me,enemy,own,info,now,dist,deadline,mult,barrier,react,stop)
+		local line = state.tick_cache.echo_line
+		if not line or not line.hit or not line.tx or not line.pulse or now < line.hit
+			or math.abs(line.hit-line.pulse) > 0.07 or line.owner ~= me or line.enemy ~= enemy
+			or own.disarmed or own.hp_pct <= 55 or info.no_damage or info.ethereal or info.untargetable
+			or info.stun_unknown or info.borrowed or info.blade_mail or info.invuln or H.spend_mode(enemy) == 0 then return false end
+		local t = line.hit+line.gap-now
+		if t < 0 or t+0.055 >= deadline or info.stun_rem < t+0.08 or info.immobile_rem < t+0.08
+			or not NPC.HasState(enemy,Enum.ModifierState.MODIFIER_STATE_STUNNED) then return false end
+		local ab = line.ab
+		if ab ~= state.ab.echo or not Entity.IsAbility(ab) or (Ability.GetCooldown(ab) or 0) <= 0.05 then return false end
+		local x,y = H.unit_xy(enemy)
+		if not x or H.dist2d_xy(line.tx,line.ty,x,y)>32 then return false end
+		local dx,dy = x-line.x,y-line.y
+		local d = dx*line.fx+dy*line.fy
+		if d < 0 or d > H.positive_special(ab,"katana_distance",800)-45
+			or math.abs(dx*line.fy-dy*line.fx) > H.positive_special(ab,"katana_radius",200)-45 then return false end
+		local dmg = H.echo_hit_floor(me,enemy,ab,mult)
+		if dmg < (Entity.GetHealth(enemy) or 0)+barrier then return false end
+		if not react then
+			react = response(enemy,info,t+0.07,own,dist)
+			local outside,_,interrupt = support_window(me,enemy,own,t+0.07,now,react)
+			stop = math.min(react.hit,outside,interrupt)
+		end
+		return stop > t+0.055 and dmg >= health_at(react,enemy,t,false)+barrier
+	end
+
+	function H.veil_can_finish(me,enemy,own,info,now,dist,reach,wave,damage,barrier,rush)
+		if (type(NPC.IsKillable)=="function" and not NPC.IsKillable(enemy)) then return false end
+		local swap = state.stance == "sai" and 0 or H.get_ping()+0.055
+		local eta = math.max(wave+swap, (state.attack_ready_at or 0)-now, (state.attack_impact_ready_at or 0)-now)
+			+ H.get_ping()+H.face_time(me,enemy)+H.real_attack_point(me)
+		local mx,my = H.unit_xy(me)
+		local x,y = H.unit_xy(enemy)
+		if not mx or not x then return false end
+		local vx,vy = H.dance_velocity(enemy,now,mx,my,x,y,info.immobile_rem > 0)
+		for pass=1,2 do
+			local move = math.max(0,eta-info.immobile_rem)
+			local d = H.dist2d_xy(mx,my,x+vx*move,y+vy*move)
+			if d <= reach+5 then break end
+			if pass==2 or not rush or d > H.positive_special(state.ab.falcon,"rush_range",525) then return false end
+			eta = eta+(d-reach)/H.positive_special(state.ab.falcon,"rush_speed",850)
+			if own.falcon_rush_rem < eta+0.05 then return false end
+		end
+		local r = response(enemy,info,eta+0.06,own,dist)
+		local rescue,_,interrupt = support_window(me,enemy,own,eta+0.06,now,r)
+		if math.min(r.hit,rescue,interrupt) <= eta+0.05 then return false end
+		return damage >= health_at(r,enemy,eta,true,false)+barrier
+	end
+
+	function H.spare_r_for_attacks(me,enemy,info,own,dist,now,deadline,mult,barrier,react,stop,damage,compare)
 		if not cfg.orbwalk or own.disarmed or info.invuln or info.untargetable or info.ethereal
 			or info.out_of_game or not H.safe_attack_route(me,enemy,now) then return false end
 		local t,_,reach = H.hit_eta(me,enemy,own,dist,now,H.get_ping(),true)
-		if own.hp_pct > 55 and own.falcon_rush_rem > deadline and not NPC.IsRunning(enemy) and not NPC.IsAttacking(enemy) then
-			deadline = math.max(deadline,math.min(2.1,own.falcon_rush_rem-0.05))
+		local mode = H.spend_mode(enemy)
+		local rush = own.falcon_rush_rem or 0
+		local standing = not NPC.IsRunning(enemy)
+		local steady = standing and not NPC.IsAttacking(enemy)
+		local grace = mode == 2 and 0.28 or (mode == 1 and 0.19 or 0)
+		if own.hp_pct > 55 and rush > deadline and steady and grace > 0 then
+			deadline = math.max(deadline,math.min(2.05,rush-0.05,deadline+grace))
 		end
 		if t > deadline then return false end
 		damage = damage or H.basic_hit_floor(me,enemy,mult)
-		if damage <= 0 or damage*4 < (Entity.GetHealth(enemy) or 0)+barrier then return false end
+		if damage <= 0 then return false end
+		local extra_hit = 0
+		if rush > t and state.ab.falcon and Entity.IsAbility(state.ab.falcon) then
+			local level = math.min(4,math.max(1,Ability.GetLevel(state.ab.falcon) or 1))
+			local echo = H.positive_special(state.ab.falcon,"base_echo_damage",25+level*5)
+			extra_hit = H.basic_hit_floor(me,enemy,mult,math.min(1,echo*0.01),0)
+		end
+		local period = NPC.GetAttackTime(me) or 0
+		local cap = period > 0 and math.min(14,1+math.floor((deadline-t+0.001)/period)) or 1
+		if not compare and damage*cap + extra_hit*(cap-1) < (Entity.GetHealth(enemy) or 0)+barrier then return false end
 		if not react or react.horizon < deadline+0.04 then
 			react = response(enemy,info,deadline+0.04,own,dist)
 			local outside,_,interrupt = support_window(me,enemy,own,deadline+0.04,now,react)
 			stop = math.min(react.hit,outside,interrupt)
 		end
-		local period = NPC.GetAttackTime(me) or 0
 		local mx,my = H.unit_xy(me)
 		local x,y = H.unit_xy(enemy)
 		if not mx or not x then return false end
 		local vx,vy = H.dance_velocity(enemy,now,mx,my,x,y,info.immobile_rem > 0)
-		for n=1,4 do
+		if react.late_blink and (damage <= barrier or t+0.05 >= react.late_blink) then
+			stop = math.min(stop,react.late_blink)
+		end
+		local challenged = not steady and standing and cap > 2
+			and ((own.hp_pct <= 55 and H.estimate_attack_dmg(enemy,me) >= own.hp*0.08) or H.estimate_attack_dmg(enemy,me) >= own.hp*0.25)
+		local total,first_damage,landed = 0,nil,0
+		for n=1,cap do
 			if t > deadline or t+0.04 >= stop then break end
+			if n > 2 and t > info.immobile_rem and (not standing or challenged
+				or (t > 1.10 and t+0.045 > deadline and (rush <= t or own.hp_pct <= 55))) then break end
 			local move = math.max(0,t-info.immobile_rem)
 			if H.dist2d_xy(mx,my,x+vx*move,y+vy*move) > reach+5 then break end
-			if n*damage >= health_at(react,enemy,t,false,n>1)+barrier then return true end
+			total,landed = total+damage,n
+			if n > 1 and t <= rush and period >= 0.25 then total = total + extra_hit end
+			if total > barrier and not first_damage then first_damage=t end
+			if total >= health_at(react,enemy,t,false,n>1,first_damage)+barrier then return true,t,n end
 			if period <= 0 then break end
 			t = t+period
 		end
-		return false
+		return false,nil,landed,total,first_damage
 	end
 
 	function H.spend_mode(enemy)
-		if state.locked_slot then return 0 end
+		if H.slot_steps_active() then return 0 end
 		local mode = cfg.spend or 1
 		if mode ~= 0 and state.roster then
 			local name = NPC.GetUnitName(enemy)
@@ -9673,7 +10165,12 @@ do
 		local r = response(enemy, info, horizon, own, dist)
 		if r.earliest <= horizon or r.toss <= horizon then return false end
 		local outside, _, stop = support_window(me, enemy, own, horizon, now, r)
-		if outside <= horizon or stop <= horizon or r.heals then return false end
+		if outside <= horizon or stop <= horizon then return false end
+		if r.heals then
+			local increase = health_at(r,enemy,horizon,false,true) - H.finish_hp(enemy,horizon)
+			local per_hit = H.basic_hit_floor(me,enemy,H.physical_floor_mult(enemy))
+			if increase >= math.max(60,per_hit) then return false end
+		end
 		if wait then return true end
 		if disp then return H.cleanse_disperser(me, enemy, own, info, dist, disp, now) end
 		return H.combo_manta(me, manta, now)
@@ -9682,7 +10179,6 @@ do
 	local function hint(enemy, now, key, a, b)
 		local text = a and string.format(L(key), a, b) or L(key)
 		state.spend_hint = { target = enemy, text = text, until_at = now + 0.72, serial = state.orders.serial, mode = H.spend_mode(enemy) }
-		H.set_hud_reason(text, "cast")
 	end
 
 	local function show_protection(enemy, info, mode, now)
@@ -9703,7 +10199,7 @@ do
 
 	function H.current_spend_hint()
 		local h = state.spend_hint
-		if not h or state.active_mode ~= "COMBO" or state.locked_slot or h.target ~= state.target
+		if not h or state.active_mode ~= "COMBO" or H.slot_steps_active() or h.target ~= state.target
 			or h.serial ~= state.orders.serial then return end
 		local now = GameRules.GetGameTime()
 		if now > h.until_at or not Entity.IsEntity(h.target) or not Entity.IsAlive(h.target)
@@ -9743,7 +10239,7 @@ do
 		return false
 	end
 
-	function H.secure_dance_hit(me, e, own, now, eta, damage, hits, primary)
+	function H.secure_dance_hit(me, e, own, now, eta, damage, hits, primary, first_damage)
 		local row = kit(e)
 		local info = primary or row.info or H.inspect_enemy(me, e, now)
 		row.info = info
@@ -9756,7 +10252,78 @@ do
 		local r = response(e, info, eta + 0.06, own, H.dist2d_xy(mx, my, ex, ey))
 		local rescue, _, stop = support_window(me, e, own, eta + 0.06, now, r)
 		if math.min(r.hit, rescue, stop) <= eta + 0.06 then return false end
-		return damage >= health_at(r, e, eta, true, hits > 1)
+		return damage >= health_at(r, e, eta, true, hits > 1, first_damage)
+	end
+
+	local function follow_katana(kat, left, now, last)
+		if not kat or not Entity.IsAbility(kat) or (Ability.GetLevel(kat) or 0) <= 0
+			or left < (Ability.GetManaCost(kat) or 0) or (state.stance == "katana" and Ability.IsHidden(kat)) then return false end
+		local cd = Ability.GetCooldown(kat) or 0
+		if cd > 0.05 then return cd+0.07 < last end
+		return state.stance == "sai" or H.ab_ready(kat,left,now)
+	end
+
+	local function post_dance(me, enemy, info, own, val, mana, now, dist, reach, mult, react, until_t, after)
+		if val.tgt_hits < 2 or own.disarmed or info.untargetable or info.ethereal or info.invuln or info.out_of_game then return false end
+		if after + 0.045 >= until_t then return false,"save_before_follow" end
+		local mx,my = H.unit_xy(me)
+		local x,y = H.unit_xy(enemy)
+		if not mx or not x then return false end
+		local vx,vy = H.dance_velocity(enemy,now,mx,my,x,y,info.immobile_rem > 0)
+		local move = math.max(0,after+0.033-info.immobile_rem)
+		local end_dist = H.dist2d_xy(mx,my,x+vx*move,y+vy*move)
+		if end_dist > val.radius or not H.safe_attack_route(me,enemy,now) then return false,"unsafe_follow" end
+		local hit = H.basic_hit_floor(me,enemy,mult)
+		local can_hit = cfg.orbwalk and hit > 0 and end_dist <= reach
+		local hand = can_hit and hit or 0
+		local follow = hand
+		local kat = state.ab.katana
+		local left = mana - (Ability.GetManaCost(state.ab.raptor) or 0)
+		if hit > 0 and cfg.katana_execute and (info.katana_stacks or 0) > 0 and (info.katana_bleed_rem or 0) > after+0.12
+			and end_dist <= H.katana_e_range(me) and not info.linken and not (cfg.reflect_safe and info.lotus) and not info.blade_mail
+			and H.ab_enabled_in_ui("kez_kazurai_katana") and follow_katana(kat,left,now,val.last_strike) then
+			local exec = H.calc_katana_execute(me,enemy,info)
+			local keep = math.max(0,1-after/info.katana_bleed_rem)
+			local stored = math.max(0,exec.raw - (NPC.GetTrueDamage(me) or 0))
+			follow = math.max(follow,hit+stored*keep*mult)
+		end
+		if follow <= 0 then return false,"no_follow" end
+		local hp = health_at(react,enemy,after,true,true,val.tgt_first+math.floor(val.tgt_barrier/val.tgt_per)*val.tgt_interval) + val.tgt_barrier
+		local dealt = val.tgt_per*val.tgt_hits
+		if hp == INF then return false end
+		local direct = dealt+follow >= hp
+		local mode = H.spend_mode(enemy)
+		if not direct and (mode == 2 or not can_hit or val.tgt_hits < 3 or dealt < hp*0.50) then return false end
+		local spare,_,count,raw,first_damage = H.spare_r_for_attacks(me,enemy,info,own,dist,now,after,mult,val.tgt_barrier,react,until_t,hit,not direct)
+		if spare then return false,"faster_attacks" end
+		if direct then return true,"burst" end
+		if not count or count == 0 then return false end
+		local first = H.hit_eta(me,enemy,own,dist,now,H.get_ping(),true)
+		local period = NPC.GetAttackTime(me) or 0
+		local gain = 0
+		local regen = type(NPC.GetHealthRegen) == "function" and math.max(0,NPC.GetHealthRegen(enemy) or 0) or 0
+		if regen*period >= hit then return false end
+		if first < INF and period > 0 and hand > 0 then
+			local no_r_hp = health_at(react,enemy,after,false,count>1,first_damage)+val.tgt_barrier
+			if no_r_hp == INF or raw >= no_r_hp then return false end
+			local extra_hit = 0
+			if own.falcon_rush_rem > after and state.ab.falcon and Entity.IsAbility(state.ab.falcon) then
+				local flv = math.min(4,math.max(1,Ability.GetLevel(state.ab.falcon) or 1))
+				local epct = H.positive_special(state.ab.falcon,"base_echo_damage",25+flv*5)
+				extra_hit = H.basic_hit_floor(me,enemy,mult,math.min(1,epct*0.01),0)
+			end
+			local per_step = hit + ((period >= 0.25 and own.falcon_rush_rem > after) and extra_hit or 0)
+			local step = math.max(1,per_step-regen*period)
+			local no_r_time = first + math.max(0,math.ceil((no_r_hp-raw)/step)+count-1)*period
+			local with_r_time = after + math.max(0,math.ceil((hp-dealt-follow)/step))*period
+			gain = no_r_time - with_r_time
+			if dealt + follow - raw < hit*2 or gain < 0.4 then return false end
+		end
+		if gain > 0 and (mode == 0 or (gain >= math.max(0.9,period) and dist < reach and not NPC.IsRunning(enemy))
+			or (NPC.IsAttacking(enemy) and (gain >= math.max(0.75,period) or H.estimate_attack_dmg(enemy,me) >= own.hp*0.12))
+			or info.immobile_rem >= val.tgt_first+0.06
+			or (not NPC.IsRunning(enemy) and dist < reach and own.hp_pct <= 65)) then return true,"pressure" end
+		return false
 	end
 
 	function H.dance_finishes(me, enemy, info, own, val, mana, now)
@@ -9767,43 +10334,71 @@ do
 		local dist = H.dist2d_xy(mx,my,x,y)
 		local swap = state.stance == "sai" and H.get_ping()+0.055 or 0
 		local first = val.tgt_first
-		local horizon = first + (val.tgt_hits-1)*val.tgt_interval + 0.045
-		local react = response(enemy,info,horizon,own,dist)
+		local last = first + (val.tgt_hits-1)*val.tgt_interval
+		local follow = val.last_strike and val.tgt_hits >= 2 and not own.disarmed
+		local after = follow and (math.max(val.last_strike,(state.attack_ready_at or 0)-now,(state.attack_impact_ready_at or 0)-now)
+			+H.get_ping()+H.face_time(me,enemy)+H.real_attack_point(me))
+		local horizon = follow and after+0.06 or last+0.045
+		local first_damage = first + math.floor(val.tgt_barrier/val.tgt_per)*val.tgt_interval
+		local clear = val.tgt_per > val.tgt_barrier and val.tgt_dmg+0.01 >= val.tgt_per*val.tgt_hits-val.tgt_barrier
+		local react = response(enemy,info,horizon,own,dist,nil,nil,nil,clear and first or nil)
 		local outside,_,interrupt = support_window(me,enemy,own,horizon,now,react)
 		local until_t = math.min(react.hit,outside,interrupt)
 		local mult = H.physical_floor_mult(enemy)
+		if H.echo_finishes(me,enemy,own,info,now,dist,math.min(first+0.20,horizon),mult,val.tgt_barrier,react,until_t) then return false,"echo_pending" end
 		if not info.ethereal and not info.invuln and not info.out_of_game then
+			local t_e = H.get_ping() + swap + (Ability.GetCastPoint(state.ab.katana, true) or 0)
+			local p_e = H.predict_pos(enemy, t_e, now)
+			local d_e = p_e and H.dist2d_xy(mx, my, p_e.x, p_e.y) or dist
+			if not own.disarmed and cfg.katana_execute and info.katana_stacks > 0 and info.katana_bleed_rem > t_e
+				and not info.linken and not info.untargetable and not (cfg.reflect_safe and info.lotus)
+				and d_e <= H.katana_e_range(me) and H.ab_enabled_in_ui("kez_kazurai_katana")
+				and (state.stance == "katana" and H.ab_ready(state.ab.katana,mana,now)
+					or state.stance == "sai" and H.ab_off_cd(state.ab.katana,mana) and H.ab_ready(state.ab.switch,0,now) and not H.switch_pending(now))
+				and not (own.hp_pct <= 55 and H.katana_reflect(own,info))
+				and not H.contact_risk(me,enemy,own,now,"kez_kazurai_katana",dist,info,0) then
+				local exec_e = H.calc_katana_execute(me,enemy,info)
+				if exec_e.lethal and (exec_e.burst_net or 0) >= health_at(react,enemy,t_e,true) then return false,"faster_E" end
+			end
 			if H.ab_enabled_in_ui("kez_talon_toss") and H.ab_off_cd(state.ab.toss,mana)
 				and (state.orders.observed_silence[enemy] or 0) <= now
-				and not info.linken and not info.debuff_immune and not info.lotus and not info.untargetable
+				and not info.linken and not info.debuff_immune and not (cfg.reflect_safe and info.lotus) and not info.untargetable
 				and not H.contact_risk(me,enemy,own,now,"kez_talon_toss",dist,info)
 				and dist <= H.eff_cast_range(me,state.ab.toss,enemy)
 				and (state.stance=="sai" and H.ab_ready(state.ab.toss,mana,now)
 					or state.stance=="katana" and H.ab_ready(state.ab.switch,0,now) and not H.switch_pending(now)) then
+				local t_cast = (state.stance=="katana" and (H.get_ping()+0.055) or H.get_ping()) + (Ability.GetCastPoint(state.ab.toss,true) or 0.2)
+				local p_toss = H.predict_pos(enemy, t_cast, now)
+				local d_toss = p_toss and H.dist2d_xy(mx, my, p_toss.x, p_toss.y) or dist
 				local t = H.toss_eta(me,enemy,dist,H.get_ping(),info,now)
-				if t+0.035 < math.min(first,react.toss,outside) and H.toss_damage(state.ab.toss)*mult
-					>= health_at(react,enemy,t,true) + val.tgt_barrier then return false end
+				if d_toss <= H.eff_cast_range(me,state.ab.toss,enemy)
+					and t+0.035 < math.min(first,react.toss,outside) and H.toss_damage(state.ab.toss)*mult
+					>= health_at(react,enemy,t,true) + val.tgt_barrier then return false,"faster_toss" end
 			end
 			local q = state.ab.echo
 			if not own.disarmed and not own.rooted and not own.coiled and not own.ruptured
-				and H.ab_enabled_in_ui("kez_echo_slash") and H.ab_off_cd(q,mana)
-				and (state.stance == "katana" or H.ab_ready(state.ab.switch,0,now)) then
+				and H.ab_enabled_in_ui("kez_echo_slash")
+				and (state.stance == "katana" and H.ab_ready(q,mana,now)
+					or state.stance == "sai" and H.ab_off_cd(q,mana) and H.ab_ready(state.ab.switch,0,now) and not H.switch_pending(now)) then
 				local t = H.get_ping() + (Ability.GetCastPoint(q,true) or 0.2) + swap
-				local lv = math.min(4, Ability.GetLevel(q) or 1)
-				local dmg = H.basic_hit_floor(me,enemy,mult,H.positive_special(q,"katana_echo_damage",15+lv*15)*0.01,
-					H.positive_special(q,"echo_base_damage",10+lv*30))
-				if t+0.035 < math.min(until_t,first) and dmg >= health_at(react,enemy,t,true) + val.tgt_barrier then
+				local dmg = H.echo_hit_floor(me,enemy,q,mult)
+				if t+0.035 < math.min(until_t,first) and dmg >= health_at(react,enemy,t,true) + val.tgt_barrier
+					and H.echo_can_connect(me,enemy,info,now) and not H.carapace_risk(me,enemy,own,now,t) then
 					local aim = H.echo_slash_check(me,enemy,info,own,now)
-					if aim.in_range and aim.safe and aim.aligned then return false end
+					if aim.in_range and aim.safe and aim.aligned then return false,"faster_echo" end
 				end
 			end
 		end
 		for i=1,val.tgt_hits do
 			local at = first+(i-1)*val.tgt_interval
-			if at+0.035 >= until_t then return false end
-			if val.tgt_per*i-val.tgt_barrier >= health_at(react,enemy,at,true,i>1) then
-				return not H.spare_r_for_attacks(me,enemy,info,own,dist,now,at,mult,val.tgt_barrier,react,until_t)
+			if at+0.035 >= until_t then return false,"save_before_hit" end
+			if val.tgt_per*i-val.tgt_barrier >= health_at(react,enemy,at,true,i>1,first_damage) then
+				local spare = H.spare_r_for_attacks(me,enemy,info,own,dist,now,at,mult,val.tgt_barrier,react,until_t)
+				return not spare,spare and "faster_attacks" or "finish"
 			end
+		end
+		if follow then
+			return post_dance(me,enemy,info,own,val,mana,now,dist,H.ordinary_reach(me,own,enemy),mult,react,until_t,after)
 		end
 		return false
 	end
@@ -9835,6 +10430,54 @@ do
 		return false
 	end
 
+	function H.try_priority_r(me,enemy,info,own,dist,mana,now,phase)
+		if own.silenced or own.silver_edge_ready or info.is_channeling or info.borrowed or info.no_damage
+			or state.blink_intent or now < (state.attack_swing_until or 0) or now < (state.pending_atk_until or 0)
+			or H.switch_pending(now) then return false end
+		local hp_low = own.hp_pct <= (cfg.raptor_heal_hp or 45)
+		local low = hp_low and (phase ~= "urgent" or own.hp_pct <= (cfg.save_hp_pct or 28))
+		if phase == "heal" and not low then return false end
+		local ready = H.ab_off_cd(state.ab.raptor,mana) and H.ab_enabled_in_ui("kez_raptor_dance")
+		local veil = phase ~= "heal" and not low and state.stance == "sai" and cfg.ravens_veil_mode == 0
+			and H.ab_off_cd(state.ab.veil,mana) and H.ab_enabled_in_ui("kez_ravens_veil")
+		if not ready and not veil then return false end
+		if not low then
+			if not state.first_move_done and (cfg.first_stance or 0) ~= 0 then return false end
+			local cache = encounter()
+			local enemies = cache.nearby or Heroes.GetAll()
+			cache.nearby = enemies
+			if not enemies or #enemies < 3 then return false end
+			local team,c = Entity.GetTeamNum(me),0
+			local x,y = H.unit_xy(me)
+			if not x then return false end
+			local reach = veil and H.positive_special(state.ab.veil,"blast_radius",1500) or H.raptor_radius(me)+320
+			for i=1,#enemies do
+				local u = enemies[i]
+				if H.is_valid_enemy_hero(u,team,false) then
+					local ex,ey = H.unit_xy(u)
+					if ex and H.dist2d_xy(x,y,ex,ey) <= reach then c = c + 1 end
+					if c >= 3 then break end
+				end
+			end
+			if c < 3 then return false end
+		end
+		if ready and (state.stance == "katana" or H.ab_ready(state.ab.switch,0,now)) then
+			local val = H.calc_raptor_value(me,now,{target=enemy,primary=info})
+			if (low and val.real_count > 0) or (val.fighting_count >= 3 and val.tgt_hits > 0) then
+				local ok,why = H.raptor_allowed(me,enemy,info,own,val,mana)
+				if ok and (why=="heal" or why=="group" or (why=="always" and low))
+					and not needs_bkb(me,enemy,own,info,dist,now) then
+					if H.try_cast_raptor_dance(me,enemy,info,own,mana,now,false,false,val) then return true end
+				end
+			end
+		end
+		if veil and H.count_unmarked_in_radius(me,H.positive_special(state.ab.veil,"blast_radius",1500)-48,3,enemy,now) >= 3
+			and not needs_bkb(me,enemy,own,info,dist,now) then
+			return H.try_cast_ravens_veil(me,enemy,info,own,mana,now,false)
+		end
+		return false
+	end
+
 	local function save_defense(me, own, info, now)
 		if own.silver_edge_ready then return true end
 		if own.hp * 100 <= (cfg.raptor_heal_hp or 45) * own.max_hp and not own.silenced
@@ -9848,7 +10491,7 @@ do
 
 	local function toss_available(me, enemy, info, own, dist, now)
 		local ab = state.ab.toss
-		if own.silenced or info.debuff_immune or info.linken or info.lotus or info.ethereal or info.no_damage
+		if own.silenced or info.debuff_immune or info.linken or (cfg.reflect_safe and info.lotus) or info.ethereal or info.no_damage
 			or not H.ab_enabled_in_ui("kez_talon_toss") or not H.ab_off_cd(ab, own.mana)
 			or dist > H.eff_cast_range(me, ab, enemy) or (state.orders.observed_silence[enemy] or 0) > now then return false end
 		if state.stance == "sai" then return H.ab_ready(ab, own.mana, now) end
@@ -9859,7 +10502,7 @@ do
 		local ab = state.ab.echo
 		if state.stance ~= "katana" or own.silenced or own.disarmed or own.rooted or own.ruptured or own.coiled
 			or (cfg.first_stance == 2 and not state.first_move_done) or not H.ab_enabled_in_ui("kez_echo_slash")
-			or not H.ab_ready(ab, own.mana, now) or dist <= H.ordinary_reach(me, own, enemy)
+			or not H.ab_ready(ab, own.mana, now)
 			or dist > H.positive_special(ab, "katana_distance", 800) - 30 then return INF, 0 end
 		local level = math.max(1, math.min(4, Ability.GetLevel(ab) or 1))
 		local pct = H.positive_special(ab, "katana_echo_damage", 15 + level * 15)
@@ -10024,7 +10667,7 @@ do
 			end
 			local left = math.max(0, w.land - now)
 			local confirmed = Entity.IsAbility(w.toss) and (Ability.GetCooldown(w.toss) or 0) > 0.05
-			if not info.debuff_immune and not info.linken and not info.lotus and (not info.blade_mail or not cfg.bm_safe)
+			if not info.debuff_immune and not info.linken and not (cfg.reflect_safe and info.lotus) and (not info.blade_mail or not cfg.bm_safe)
 				and now <= w.land + 0.045 and (confirmed or now < w.ack) and Entity.IsAbility(w.toss) then
 				local mult = H.physical_floor_mult(enemy)
 				local dmg = H.toss_damage(w.toss) * mult
@@ -10079,7 +10722,7 @@ do
 		if info.borrowed or info.is_channeling or state.blink_intent or state.stance == "unknown"
 			or not cfg.orbwalk or own.disarmed or own.rooted or own.silenced or own.silver_edge_ready
 			or own.hp_pct <= 58 or info.blade_mail or dist > 800 or cfg.raptor_mode == 1 then return false end
-		local budget = (NPC.GetTrueDamage(me) or 0) * (NPC.GetArmorDamageMultiplier(enemy) or 0) * (mode == 2 and 3 or 2)
+		local budget = H.basic_hit_floor(me, enemy, H.physical_floor_mult(enemy)) * (mode == 2 and 3 or 2)
 		if budget <= 0 or (Entity.GetHealth(enemy) or 0) > budget then return false end
 		local r = response(enemy, info, 0.45, own, dist)
 		if r.earliest <= 0.45 then return false end
@@ -10092,9 +10735,13 @@ do
 			local it = H.find_ready_item(me, "item_nullifier", own.mana, now)
 			if it and H.dispel_active_save(me, enemy, info, it, now, dist) then return true end
 		end
+		if info.ethereal and cfg.items_enable and not own.muted and not info.linken
+			and not (cfg.reflect_safe and info.lotus) and H.item_allowed_combo("item_dagon")
+			and H.find_ready_dagon(me, own.mana, now) then
+			return false
+		end
 		if info.ethereal or (info.aeon and info.aeon_rem + 0.04 >= H.get_ping() + H.real_attack_point(me)) then
 			if own.falcon_rush_rem <= 0 and dist > H.ordinary_reach(me, own, enemy) + 55 then H.tick_orbwalk(me, enemy, own, now) end
-			H.set_hud_reason(L("kez_bld_block_immune"), "wait")
 			return true
 		end
 		H.tick_orbwalk(me, enemy, own, now)
@@ -10103,8 +10750,11 @@ do
 
 	local function feedback(me, enemy, info, own)
 		local lock = locks(info)
-		if lock <= 0 or own.muted or info.debuff_immune then return end
-		local it = NPC.GetItem(me, "item_disperser", true) or NPC.GetItem(me, "item_diffusal_blade", true)
+		if lock <= 0 or info.debuff_immune then return end
+		local it = NPC.GetItem(me, "item_disperser", true)
+		if not it or not Entity.IsAbility(it) or (type(Item.IsItemEnabled) == "function" and not Item.IsItemEnabled(it)) then
+			it = NPC.GetItem(me, "item_diffusal_blade", true)
+		end
 		if not it or not Entity.IsAbility(it) or (type(Item.IsItemEnabled) == "function" and not Item.IsItemEnabled(it)) then return end
 		local mana = NPC.GetMana(enemy) or 0
 		if mana <= 0 or NPC.GetAbility(enemy, "medusa_mana_shield") then return end
@@ -10175,7 +10825,9 @@ do
 		local bonus = can_hit and feedback(me, enemy, info, own)
 		local hand_cap = gross + (bonus and math.min(bonus.mana, max_hits * bonus.burn) * bonus.rate or 0)
 		local can_echo = state.stance == "katana" and dist <= 1000 and not own.disarmed and not own.silenced
-			and H.ab_off_cd(state.ab.echo, own.mana) and dist > H.ordinary_reach(me, own, enemy)
+			and H.ab_off_cd(state.ab.echo, own.mana)
+			and (dist > H.ordinary_reach(me,own,enemy) or NPC.IsRunning(enemy) or H.is_escaper_hero(enemy)
+				or (info.immobile_rem > 0 and info.immobile_rem < 0.45))
 		if not can_hit and not can_echo and not H.ab_off_cd(state.ab.toss, own.mana) then return false end
 		local can_toss = toss_available(me, enemy, info, own, dist, now)
 		if not can_echo and not can_toss and not can_hit then return false end
@@ -10190,6 +10842,10 @@ do
 		if save_defense(me, own, info, now) then return false end
 		if cfg.raptor_mode == 1 and dist <= H.raptor_radius(me) and H.ab_enabled_in_ui("kez_raptor_dance")
 			and H.ab_off_cd(state.ab.raptor, own.mana) then return false end
+		if cfg.ravens_veil_mode == 1 and not own.silenced and not info.is_tp
+			and (state.stance == "sai" and H.ab_ready(state.ab.veil,own.mana,now)
+				or state.stance == "katana" and H.ab_ready(state.ab.switch,0,now) and not H.switch_pending(now))
+			and H.veil_value(me,enemy,info,own,own.mana,now) then return false end
 
 		local ping = H.get_ping()
 		local first, reach, hits, hit_t = INF, 0, 0, INF
@@ -10242,6 +10898,7 @@ do
 		local horizon = math.max(echo_t < INF and echo_t or 0, hit_t < INF and hit_t or 0, toss_t < INF and toss_t or 0, pair_t < INF and pair_t or 0) + 0.04
 		local projection = toss_t < INF and hit_t == INF and echo_t == INF and release or nil
 		local r = response(enemy, info, horizon, own, dist, nil, nil, projection)
+		r.check_pressure = mode == 1 and hit_t < INF and hit_t > 1.5 and cfg.raptor_mode == 0
 		local outside, extra, stop = support_window(me, enemy, own, horizon, now, r)
 		local attack_ok = false
 		local plan = cfg.debug_trace and { hp = hp + shield } or nil
@@ -10253,9 +10910,9 @@ do
 					break
 				end
 				locked = info.immobile_rem >= t + 0.06
-				if locked or i == 1 or extra or mode == 2 then
+				if locked or i == 1 or mode == 2 or (i == 2 and t <= 0.42 and not NPC.IsRunning(enemy)) then
 					local dealt = hand_total(me, enemy, bonus, i, t, per_hit, mult)
-					local required = health_at(r, enemy, t, false, i > 1) + shield
+					local required = health_at(r, enemy, t, false, i > 1, first+math.floor(shield/math.max(1,per_hit))*interval) + shield
 					if plan then candidate(plan, "hit", i, t, dealt, required, r, outside, stop) end
 					if dealt >= required then
 						attack_ok, hits, hit_t = true, i, t
@@ -10279,7 +10936,7 @@ do
 		elseif toss_ok then
 			toss_ok = pair_t + 0.04 < math.min(shot.hit, rescue, prevent)
 			if toss_ok then
-				pair_need = health_at(shot, enemy, pair_t, true, true) + shield
+				pair_need = health_at(shot, enemy, pair_t, true, true, toss_dmg*mult > shield and toss_t or nil) + shield
 				toss_ok = toss_dmg * mult + per_hit >= pair_need and H.safe_attack_route(me, enemy, now)
 			end
 		end
@@ -10301,6 +10958,18 @@ do
 			return false
 		end
 		if attack_ok then
+			if locked and r.pressure and hit_t > 1.5 and state.stance == "katana" and not own.silenced
+				and not own.silver_edge_ready and H.ab_enabled_in_ui("kez_raptor_dance")
+				and H.ab_ready(state.ab.raptor,own.mana,now) and dist <= H.raptor_radius(me) then
+				local val = H.calc_raptor_value(me,now,{target=enemy,primary=info})
+				if val.tgt_hits > 0 and val.tgt_per and val.tgt_per > 0 then
+					local due = math.min(hit_t-0.42,echo_t,toss_t)
+					local need = health_at(r,enemy,due,true,true,val.tgt_first)+shield
+					local n = math.ceil(need/val.tgt_per)
+					if n >= 1 and n <= val.tgt_hits and val.tgt_first+(n-1)*val.tgt_interval < due
+						and H.try_cast_raptor_dance(me,enemy,info,own,own.mana,now,false,false,val) then return true end
+				end
+			end
 			if attack_ok and not locked then
 				local mx, my = H.unit_xy(me)
 				local p = H.predict_pos(enemy, hit_t, now)
@@ -10310,14 +10979,22 @@ do
 				and H.ab_enabled_in_ui("kez_raptor_dance") and not H.ab_off_cd(state.ab.echo, own.mana)
 				and not H.ab_off_cd(state.ab.falcon, own.mana) and not can_toss then
 				local val = H.calc_raptor_value(me, now, { target = enemy, distinct = true })
-				if (val.distinct_count or val.real_count) >= math.max(2, cfg.raptor_min_enemies or 2) and H.raptor_allowed(me, enemy, info, own, val, own.mana) then return false end
+				if (val.fighting_count or val.distinct_count or val.real_count) >= math.max(2, cfg.raptor_min_enemies or 2) and H.raptor_allowed(me, enemy, info, own, val, own.mana) then return false end
 			end
 			if attack_ok and H.safe_attack_route(me, enemy, now) then
 				if now < (state.attack_ready_at or 0) then
 					local next_hit = state.finish_continue
 					local chain = next_hit and next_hit.target == enemy and next_hit.serial == state.orders.serial
 						and next_hit.until_at >= now and quick and not NPC.IsRunning(enemy)
-					if (locked or chain) and state.attack_target == enemy and state.attack_ready_at - now < (NPC.GetAttackTime(me) or 0) then
+					local wait = state.attack_ready_at - now
+					local soon = math.max(0.10, ping + 0.06)
+					local certain = locked and (hits == 1 or mode == 2) and not info.stun_unknown and not info.root_unknown
+						and info.immobile_rem > hit_t+0.12 and own.hp_pct > 58
+					local faster = wait > soon and not certain and ((toss_ok and (pair_t < INF and pair_t or toss_t) + 0.04 < hit_t)
+						or (echo_t + 0.04 < math.min(hit_t,r.hit,outside,stop))
+						or (state.stance == "katana" and H.ab_enabled_in_ui("kez_echo_slash")
+							and H.ab_ready(state.ab.echo,own.mana,now) and not own.rooted and not own.silenced and not own.disarmed))
+					if (locked or chain) and not faster and state.attack_target == enemy and wait < (NPC.GetAttackTime(me) or 0) then
 						hint(enemy, now, "kez_finish_hits", hits, hit_t)
 						if plan then explain_finish(plan, enemy, now, "wait", "hit") end
 						return true
@@ -10337,7 +11014,7 @@ do
 		if plan and echo_t < INF then candidate(plan, "echo", 0, echo_t, echo_dmg, echo_need, r, outside, stop) end
 		if echo_need and echo_dmg >= echo_need
 			and (not info.blade_mail or not cfg.bm_safe or own.immune_confirmed > echo_t + 0.06)
-			and not (exec.lethal and dist <= H.katana_e_range(me) and cfg.katana_execute and H.ab_off_cd(state.ab.katana, own.mana))
+			and not (exec.lethal and dist <= H.katana_e_range(me) and cfg.katana_execute and H.ab_enabled_in_ui("kez_kazurai_katana") and H.ab_off_cd(state.ab.katana, own.mana))
 			and H.issue_cast_no_target(me, state.ab.echo, now, false, "finish_echo") then
 			hint(enemy, now, "kez_finish_echo", echo_t)
 			if plan then explain_finish(plan, enemy, now, "commit", "echo") end
@@ -10389,28 +11066,74 @@ function H.try_silver_break(me, enemy, own, info, now, dist, custom)
 	end
 	if not H.issue_attack(me, enemy, now, custom and "custom_se_break" or "se_break") then return false end
 	if info.is_tp and eta then H.track_tp(me, enemy, now, eta, "attack", marked) end
-	H.set_hud_reason("Silver Edge Break", "cast")
+	return true
+end
+
+function H.falcon_opener(me, enemy, own, info, dist, mana, now)
+	if state.first_move_done or own.has_scepter or own.disarmed or own.rooted or own.silenced or own.coiled
+		or (cfg.rupture_safe and own.ruptured) or not cfg.orbwalk or own.falcon_rush_rem > 0.4 or info.blade_mail
+		or info.no_damage or info.ethereal or info.invuln or info.untargetable or info.is_channeling then return false end
+	local rush, echo = state.ab.falcon, state.ab.echo
+	if not H.ab_enabled_in_ui("kez_falcon_rush") or not H.ab_off_cd(rush,mana) then return false end
+	local reach = H.positive_special(rush,"rush_range",525)
+	if dist > reach-12 then return false end
+	local gap = state.stance == "sai" and dist > H.ordinary_reach(me,own,enemy)+55
+		and (not H.ab_enabled_in_ui("kez_grappling_claw") or not H.ab_off_cd(state.ab.claw,mana))
+	if not (gap or NPC.IsAttacking(enemy) or info.immobile_rem >= 0.85 or NPC.IsRunning(enemy)) then return false end
+	local interval = NPC.GetAttackTime(me) or 0
+	if interval <= 0 or own.hp_pct <= (cfg.raptor_heal_hp or 45) then return false end
+	local mx,my = H.unit_xy(me)
+	local ex,ey = H.unit_xy(enemy)
+	if not mx or not ex or H.is_segment_in_danger_zone(me,mx,my,ex,ey,now,24,"rush") then return false end
+	local lag = H.get_ping()
+	local swap = state.stance == "sai" and 0 or lag+0.045
+	local start = swap+lag+H.face_time(me,enemy)+0.05
+	local vx,vy = H.predicted_velocity(enemy,now,1)
+	local future = H.dist2d_xy(mx,my,ex+vx*start,ey+vy*start)
+	if future > reach-8 then return false end
+	local chase = NPC.IsRunning(enemy) and future > dist+15
+	if gap and future <= reach and (Entity.GetHealth(enemy) or 0) > (NPC.GetTrueDamage(me) or 0)*3 then return true end
+	if not chase and info.immobile_rem < 0.85 and not NPC.IsAttacking(enemy) then return false end
+	local rush_lv = math.min(4,math.max(1,Ability.GetLevel(rush) or 1))
+	local travel = math.max(0,future-150)/H.positive_special(rush,"rush_speed",850)
+	local first = start+travel+H.real_attack_point(me)
+	local duration = H.positive_special(rush,"duration",3+0.75*rush_lv)
+	local horizon = math.min(duration, chase and 2.15 or math.max(2.4,math.min(info.immobile_rem,3)))
+	local n = 1+math.floor((horizon-first)/interval)
+	if n < 3 or (rush_lv == 1 and not chase and n < 5) then return false end
+	local mult = H.physical_floor_mult(enemy)
+	local hit = H.basic_hit_floor(me,enemy,mult)
+	if hit <= 0 then return false end
+	local hp = H.finish_hp(enemy,first) + H.physical_barrier(enemy)
+	if hp <= 3*hit then return false end
+	if H.ab_enabled_in_ui("kez_echo_slash") and H.ab_off_cd(echo,mana) then
+		local slash = H.echo_hit_floor(me,enemy,echo,mult)
+		local strikes, spacing = H.echo_strikes(echo)
+		local waves = math.min(strikes,1+math.floor(math.max(0,horizon-0.25)/math.max(0.1,spacing)))
+		if hp <= slash*waves+hit then return false end
+		local bonus = H.basic_hit_floor(me,enemy,mult,H.positive_special(rush,"base_echo_damage",25+5*rush_lv)*0.01,0)
+		local gained = bonus*math.max(0,n-1)+hit*(chase and 1 or 0.45)
+		if gained < slash*(chase and 1 or waves) then return false end
+	end
+	if H.can_answer_soon(enemy,info,own,dist,first+0.32)
+		or H.count_capable_threats(me,650) > 1 then return false end
 	return true
 end
 
 function H.tick_combo(me, now)
 	if now < (state.manual_pause_until or 0) then
-		H.set_hud_reason("Manual pause", "wait")
 		return
 	end
 	if now < (state.dodge_move_until or 0) or (cfg.auto_dodge and cfg.dodge_special and state.tick_cache.special_wait_at == now) then
-		H.set_hud_reason(L("kez_hud_dodge"), "wait")
 		return
 	end
 	local ab = H.refresh_abilities(me, now)
 	H.detect_stance(me, now)
 	local self_info = H.inspect_self(me, now)
 	if self_info.stunned or self_info.hexed then
-		H.set_hud_reason("Stunned / Hexed", "block")
 		return
 	end
 	if self_info.raptor_active then
-		H.set_hud_reason("Raptor Dance", "cast")
 		return
 	end
 	if H.is_any_kez_cast_phase(me) or now < (state.cast_lock_until or 0) then
@@ -10418,15 +11141,12 @@ function H.tick_combo(me, now)
 	end
 	local ext_busy, ext_tag = H.foreign_busy(me, now)
 	if ext_busy then
-		H.set_hud_reason("Yield: " .. tostring(ext_tag), "wait")
 		return
 	end
 	if self_info.invis and cfg.invis_guard and not state.invis_guard_repress and now < (state.invis_guard_until or 0) then
-		H.set_hud_reason("Invis Guard", "wait")
 		return
 	end
 	if self_info.parrying then
-		H.set_hud_reason(L("kez_hud_parry_on"), "cast")
 		return
 	end
 	if now < (state.orders.next_order_at or 0) and not H.confirmed_step(me, now) then
@@ -10434,11 +11154,9 @@ function H.tick_combo(me, now)
 	end
 	local enemy = H.acquire_target(me, now)
 	if not enemy then
-		H.set_hud_reason("No target", "idle")
 		return
 	end
 	if H.no_vision(enemy) then
-		H.set_hud_reason("Target in fog", "wait")
 		return
 	end
 	local enemy_info = H.inspect_enemy(me, enemy, now)
@@ -10451,7 +11169,6 @@ function H.tick_combo(me, now)
 	local kat_e_rng = H.katana_e_range(me)
 
 	if now < (state.claw_flight_until or 0) then
-		H.set_hud_reason("Claw Flight", "cast")
 		return
 	end
 	if H.try_silver_break(me, enemy, self_info, enemy_info, now, dist) then return end
@@ -10462,7 +11179,6 @@ function H.tick_combo(me, now)
 		if H.banish_cast_ready(me, "kez_ravens_veil", enemy_info.banish_rem, dist, ping) and H.try_cast_ravens_veil(me, enemy, enemy_info, self_info, mana, now, false) then return end
 		if H.banish_cast_ready(me, "kez_talon_toss", enemy_info.banish_rem, dist, ping) and H.try_cast_talon_toss(me, enemy, enemy_info, self_info, mana, now, false) then return end
 		if H.banish_cast_ready(me, "kez_echo_slash", enemy_info.banish_rem, dist, ping) and H.try_cast_echo_slash(me, enemy, enemy_info, self_info, mana, now, false) then return end
-		H.set_hud_reason(string.format("Wait Banish %.1fs", enemy_info.banish_rem), "wait")
 		if dist > 220 and not self_info.rooted and not self_info.coiled and (not cfg.rupture_safe or not self_info.ruptured) and not H.is_segment_in_danger_zone(me, mx, my, ex, ey, now, 24) then
 			H.issue_move(me, Vector(ex, ey, ez or 0), now, "banish_pos")
 		end
@@ -10470,16 +11186,17 @@ function H.tick_combo(me, now)
 	end
 
 	if enemy_info.invuln or enemy_info.out_of_game or enemy_info.untargetable then
-		H.set_hud_reason("Target untargetable", "wait")
 		return
 	end
 
 	local exec_info = H.calc_katana_execute(me, enemy, enemy_info)
 	if state.tp_contact and H.tp_pending(me, enemy, enemy_info, now) then return end
+	if H.try_priority_r(me, enemy, enemy_info, self_info, dist, mana, now, "urgent") then return end
 	if H.try_finish(me, enemy, enemy_info, self_info, exec_info, dist, now) then return end
 	if cfg.katana_execute and exec_info.lethal and dist <= kat_e_rng then
 		if H.try_cast_katana_e(me, enemy, enemy_info, self_info, exec_info, mana, now, "execute") then return end
 	end
+	if H.try_priority_r(me, enemy, enemy_info, self_info, dist, mana, now, "heal") then return end
 
 	if enemy_info.is_channeling and enemy_info.channel_rem > 0.12 then
 		if H.try_interrupt_channel(me, enemy, enemy_info, self_info, exec_info, dist, mana, now) then return end
@@ -10493,11 +11210,9 @@ function H.tick_combo(me, now)
 	if state.blink_intent and H.finish_blink_e(me, enemy, enemy_info, self_info, exec_info, dist, mana, now) then return end
 	if enemy_info.borrowed then
 		if H.try_cast_raptor_dance(me, enemy, enemy_info, self_info, mana, now, false) then return end
-		H.set_hud_reason("Borrowed Time", "wait")
 		return
 	end
 	if enemy_info.linken and H.try_break_linken(me, enemy, enemy_info, mana, now) then
-		H.set_hud_reason("Pop Linken", "cast")
 		return
 	end
 
@@ -10514,7 +11229,6 @@ function H.tick_combo(me, now)
 		if now >= (state.attack_ready_at or 0) and remaining > atk_t
 			and (dist <= atk_r + 35 or toss_t >= remaining or atk_t <= toss_t)
 		then
-			H.set_hud_reason("Proc Mark!", "cast")
 			if H.issue_attack(me, enemy, now, "mark_proc") then return end
 		end
 		if ab.toss and dist <= H.eff_cast_range(me, ab.toss) and remaining > toss_t then
@@ -10524,10 +11238,10 @@ function H.tick_combo(me, now)
 	end
 
 	if self_info.has_scepter and cfg.aghs_cycle and H.waiting_for_window(now) then
-		H.set_hud_reason(L("kez_bld_block_pair"), "wait")
 		return
 	end
-	if cfg.falcon_katana_swap and self_info.falcon_rush_rem > 0.6 and state.stance == "sai" and dist <= 460 then
+	if cfg.falcon_katana_swap and self_info.falcon_rush_rem > 0.6 and state.stance == "sai" and dist <= 460
+		and (state.first_move_done or cfg.first_stance ~= 2) then
 		local sai_ready = (H.ab_enabled_in_ui("kez_talon_toss") and H.ab_off_cd(ab.toss, mana))
 			or H.veil_value(me,enemy,enemy_info,self_info,mana,now)
 		local kat_ready = (H.ab_enabled_in_ui("kez_echo_slash") and H.ab_off_cd(ab.echo, mana))
@@ -10536,7 +11250,6 @@ function H.tick_combo(me, now)
 				and H.raptor_allowed(me,enemy,enemy_info,self_info,H.calc_raptor_value(me,now,{target=enemy}),mana))
 		if not (self_info.aghs_win and sai_ready) and (kat_ready or (dist <= 260 and not sai_ready)) then
 			if H.want_stance(me, "katana", now) == "swapped" then
-				H.set_hud_reason("Rush -> Katana", "cast")
 				return
 			end
 		end
@@ -10559,6 +11272,13 @@ function H.tick_combo(me, now)
 			if H.try_cast_grappling_claw(me, enemy, enemy_info, self_info, mana, now, false) then return end
 			if H.try_cast_raptor_dance(me, enemy, enemy_info, self_info, mana, now, false) then return end
 		else
+			if self_info.aghs_win and state.stance == "katana" then
+				local rem = self_info.aghs_win_rem or 0
+				if H.ab_off_cd(ab.echo,mana) and H.pair_window(ab.echo,true,rem)
+					and H.try_cast_echo_slash(me,enemy,enemy_info,self_info,mana,now,false) then return end
+				if H.ab_off_cd(ab.claw,mana) and H.pair_window(ab.claw,true,rem)
+					and H.try_cast_grappling_claw(me,enemy,enemy_info,self_info,mana,now,false) then return end
+			end
 			if not self_info.aghs_win and state.stance ~= "unknown" then
 				if dist <= 1350 and H.try_cast_ravens_veil(me, enemy, enemy_info, self_info, mana, now, false) then return end
 			end
@@ -10601,8 +11321,10 @@ function H.tick_combo(me, now)
 				if H.try_cast_talon_toss(me, enemy, enemy_info, self_info, mana, now, true) then return end
 				if H.try_cast_falcon_rush(me, enemy, enemy_info, self_info, mana, now, false) then return end
 			end
+			if H.falcon_opener(me,enemy,self_info,enemy_info,dist,mana,now)
+				and H.try_cast_falcon_rush(me,enemy,enemy_info,self_info,mana,now,false) then return end
 			if dist > atk_r + 55 then
-				if state.stance == "katana" and H.ab_off_cd(ab.echo, mana) and dist <= 770 then
+				if H.ab_off_cd(ab.echo,mana) and dist <= H.positive_special(ab.echo,"katana_distance",800)-30 then
 					if H.try_cast_echo_slash(me, enemy, enemy_info, self_info, mana, now, true) then return end
 				end
 				if H.try_cast_grappling_claw(me, enemy, enemy_info, self_info, mana, now, true) then return end
@@ -10631,9 +11353,7 @@ function H.tick_combo(me, now)
 	if H.try_team_items(me, self_info, mana, now) then return end
 
 	if H.tick_orbwalk(me, enemy, self_info, now) then
-		H.set_hud_reason("Orbwalk", "cast")
 	else
-		H.set_hud_reason("Ready", "idle")
 	end
 end
 
@@ -10762,6 +11482,7 @@ function H.load_builder_slots()
 		R.builder_hits_dirty = true
 	end
 	state.builder_slots = slots
+	state.builder_slots_loaded = true
 end
 
 function H.apply_builder_preset(slot_idx, preset_idx)
@@ -10801,7 +11522,7 @@ function H.custom_spell_eligible(me, aid, ab, enemy, enemy_info, self_info, dist
 	elseif aid == "kez_raptor_dance" then
 		if not ab.raptor or not H.ab_off_cd(ab.raptor, mana) then return false end
 		local val = H.calc_raptor_value(me, now, { target = enemy })
-		return (val.tgt_dmg > 0 or (enemy_info.borrowed and val.distinct_count and val.distinct_count >= 2)) and not (cfg.bm_safe and val.bm_danger and (val.shell_danger or val.bm_lethal or self_info.hp_pct <= 60))
+		return (val.tgt_dmg > 0 or (enemy_info.borrowed and val.distinct_count and val.distinct_count >= 2)) and not H.raptor_reflect_unsafe(val,self_info,true)
 	elseif aid == "kez_falcon_rush" then
 		return ab.falcon ~= nil and H.ab_off_cd(ab.falcon, mana) and dist <= 620
 			and not (cfg.rupture_safe and (self_info.ruptured or self_info.coiled))
@@ -10864,7 +11585,6 @@ local STEP_AB = {
 
 function H.wait_step(idx, key)
 	state.custom_wait = { slot = state.locked_slot, step = idx, key = key }
-	H.set_hud_reason(L(key), "wait")
 	return true
 end
 
@@ -11089,13 +11809,11 @@ end
 function H.tick_custom_combo(me, slot_idx, now)
 	if now < (state.manual_pause_until or 0) then return end
 	if now < (state.dodge_move_until or 0) then
-		H.set_hud_reason(L("kez_hud_dodge"), "wait")
 		return
 	end
 	state.custom_wait = nil
 	local sl = state.locked_plan
 	if not sl or not sl.actions or #sl.actions == 0 then
-		H.set_hud_reason("Empty Slot " .. tostring(slot_idx), "wait")
 		return
 	end
 	local ab = H.refresh_abilities(me, now)
@@ -11111,34 +11829,27 @@ function H.tick_custom_combo(me, slot_idx, now)
 	local enemy = H.acquire_target(me, now)
 	sl = state.custom_plan or sl
 	if not enemy then
-		H.set_hud_reason("No target", "idle")
 		return
 	end
 	if H.no_vision(enemy) then
-		H.set_hud_reason("Target in fog", "wait")
 		return
 	end
 	local enemy_info = H.inspect_enemy(me, enemy, now)
 	if self_info.invis and cfg.invis_guard and not state.invis_guard_repress and now < (state.invis_guard_until or 0) then
-		H.set_hud_reason("Invis Guard", "wait")
 		return
 	end
 	if self_info.parrying then
-		H.set_hud_reason(L("kez_hud_parry_on"), "cast")
 		return
 	end
 	if now < (state.claw_flight_until or 0) then
-		H.set_hud_reason("Claw Flight", "cast")
 		return
 	end
 	if state.tp_contact and H.tp_pending(me, enemy, enemy_info, now) then return end
 	if H.try_silver_break(me, enemy, self_info, enemy_info, now, nil, true) then return end
 	if enemy_info.banish_rem > 0 and not enemy_info.moving_banish and cfg.eul_timing then
-		H.set_hud_reason(string.format("Wait Banish %.1fs", enemy_info.banish_rem), "wait")
 		return
 	end
 	if enemy_info.invuln or enemy_info.out_of_game or enemy_info.untargetable then
-		H.set_hud_reason("Target untargetable", "wait")
 		return
 	end
 	local mana = self_info.mana
@@ -11316,7 +12027,6 @@ function H.tick_custom_combo(me, slot_idx, now)
 			if sl.strict then
 				local bkey = (block_why == "disabled" and "kez_bld_block_disabled") or ((block_why == "backpack" and "kez_bld_block_backpack") or "kez_bld_block_missing")
 				state.custom_wait = { slot = slot_idx, step = idx, key = bkey }
-				H.set_hud_reason("Slot " .. slot_idx .. " #" .. idx .. ": " .. L(bkey), "block")
 				H.trace("custom_block", aid, "SKIP", block_why, now)
 				return
 			else
@@ -11357,6 +12067,18 @@ function H.tick_custom_combo(me, slot_idx, now)
 		if sl.strict then H.wait_step(idx, "kez_bld_block_immune")
 		else state.custom_step_idx = idx + 1 end
 		return
+	end
+	if aid == "kez_kazurai_katana" and state.step_blink_rear_target == enemy and state.step_blink_rear_at
+		and now >= state.step_blink_rear_at and (now - state.step_blink_rear_at) <= 0.40
+		and self_info.has_shard and cfg.blink_behind_e
+		and (not H.is_behind_target(me, enemy, 52.5) or dist > H.katana_e_range(me)
+			or H.carapace_risk(me, enemy, self_info, now, H.get_ping()+0.14)) then
+		if sl.strict then H.wait_step(idx, "kez_bld_block_back")
+		else state.custom_step_idx = idx + 1 end
+		return
+	end
+	if aid ~= "kez_kazurai_katana" and state.step_blink_rear_at then
+		state.step_blink_rear_at, state.step_blink_rear_target = nil, nil
 	end
 	if H.prepare_pair(me, sl, idx, enemy, enemy_info, self_info, dist, mana, reflect, ex, ey, now) then return end
 	local req_st = K.SPELL_STANCE[aid]
@@ -11418,7 +12140,7 @@ function H.tick_custom_combo(me, slot_idx, now)
 		if ab.raptor and H.ab_ready(ab.raptor, mana, now) then
 			local val = H.calc_raptor_value(me, now, { target = enemy })
 			if (val.tgt_dmg > 0 or (enemy_info.borrowed and val.distinct_count and val.distinct_count >= 2))
-				and not (cfg.bm_safe and val.bm_danger and (val.shell_danger or val.bm_lethal or self_info.hp_pct <= 60)) then
+				and not H.raptor_reflect_unsafe(val,self_info,true) then
 				sent = H.issue_cast_no_target(me, ab.raptor, now, false, "custom_raptor")
 			end
 		end
@@ -11433,6 +12155,9 @@ function H.tick_custom_combo(me, slot_idx, now)
 			and not enemy_info.debuff_immune and not enemy_info.linken and not reflect
 		then
 			sent = H.issue_cast_target(ab.toss, enemy, now, false, "custom_toss")
+			if sent and not enemy_info.is_channeling then
+				H.observe_toss(me, enemy, enemy_info, dist, now, ab.toss)
+			end
 		end
 	elseif aid == "kez_shodo_sai" then
 		if ab.parry and H.ab_ready(ab.parry, mana, now) then
@@ -11454,16 +12179,58 @@ function H.tick_custom_combo(me, slot_idx, now)
 			local blink_max = cfg.blink_max_dist or 1200
 			if bk and dist >= blink_min and dist <= blink_max then
 				local max_jump = math.min(blink_max, H.blink_cast_range(me, bk, bk_nm))
-				local nx, ny = (ex - mx) / dist, (ey - my) / dist
-				local wd = math.min(max_jump, math.max(0, dist - 100))
-				local bx, by = mx + nx * wd, my + ny * wd
-				if wd >= 100 and not H.is_pos_in_danger_zone(me, bx, by, now, 24) then
-					local bp = Vector(bx, by, ez or mz or 0)
-					if not (GridNav and type(GridNav.IsTraversable) == "function") or GridNav.IsTraversable(bp) then
-						sent = H.issue_cast_pos(bk, bp, now, false, "custom_blink")
-						if sent then
-							sent_ab = bk
-							state.step_blink = { x = mx, y = my, tx = bx, ty = by, dist = wd }
+				local rear = cfg.blink_behind_e and self_info.has_shard and sl.actions[idx + 1] == "kez_kazurai_katana"
+				local bp
+				local used_rear = false
+				if rear then
+					local rem = enemy_info.is_channeling and enemy_info.channel_rem or nil
+					local left = mana - (Ability.GetManaCost(bk) or 0)
+					local can_rear = (not enemy_info.no_damage or rem) and not enemy_info.linken
+						and not (cfg.reflect_safe and enemy_info.lotus) and not enemy_info.ethereal and not enemy_info.invuln
+						and H.can_finish_behind_e(me, enemy, enemy_info, self_info, left, now, rem, sl)
+					if can_rear and state.stance == "sai" and sl.auto_swap and H.ab_ready(ab.switch, 0, now)
+						and H.ab_off_cd(ab.katana, left) and not H.switch_pending(now) then
+						local sw_res = H.want_stance(me, "katana", now)
+						if sw_res == "swapped" or sw_res == "wait" then
+							H.wait_step(idx, "kez_bld_block_swap")
+							return
+						end
+					end
+					if can_rear then
+						bp = H.find_behind_blink_pos(me, enemy, max_jump, now)
+						if bp then used_rear = true end
+					end
+					if not bp and can_rear and not sl.strict then
+						local wd = math.min(max_jump, math.max(0, dist - 100))
+						if wd >= 100 then
+							local bx, by = mx + (ex - mx) * wd / dist, my + (ey - my) * wd / dist
+							local p = Vector(bx, by, ez or mz or 0)
+							if H.dist2d_xy(bx, by, ex, ey) <= H.katana_e_range(me)
+								and not H.is_pos_in_danger_zone(me, bx, by, now, 24)
+								and (not GridNav or type(GridNav.IsTraversable) ~= "function" or GridNav.IsTraversable(p)) then bp = p end
+						end
+					end
+					if not bp and sl.strict then
+						H.wait_step(idx, "kez_bld_block_back")
+						return
+					end
+				else
+					local wd = math.min(max_jump, math.max(0, dist - 100))
+					if wd >= 100 then
+						local bx, by = mx + (ex - mx) * wd / dist, my + (ey - my) * wd / dist
+						local p = Vector(bx, by, ez or mz or 0)
+						if not H.is_pos_in_danger_zone(me, bx, by, now, 24)
+							and (not GridNav or type(GridNav.IsTraversable) ~= "function" or GridNav.IsTraversable(p)) then bp = p end
+					end
+				end
+				if bp then
+					sent = H.issue_cast_pos(bk, bp, now, false, used_rear and "custom_blink_behind" or "custom_blink")
+					if sent then
+						sent_ab = bk
+						state.step_blink = { x = mx, y = my, tx = bp.x, ty = bp.y, dist = H.dist2d_xy(mx, my, bp.x, bp.y) }
+						if used_rear then
+							state.step_blink_rear_at = now
+							state.step_blink_rear_target = enemy
 						end
 					end
 				end
@@ -11511,7 +12278,6 @@ function H.tick_custom_combo(me, slot_idx, now)
 	end
 	if sent then
 		H.record_step(aid, sent_ab or state.orders.last_ab, sent_charges, now)
-		H.set_hud_reason("Slot " .. slot_idx .. " #" .. idx .. " " .. aid:gsub("^kez_", ""):gsub("^item_", ""), "cast")
 	elseif not sl.strict then
 		H.trace("custom_skip", aid, "SKIP", "unready", now)
 		state.custom_step_idx = idx + 1
@@ -11578,6 +12344,10 @@ function H.cfg_schema()
 		{ k = "ds", w = "dodge_special", t = "b", def = true },
 		{ k = "dx", w = "dodge_return", t = "b", def = true },
 		{ k = "dtn", w = "dodge_tornado", t = "b", def = true },
+		{ k = "mec", w = "manual_echo_cursor", t = "b", def = true },
+		{ k = "qhp", w = "quick_panel", t = "b", def = true },
+		{ k = "dwt", w = "dodge_tornado_claw", t = "b", def = false },
+		{ k = "dgt", w = "dodge_return_tree", t = "b", def = true },
 		{ k = "di", w = "dodge_use_items", t = "b", def = true },
 		{ k = "ap", w = "auto_parry", t = "b", def = true },
 		{ k = "pm", w = "parry_mode", t = "i", def = 0, min = 0, max = 2 },
@@ -12393,6 +13163,10 @@ end
 
 function H.estimate_attack_dmg(src, me)
 	local dmg = NPC.GetTrueDamage(src) or 80
+	if type(NPC.GetTrueMaximumDamage) == "function" then
+		local hi = NPC.GetTrueMaximumDamage(src)
+		if hi and hi > dmg then dmg = (dmg + hi) * 0.5 end
+	end
 	local mult = NPC.GetArmorDamageMultiplier(me) or 0.75
 	local est = dmg * mult
 	local high = false
@@ -12404,6 +13178,23 @@ function H.estimate_attack_dmg(src, me)
 				high = true
 				est = est * 1.8
 				break
+			end
+		end
+	end
+	if not high then
+		if NPC.HasModifier(src, "modifier_item_silver_edge_windwalk") then
+			high = true
+		else
+			local gcrit = NPC.GetItem(src, "item_greater_crit", true)
+			local crit = (gcrit and (not Item.IsItemEnabled or Item.IsItemEnabled(gcrit))) and gcrit or nil
+			if not crit then
+				local lcrit = NPC.GetItem(src, "item_lesser_crit", true)
+				if lcrit and (not Item.IsItemEnabled or Item.IsItemEnabled(lcrit)) then crit = lcrit end
+			end
+			if crit then
+				local mult_crit = H.positive_special(crit, "crit_multiplier", Ability.GetName(crit) == "item_greater_crit" and 225 or 160)
+				local potential = est * mult_crit / 100
+				high = potential >= math.min(Entity.GetHealth(me) * 0.9, Entity.GetMaxHealth(me) * (cfg.parry_min_dmg_pct or 18) / 100)
 			end
 		end
 	end
@@ -12491,6 +13282,54 @@ local function sample_flights(me, now, ally)
 	end
 end
 
+local function check_projectile_parry(me, key, rec, now)
+	local p, orders = rec.parry_probe, state.orders
+	local tc, ext = state.tick_cache, orders.external
+	local ab = p.ab
+	local confirmed = H.is_parrying(me) or H.is_ab_in_phase(ab) or (Ability.GetCooldown(ab) or 0) > 0.05
+		or (p.cost > 0 and p.mana - (NPC.GetMana(me) or p.mana) >= p.cost * 0.8)
+	if confirmed or now < p.at or now >= rec.impact_at or not Entity.IsAbility(ab)
+		or state.ab.parry ~= ab or NPC.GetAbility(me, "kez_shodo_sai") ~= ab then
+		if now >= p.at then rec.parry_probe = nil end
+		return
+	end
+	if not cfg.auto_dodge or not H.allow_auto_parry() or not state.parry_own or state.parry_external
+		or state.parry_kind ~= "proj" or state.parry_started_at ~= p.at
+		or (tc.parry_cancel_at or -1) >= p.at or (rec.response and rec.response ~= p.response)
+		or (ext and (ext.at or -1) >= p.at) or state.active_mode == "ESCAPE"
+		or H.is_self_channeling_or_tp(me) then
+		rec.parry_probe = nil
+		return
+	end
+	local ui_interrupted = R.vis_press or Input.IsInputCaptured() or Menu.Opened()
+		or (type(Input.IsPopupOpen) == "function" and Input.IsPopupOpen())
+	local serial_changed = p.serial ~= orders.serial
+	if now < p.verify then
+		if ui_interrupted then
+			rec.parryable = false
+		end
+		return
+	end
+	rec.parry_probe = nil
+	if ui_interrupted then
+		rec.parryable = false
+		H.defense_log(now, "CHECK", rec.ab_name, "E_ui_cancel", rec.impact_at - now)
+		return
+	end
+	state.dodge_handled["proj_" .. tostring(key)] = nil
+	if orders.sent[ab] == p.lock then orders.sent[ab] = nil end
+	if orders.sent_name["kez_shodo_sai"] == p.lock then orders.sent_name["kez_shodo_sai"] = nil end
+	if p.grace and state.dodge_save_grace_until == p.grace then state.dodge_save_grace_until = p.previous_grace end
+	local reset = state.reset_probe
+	if reset and reset.ab == ab and reset.started == p.at and not reset.confirmed then state.reset_probe = nil end
+	state.parry_own, state.parry_src, state.parry_kind, state.parry_expected_at = false, nil, nil, 0
+	if serial_changed then
+		H.defense_log(now, "CHECK", rec.ab_name, "E_serial_retry", rec.impact_at - now)
+	else
+		H.defense_log(now, "CHECK", rec.ab_name, "E_unconfirmed", rec.impact_at - now)
+	end
+end
+
 function H.refresh_tracking_etas(me, now)
 	local ally = state.tick_cache.ally_cleanse
 	if ally and (ally.me ~= me or now < ally.at or (not ally.flight_at and now > ally.hit + 0.06)) then
@@ -12514,6 +13353,14 @@ function H.refresh_tracking_etas(me, now)
 					state.parry_expected_at = hit
 				end
 				r.impact_at = hit
+				if r.parry_swap and not r.parry_attempts and not r.manual_takeover and
+					(r.parry_swap <= (state.tick_cache.parry_cancel_at or -1) or R.vis_press or Input.IsInputCaptured()
+						or Menu.Opened() or (type(Input.IsPopupOpen) == "function" and Input.IsPopupOpen())) then
+					r.manual_takeover, r.parryable = true, false
+					H.defense_log(now, "SKIP", r.ab_name, "manual_after_D", hit - now)
+				end
+				if r.manual_takeover then state.dodge_handled["proj_" .. tostring(key)] = hit + 0.18 end
+				if r.parry_probe then check_projectile_parry(me, key, r, now) end
 				if hit <= now or now < r.created_at then records[key] = nil end
 			end
 		end
@@ -12654,15 +13501,24 @@ function H.dodge_note_disjoint(kind, ab, now, mx, my, dest, turn)
 	return probe
 end
 
+local function recent_veil(now)
+	local v = state.ab.veil
+	local at = v and state.orders.last_notarget_at[v]
+	if at and now >= at and now - at <= 0.7 and at > (state.tick_cache.parry_cancel_at or -1)
+		and Entity.IsAbility(v) then return at end
+end
+
 function H.dodge_check_disjoint(me, rec, now, ping, mx, my, invisible, revealed)
 	local probe = rec.response
 	if not probe and rec.disjoint and not revealed then
 		local veil = state.ab.veil
-		local cast_at = veil and state.orders.last_notarget_at[veil]
-		if cast_at and now >= cast_at and now - cast_at <= 0.7 and H.is_ab_in_phase(veil) then
+		local cast_at = recent_veil(now)
+		if cast_at then
 			local finish = cast_at + ping + (Ability.GetCastPoint(veil, true) or 0.30)
-			if finish < rec.impact_at and now < finish then
-				probe = { kind = "veil", ab = veil, finish = finish, verify = now, deadline = finish + 0.16 }
+			local verify = cast_at + ping + 0.055
+			if finish < rec.impact_at and now < finish and (H.is_ab_in_phase(veil)
+				or (now < verify and state.orders.last_ab == veil)) then
+				probe = { kind = "veil", ab = veil, finish = finish, verify = verify, deadline = finish + 0.16 }
 				rec.response = probe
 			end
 		end
@@ -12682,15 +13538,20 @@ function H.dodge_check_disjoint(me, rec, now, ping, mx, my, invisible, revealed)
 		local landed = H.dist2d_xy(mx, my, probe.tx, probe.ty) <= math.min(145, probe.dist * 0.42)
 		if landed and H.dist2d_xy(mx, my, probe.x, probe.y) >= probe.dist * 0.58 then return true end
 	elseif probe.kind == "veil" then
-		if revealed then return false, false end
-		if invisible then return true end
-		if state.ab.veil ~= ab or not Entity.IsAbility(ab) then return false, false end
+		if invisible and not revealed then return true end
+		if revealed or state.ab.veil ~= ab or not Entity.IsAbility(ab) then
+			rec.response = nil
+			return false, false
+		end
 		if (Ability.GetCooldown(ab) or 0) > 0.05 then return true end
 		if H.is_ab_in_phase(ab) then
 			probe.started = true
 			return false, now < probe.finish + 0.055
-		elseif probe.started then
-			return false, now + 0.05 >= probe.finish and now < probe.finish + 0.055
+		elseif probe.started and now + 0.05 >= probe.finish and now < probe.finish + 0.055 then
+			return false, true
+		elseif probe.started or not wait then
+			rec.response = nil
+			return false, false
 		end
 	elseif NPC.GetItem(me, "item_manta", true) ~= ab or not Entity.IsAbility(ab) then
 		rec.response = nil
@@ -12927,18 +13788,27 @@ function H.clock_threat(me,lp,rx,ry,mx,my,offset,now)
 	return lp.clock_near
 end
 
+local THROUGH_WAVES = {
+	invoker_tornado = true, drow_ranger_wave_of_silence = true, shadow_demon_shadow_poison = true,
+	magnataur_shockwave = true, morphling_waveform = true, tusk_ice_shards = true,
+	windrunner_powershot = true, hoodwink_sharpshooter = true,
+}
+
 function H.dodge_line_front(me, line, rem, offset, ping)
 	local r, d = line.front_radius, math.abs(offset)
 	local drift = NPC.IsRunning(me) and (NPC.GetMoveSpeed(me) or 0) * ping or 0
-	if drift >= r then return end
 	local hull = math.max(24, type(NPC.GetHullRadius) == "function" and NPC.GetHullRadius(me) or 0)
 	local outer = (line.tornado_outer or line.outer_radius or r) + hull + drift
 	if d >= outer then
 		if drift > 0 then return end
 		return 0, 0
 	end
-	return rem - math.sqrt(outer * outer - d * d) / line.spd,
-		rem - math.sqrt(math.max(0, (r - drift) ^ 2 - d * d)) / line.spd
+	local half = math.sqrt(outer * outer - d * d) / line.spd
+	if drift >= r then
+		return rem - half, rem, THROUGH_WAVES[line.ab_name] and rem + half or nil
+	end
+	return rem - half, rem - math.sqrt(math.max(0, (r - drift) ^ 2 - d * d)) / line.spd,
+		THROUGH_WAVES[line.ab_name] and rem + half or nil
 end
 
 function H.on_linear_proj_create(data)
@@ -13625,7 +14495,7 @@ do
 		local dies = Modifier.GetDieTime(sun)
 		if not dies or not (dies > now + ping + 0.02) then return end
 		local near = dies <= now + ping + 0.29
-		local watch = dies <= now + 0.65 and state.active_mode == "COMBO" and not state.locked_slot
+		local watch = dies <= now + 0.65 and state.active_mode == "COMBO" and not H.slot_steps_active()
 			and cfg.dodge_use_raptor and not own.silenced and H.ab_enabled_in_ui("kez_raptor_dance")
 		if not near and not watch then return end
 		local x, y = H.unit_xy(egg)
@@ -13642,7 +14512,7 @@ do
 			if ready then
 				local window = (H.dodge_special(r, "invuln_period", 0.20) + ping) * 0.75
 				if window >= ping + 0.02 and dies - now > window
-					and not (cfg.bm_safe and H.calc_raptor_value(me, now).bm_danger) then
+					and (not cfg.bm_safe or not H.raptor_reflect_unsafe(H.calc_raptor_value(me, now), own)) then
 					state.tick_cache.special_wait_at = now
 				end
 			end
@@ -13717,7 +14587,7 @@ do
 		local settling = last and last.unit == wheel and now >= last.at and (last.when == when or now - last.at < 0.35)
 		if settling then
 			if state.orders.serial ~= last.serial then return false end
-			if state.active_mode ~= "COMBO" or state.locked_slot or last.when ~= when then return now < last.hold end
+			if state.active_mode ~= "COMBO" or H.slot_steps_active() or last.when ~= when then return now < last.hold end
 			if now >= math.min(last.hold + 0.09, last.at + 0.30) then return now < last.hold end
 		end
 		local ping = H.get_ping()
@@ -13729,7 +14599,8 @@ do
 		local wx, wy = H.unit_xy(wheel)
 		if not x or not wx then return false end
 		local dist = H.dist2d_xy(x, y, wx, wy)
-		if dist < 1 or dist > special_value(aura, "ringmaster_wheel", "mesmerize_radius", 500) then return false end
+		local radius = special_value(aura, "ringmaster_wheel", "mesmerize_radius", 0)
+		if dist < 1 or dist > (radius > 0 and radius or 500) then return false end
 		local rot = Entity.GetRotation(me)
 		local f = rot and rot:GetForward()
 		local ax, ay = (x - wx) / dist, (y - wy) / dist
@@ -13740,7 +14611,7 @@ do
 		end
 		local pos, turn = safe_turn(me, x, y, z or 0, ax, ay, now)
 		if not pos and cfg.dodge_use_claw_tree then
-			return H.try_wheel_claw(me, own, now, wheel, when, rem, special_value(aura, "ringmaster_wheel", "mesmerize_radius", 650))
+			return H.try_wheel_claw(me, own, now, wheel, when, rem, radius > 0 and radius or 650)
 		end
 		if not pos or turn + ping + 0.04 >= rem then return false end
 		local hit = state.attack_swing_started and state.attack_swing_point_at or state.pending_atk_until
@@ -13749,7 +14620,6 @@ do
 		tc.wheel_turn = { unit = wheel, when = when, at = now, serial = state.orders.serial, hold = now + turn + ping + 0.05 }
 		state.pending_atk_until = 0
 		state.dodge_last_at = now
-		H.set_hud_reason(L("kez_hud_dodge"), "cast")
 		return true
 	end
 end
@@ -13820,8 +14690,20 @@ function H.find_dodge_threats(me, self_info, invis_protected, now, escape_walk)
 				line.defense_reason = "moving_clear"
 				return
 			end
-			thr.edge, thr.latest = H.dodge_line_front(me, line, thr.rem, thr.d_line, ping)
-			if thr.edge and (thr.edge < ping + 0.02 or (not thr.pierce and self_info and self_info.debuff_immune and bkb_rem > thr.latest + 0.05)) then
+			thr.edge, thr.latest, thr.trail = H.dodge_line_front(me, line, thr.rem, thr.d_line, ping)
+			if line.tornado_main and not (motion and motion.vx) and now - line.created_at < 0.12
+				and thr.edge and thr.edge > ping + 0.30 and NPC.IsRunning(me) and not self_info.rooted and not self_info.coiled
+				and not (type(NPC.IsTurning)=="function" and NPC.IsTurning(me)) then
+				local rot = Entity.GetRotation(me)
+				local f = rot and rot:GetForward()
+				local ms = NPC.GetMoveSpeed(me) or 0
+				if f and thr.offset * (f.y*thr.vx - f.x*thr.vy) > 0
+					and H.line_clear(thr,mx,my,0,f.x*ms,f.y*ms,thr.rem+0.12,14) then
+					line.defense_reason = "checking_run"
+					return
+				end
+			end
+			if thr.edge and (thr.edge < ping + 0.02 or (not thr.pierce and self_info and self_info.debuff_immune and bkb_rem > (thr.trail or thr.latest) + 0.05)) then
 				if line.tornado_main and not line.defense_reason then line.defense_reason = thr.edge < ping + 0.02 and "too_late" or "immune" end
 				return
 			end
@@ -13865,7 +14747,7 @@ function H.find_dodge_threats(me, self_info, invis_protected, now, escape_walk)
 		end
 		if pending and now < pending.verify_at then return end
 		thr.relocated = pending ~= nil or escape_walk == true
-		if self_info and self_info.debuff_immune and not thr.pierce and bkb_rem > (thr.rem + 0.05) then
+		if self_info and self_info.debuff_immune and not thr.pierce and bkb_rem > ((thr.trail or thr.rem) + 0.05) then
 			return
 		end
 		local user_bkb = state.tick_cache.manual_bkb
@@ -13905,6 +14787,7 @@ function H.find_dodge_threats(me, self_info, invis_protected, now, escape_walk)
 					tried_blink = rec.tried_blink,
 					pierce = rec.pierce,
 					parryable = not escape_walk and rec.parryable,
+					projectile = rec,
 					sx = rec.sx,
 					sy = rec.sy,
 					away_pos = Vector(mx + (mx - rec.sx), my + (my - rec.sy), mz or 0),
@@ -13922,8 +14805,7 @@ function H.find_dodge_threats(me, self_info, invis_protected, now, escape_walk)
 			H.dodge_forget_linear(key)
 		else
 			local tkey = "lin_" .. tostring(key)
-			if not state.dodge_handled[tkey] and not (lp.tornado_try and Entity.IsAbility(lp.tornado_try)
-				and (Ability.GetCooldown(lp.tornado_try) or 0) > 0.05) then
+			if not state.dodge_handled[tkey] then
 				if lp.tornado_main and (not lp.front_radius or lp.tornado_estimated) and now - lp.created_at <= 0.35 then H.tornado_front(me, lp) end
 				local rem, offset, rx, ry, cx, cy, speed = H.dodge_linear_contact(lp, mx, my, now, 0.04, 0.85 + ping)
 				if rem and H.clock_threat(me,lp,rx,ry,mx,my,offset,now) then
@@ -14463,18 +15345,12 @@ do
 			local offset = thr.d_line + across * ping + 3
 			if offset < radius then latest = math.min(latest, thr.rem - math.sqrt(radius*radius-offset*offset) / speed + 0.002) end
 		end
-		local first, last = latest - attach, thr.edge - launch
-		if last <= 0.020 or first > 0.65 then return false end
 		local step = GlobalVars and type(GlobalVars.GetIntervalPerTick) == "function" and GlobalVars.GetIntervalPerTick()
 		if type(step) ~= "number" or step < 0.005 or step > 0.05 then step = 1/30 end
-		local guard = math.min(0.035, math.max(0.018, flight * 0.18))
-		local interval = step * (1 + math.max(0, closing / speed))
-		if last - first < 2 * guard + interval then
-			first = first - math.max(0, math.min(0.022, ping * 0.45))
-			guard = math.max(0.012, math.min(guard, (last - first - interval) * 0.5))
-		end
-		first, last = first + guard, last - math.max(guard, 0.020)
-		if last < 0 or first > last then return false end
+		local guard = math.max(0.055, step * (1 + math.max(0, closing / speed)))
+		local first = latest - attach + math.max(0.018, math.min(0.035, flight * 0.18))
+		local last = thr.edge - launch - guard
+		if last < 0 or first > 0.65 or first > last then return false end
 		if first > 0 and last-first < step and not NPC.IsRunning(me) and target_speed == 0 then
 			if math.ceil((first - 0.0001)/step)*step > last+0.0001 then return false end
 		end
@@ -14485,7 +15361,7 @@ do
 		local tc = state.tick_cache
 		if tc.tornado_at ~= now or not tc.tornado_key then return false end
 		local line = state.dodge_linear[tc.tornado_key]
-		return line and line.src == enemy and state.target == enemy and state.active_mode == "COMBO" and not state.locked_slot
+		return line and line.src == enemy and state.target == enemy and state.active_mode == "COMBO" and not H.slot_steps_active()
 	end
 
 	function H.try_tornado_claw(me, own, now, thr, enemies)
@@ -14493,7 +15369,7 @@ do
 		local lp = state.dodge_linear[thr.lin_key]
 		if not lp or not lp.tornado_main or not lp.front_radius or lp.tornado_try or lp.accel or lp.src ~= src
 			or now < lp.created_at or now >= lp.expires_at then return false end
-		if state.active_mode and (state.active_mode ~= "COMBO" or (state.locked_slot or 0) ~= 0
+		if state.active_mode and (state.active_mode ~= "COMBO" or H.slot_steps_active()
 			or (state.target and src ~= state.target) or state.target_lost_at) then lp.defense_reason = "mode_or_target" return false end
 		if not src or NPC.HasModifier(me, "modifier_ringmaster_wheel_debuff")
 			or not H.is_valid_enemy_hero(src, Entity.GetTeamNum(me), false) or NPC.GetUnitName(src) ~= "npc_dota_hero_invoker"
@@ -14567,14 +15443,19 @@ do
 			return false, true
 		end
 		if not H.issue_cast_target(claw, src, now, false, "dodge_tornado_claw") then lp.defense_reason = "order_rejected" return false end
-		lp.tornado_try = claw
+		lp.tornado_try, lp.trial_at, lp.trial_mana = claw, now, own.mana
+		lp.trial_check = now + turn + (Ability.GetCastPoint(claw,true) or 0) + ping + 0.06
+		state.tick_cache.tornado_trial = thr.lin_key
 		lp.defense_reason = "order_claw"
 		H.defense_log(now, "ORDER", "invoker_tornado", "W_invoker", thr.edge)
+		if cfg.debug_trace then
+			H.defense_log(now, "CHECK", "invoker_tornado",
+				string.format("W_turn=%.3f cast=%.3f rtt=%.3f flight=%.3f", turn, Ability.GetCastPoint(claw,true), ping, flight-turn-ping), thr.latest)
+		end
 		state.orders.sent[claw] = math.max(state.orders.sent[claw], now + thr.rem + 0.05)
 		H.dodge_clear_pending(thr.key)
 		state.dodge_save_grace_until = math.max(state.dodge_save_grace_until or 0, now + thr.rem + 0.08)
 		state.dodge_last_at = now
-		H.set_hud_reason(L("kez_hud_dodge"), "cast")
 		return true
 	end
 
@@ -14605,7 +15486,6 @@ do
 		tc.wheel_claw = { unit = wheel, when = when, at = now }
 		state.pending_atk_until = 0
 		state.dodge_last_at = now
-		H.set_hud_reason(L("kez_hud_dodge"), "cast")
 		return true
 	end
 end
@@ -14724,6 +15604,110 @@ do
 	end
 end
 
+local function parry_has_concurrent_threat(thr, threats)
+	if not threats then return false end
+	local window = thr.rem + 0.45
+	for i = 1, #threats do
+		local other = threats[i]
+		if other ~= thr and (other.edge or other.rem or math.huge) <= window then
+			if other.kind ~= "proj" or not other.parryable then
+				return true
+			end
+			if other.src ~= thr.src then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+function H.parry_proj_reserved(me, own, thr, threats, now, ping, stance)
+	local rec, parry = thr.projectile, state.ab.parry
+	if not rec or thr.kind ~= "proj" or not thr.parryable or rec.manual_takeover or rec.parry_short
+		or (rec.parry_attempts or 0) > 0 or not H.allow_auto_parry() or own.silenced
+		or not H.ab_off_cd(parry, own.mana) or now < (state.tick_cache.manual_guard or 0)
+		or H.is_any_kez_cast_phase(me) or H.save_order_blocked(me)
+		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
+		or thr.rem <= 0.35 + ping or thr.rem > 1.25 + ping then
+		return false
+	end
+	if parry_has_concurrent_threat(thr, threats) then return false end
+	if stance == "sai" then
+		return H.ab_ready(parry, own.mana, now)
+	end
+	if stance ~= "katana" then return false end
+	local mode = cfg.parry_swap_mode or 0
+	if mode == 2 or (mode == 1 and not own.has_scepter) then return false end
+	local out = NetChannel and type(NetChannel.GetAvgLatency) == "function" and NetChannel.GetAvgLatency(Enum.Flow.FLOW_OUTGOING)
+	if type(out) ~= "number" or out < 0 or out > ping then out = ping end
+	local _, _, mz = H.unit_xy(me)
+	local pos = Vector(rec.fx or thr.sx, rec.fy or thr.sy, mz or 0)
+	local turn = type(NPC.GetTimeToFacePosition) == "function" and (NPC.GetTimeToFacePosition(me, pos) or 0) or 0
+	if type(turn) ~= "number" or turn < 0 then turn = 0 end
+	if turn > 0.25 then turn = 0.25 end
+	local tick = GlobalVars and type(GlobalVars.GetIntervalPerTick) == "function" and GlobalVars.GetIntervalPerTick()
+	if type(tick) ~= "number" or tick < 1/30 or tick > 0.067 then tick = 1/30 end
+	local refresh = (math.ceil(ping / tick - 0.00001) + 1) * tick
+	if out + 0.02 + turn + refresh > 0.35 + ping then return false end
+	if rec.parry_swap then
+		return state.expected_stance == "sai" and now < rec.parry_swap + ping + 0.12
+	end
+	return H.ab_ready(state.ab.switch, 0, now)
+end
+
+function H.parry_projectile(me, own, thr, now, ping, stance, z, threats)
+	local tc, rec, parry = state.tick_cache, thr.projectile, state.ab.parry
+	if not rec or not thr.parryable or not H.allow_auto_parry() or own.silenced
+		or (rec.parry_attempts and (rec.parry_attempts >= 2 or stance ~= "sai"))
+		or not H.ab_off_cd(parry, own.mana) or now < (tc.manual_guard or 0)
+		or (rec.parry_swap and rec.parry_swap <= (tc.parry_cancel_at or -1))
+		or H.is_any_kez_cast_phase(me) or H.save_order_blocked(me)
+		or NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_INVULNERABLE)
+		or thr.rem > 0.35 + ping then return false end
+	if parry_has_concurrent_threat(thr, threats) then return false end
+	local out = NetChannel and type(NetChannel.GetAvgLatency) == "function" and NetChannel.GetAvgLatency(Enum.Flow.FLOW_OUTGOING)
+	if type(out) ~= "number" or out < 0 or out > ping then out = ping end
+	local pos = Vector(rec.fx or thr.sx, rec.fy or thr.sy, z or 0)
+	local turn = type(NPC.GetTimeToFacePosition) == "function" and (NPC.GetTimeToFacePosition(me, pos) or 0) or 0
+	if type(turn) ~= "number" or turn < 0 then turn = 0 end
+	if turn > 0.25 then turn = 0.25 end
+	local lead = out + 0.02 + turn
+	if thr.rem < lead then return false end
+	if stance ~= "sai" then
+		local mode = cfg.parry_swap_mode or 0
+		if mode == 2 or (mode == 1 and not own.has_scepter) then return false end
+		if rec.parry_swap then
+			return state.expected_stance == "sai" and now < rec.parry_swap + ping + 0.12
+		end
+		if stance ~= "katana" then return false end
+		local tick = GlobalVars and type(GlobalVars.GetIntervalPerTick) == "function" and GlobalVars.GetIntervalPerTick()
+		if type(tick) ~= "number" or tick < 1/30 or tick > 0.067 then tick = 1/30 end
+		local refresh = (math.ceil(ping / tick - 0.00001) + 1) * tick
+		if thr.rem < lead + refresh then
+			if not rec.parry_short then H.defense_log(now, "SKIP", thr.ab_name, "short_for_D", thr.rem) end
+			rec.parry_short = true
+			return false
+		end
+		if H.want_stance(me, "sai", now) ~= "swapped" then return false end
+		rec.parry_swap = now
+		H.defense_log(now, "ORDER", thr.ab_name, "D_parry", thr.rem)
+		return true
+	end
+	if not H.ab_ready(parry, own.mana, now) then return false end
+	if not H.issue_cast_pos(parry, pos, now, false, "dodge_parry_" .. thr.ab_name) then return false end
+	rec.parry_attempts = (rec.parry_attempts or 0) + 1
+	local expected = now + ping + (Ability.GetCastPoint(parry, true) or 0)
+	local verify = math.min(expected + 0.055, now + thr.rem - (out + 0.02) - 1/30)
+	rec.parry_probe = { ab = parry, at = now, serial = state.orders.serial, lock = state.orders.sent[parry],
+		cost = Ability.GetManaCost(parry) or 0, mana = own.mana,
+		verify = math.max(expected + 0.015, verify), response = rec.response }
+	state.parry_started_at, state.parry_procced_at, state.parry_expected_at = now, -999, now + thr.rem
+	state.parry_src, state.parry_kind = thr.src, "proj"
+	state.parry_external, state.parry_own = false, true
+	H.defense_log(now, "ORDER", thr.ab_name, "E_parry", thr.rem)
+	return true, true
+end
+
 function H.tick_auto_dodge(me, now, escape_walk, urgent_limit)
 	if not cfg.auto_dodge then
 		state.dodge_move_until = 0
@@ -14747,16 +15731,33 @@ function H.tick_auto_dodge(me, now, escape_walk, urgent_limit)
 	local ext_move = ext and ext.dodger_move and now >= ext.at and now - ext.at <= 0.30
 	local watch = state.return_watch
 	local special = (watch and (watch["modifier_disruptor_glimpse"] or watch["modifier_kunkka_x_marks_the_spot"]))
-	if not special and cfg.dodge_tornado then
+	if not special and (cfg.dodge_tornado or cfg.dodge_tornado_claw) then
 		for _, line in pairs(state.dodge_linear) do
 			if line.tornado_main and line.front_radius then special = true break end
 		end
 	end
 	local user_busy = now < (state.manual_pause_until or 0) or (special and H.dodge_user_busy(me, now))
-	if user_busy and (not special or not state.tick_cache.manual_move) then return false end
+	local move = user_busy and state.tick_cache.manual_move
+	local moving_parry = move and now >= move.at and now-move.at <= 0.181 and now >= (state.tick_cache.manual_guard or 0)
+		and next(state.dodge_projs) and H.allow_auto_parry()
+	if user_busy and not moving_parry and (not special or not move) then return false end
 	if H.foreign_busy(me, now, special) and (not ext_move or H.is_umbrella_dodger_busy(me, now, special)) then return false end
 	if now < (state.claw_flight_until or 0) and not self_info.rooted and not self_info.coiled then
-		return false
+		local line = state.dodge_linear[state.tick_cache.tornado_trial]
+		local claw = line and line.tornado_try
+		if not claw or not line.trial_check or now < line.trial_check or state.claw_flight_started_at ~= line.trial_at
+			or state.orders.last_ab ~= claw or not Entity.IsAbility(claw) or H.is_ab_in_phase(claw)
+			or (Ability.GetCooldown(claw) or 0) > 0.05 or line.trial_mana - self_info.mana > 10 then return false end
+		state.tick_cache.tornado_trial = nil
+		local list = TargetProjectiles and type(TargetProjectiles.GetAll) == "function" and TargetProjectiles.GetAll()
+		if list then
+			for i = 1, #list do
+				local p = list[i]
+				if p.source == me and p.target == line.src and not p.evaded then return false end
+			end
+		end
+		state.claw_flight_until, state.claw_flight_started_at, state.claw_flight_pos = 0, 0, nil
+		H.defense_log(now,"CHECK","invoker_tornado","W_unconfirmed")
 	end
 	local invis_protected = not self_info.is_revealed and (self_info.invis or
 		(now < (state.invis_guard_until or 0) and NPC.HasModifier(me, "modifier_kez_ravens_veil_invis")))
@@ -14770,18 +15771,14 @@ function H.tick_auto_dodge(me, now, escape_walk, urgent_limit)
 		if wait then return not parry end
 	end
 	if user_busy and #threats==1 and threats[1].ab_name=="invoker_tornado" and threats[1].edge
-		and cfg.dodge_tornado and state.tick_cache.manual_move and now>=(state.tick_cache.manual_guard or 0)
+		and (cfg.dodge_tornado or cfg.dodge_tornado_claw) and state.tick_cache.manual_move and now>=(state.tick_cache.manual_guard or 0)
 		and now-state.tick_cache.manual_move.at<=0.181 and threats[1].src
 		and H.is_valid_enemy_hero(threats[1].src,Entity.GetTeamNum(me),false) then
 		local sx,sy=H.unit_xy(threats[1].src)
 		user_busy=H.dodge_user_busy(me,now,sx,sy,true)
 	end
-	if user_busy then
+	if user_busy and not (moving_parry and threats[1] and threats[1].parryable) then
 		if #threats == 0 then return not escape_walk and cfg.dodge_return and H.try_return_dodge(me, now, self_info) or false end
-		if #threats == 1 and threats[1].ab_name == "invoker_tornado" and cfg.dodge_tornado then
-			local cast, wait = H.try_tornado_claw(me, self_info, now, threats[1], near_enemies)
-			return cast or wait or false
-		end
 		return false
 	end
 	if not threats or #threats == 0 then
@@ -14816,7 +15813,7 @@ function H.tick_auto_dodge(me, now, escape_walk, urgent_limit)
 		if cfg.debug_trace then
 			H.trace("dodge_thr", thr.ab_name, "SEEN", thr.kind, now)
 		end
-		local edge, latest = thr.edge, thr.latest
+		local edge, latest = thr.edge, thr.trail or thr.latest
 		local unknown_tornado = thr.kind == "linear" and thr.ab_name == "invoker_tornado" and not edge
 		local inferred = thr.lin_key and state.dodge_linear[thr.lin_key] and state.dodge_linear[thr.lin_key].tornado_estimated
 		local commit = not inferred and H.dodge_commit(self_info, thr, threats)
@@ -14878,7 +15875,6 @@ function H.tick_auto_dodge(me, now, escape_walk, urgent_limit)
 			if state.dodger_yield and state.dodger_yield.key == thr.key then
 				state.dodger_yield = nil
 			end
-			H.set_hud_reason(L("kez_hud_dodge"), "cast")
 		end
 
 		if thr.ground and not escape_walk and not invis_protected and not self_info.invis and not self_info.rooted
@@ -14939,31 +15935,7 @@ function H.tick_auto_dodge(me, now, escape_walk, urgent_limit)
 				is_takeover = true
 			end
 		end
-		if not skip_yield and not invis_protected and not unknown_tornado and cfg.dodge_tornado and #threats == 1
-			and thr.kind == "linear" and thr.ab_name == "invoker_tornado" then
-			local cast, wait = H.try_tornado_claw(me, self_info, now, thr, near_enemies)
-			if cast then return true end
-			if wait then
-				if not thr.relocated and not ext_move and not dodger_on and state.active_mode=="COMBO"
-					and state.target==thr.src and self_info.falcon_rush_rem<=0 and now>=(state.orders.next_order_at or 0)
-					and thr.rem>0.48 and NPC.IsRunning(thr.src)==false then
-					local lp=state.dodge_linear[thr.lin_key]
-					if lp and lp.follow~=state.orders.serial then
-						local n=state.orders.serial
-						H.tick_orbwalk(me,thr.src,self_info,now)
-						if state.orders.serial~=n then lp.follow=state.orders.serial end
-					end
-				end
-				return true
-			end
-		end
-		local posed
-		if not skip_yield and #threats==1 and not escape_walk and not invis_protected and not thr.relocated
-			and thr.ab_name=="invoker_tornado" and thr.kind=="linear" and thr.edge and cfg.dodge_tornado then
-			posed=H.aim_tornado_echo(me,self_info,thr,now,ping,mx,my,mz,near_enemies)
-			if posed=="turn" then return true end
-		end
-		if not posed and not skip_yield and thr.kind == "linear" and thr.away_pos and (not thr.relocated or thr.walk_retry) then
+		if not skip_yield and thr.kind == "linear" and thr.away_pos and (not thr.relocated or thr.walk_retry) then
 			local s_pos, walk_t, turn = H.try_dodge_sidestep(me, thr, self_info, mx, my, mz, ping, now, true)
 			if s_pos then
 				if dodger_on and not dy and not is_takeover then
@@ -14988,30 +15960,24 @@ function H.tick_auto_dodge(me, now, escape_walk, urgent_limit)
 				end
 			end
 		end
+		if not skip_yield and #threats==1 and not escape_walk and not invis_protected and not thr.relocated
+			and thr.ab_name=="invoker_tornado" and thr.kind=="linear" and thr.edge and cfg.dodge_tornado then
+			local posed=H.aim_tornado_echo(me,self_info,thr,now,ping,mx,my,mz,near_enemies)
+			if posed=="turn" then return true end
+		end
 
 		if not skip_yield then
-			if not invis_protected and thr.kind == "proj" and thr.parryable and H.allow_auto_parry() and not self_info.silenced and ab.parry and H.ab_off_cd(ab.parry, mana) then
-				local swap_mode = cfg.parry_swap_mode or 0
-				local can_parry_stance = (cur_stance == "sai") or (swap_mode == 0) or (swap_mode == 1 and self_info.has_scepter)
-				local min_parry_rem = (cur_stance == "sai") and (ping + 0.02) or (ping + 0.14)
-				if can_parry_stance and thr.rem >= min_parry_rem and thr.rem <= (0.35 + ping) then
-					local st = H.want_stance(me, "sai", now)
-					if st == "swapped" or st == "wait" then return true end
-					if st == "ready" and H.ab_ready(ab.parry, mana, now) then
-						if H.issue_cast_pos(ab.parry, Vector(thr.sx, thr.sy, mz or 0), now, false, "dodge_parry_" .. thr.ab_name) then
-							state.parry_started_at = now
-							state.parry_procced_at = -999
-							state.parry_expected_at = now + thr.rem
-							state.parry_src = thr.src
-							state.parry_kind = "proj"
-							state.parry_external = false
-							state.parry_own = true
-							mark_handled()
-							return true
-						end
-					end
+			if not invis_protected and thr.kind == "proj" and thr.parryable then
+				local took, cast = H.parry_projectile(me, self_info, thr, now, ping, cur_stance, mz, threats)
+				if cast then
+					local p = thr.projectile.parry_probe
+					p.previous_grace = state.dodge_save_grace_until or 0
+					mark_handled()
+					p.grace = state.dodge_save_grace_until
 				end
+				if took then return true end
 			end
+			if user_busy then return false end
 
 			local pending = state.dodge_pending[thr.key]
 			local walk_failed = pending and (pending.walk or pending.echo_missed)
@@ -15056,7 +16022,27 @@ function H.tick_auto_dodge(me, now, escape_walk, urgent_limit)
 				end
 			end
 
-			local use_items=commit and not unknown_tornado and not invis_protected and cfg.dodge_use_items and cfg.items_enable and not self_info.muted
+			if cfg.dodge_tornado_claw and #threats == 1 and not escape_walk and not invis_protected
+				and not unknown_tornado and thr.kind == "linear" and thr.ab_name == "invoker_tornado" then
+				local cast, wait = H.try_tornado_claw(me, self_info, now, thr, near_enemies)
+				if cast then return true end
+				if wait then
+					if not thr.relocated and not ext_move and not dodger_on and state.active_mode=="COMBO"
+						and state.target==thr.src and self_info.falcon_rush_rem<=0 and now>=(state.orders.next_order_at or 0)
+						and thr.rem>0.48 and NPC.IsRunning(thr.src)==false then
+						local lp=state.dodge_linear[thr.lin_key]
+						if lp and lp.follow~=state.orders.serial then
+							local n=state.orders.serial
+							H.tick_orbwalk(me,thr.src,self_info,now)
+							if state.orders.serial~=n then lp.follow=state.orders.serial end
+						end
+					end
+					return true
+				end
+			end
+
+			local wait_parry = not invis_protected and H.parry_proj_reserved(me, self_info, thr, threats, now, ping, cur_stance)
+			local use_items=commit and not wait_parry and not unknown_tornado and not invis_protected and cfg.dodge_use_items and cfg.items_enable and not self_info.muted
 			local proj_near=thr.kind~="proj" or thr.rem<=0.45+ping
 			if use_items then
 				if not thr.relocated and not thr.tried_blink and (thr.kind == "linear" or thr.kind == "cast" or (thr.kind == "proj" and thr.disjoint)) and (proj_near or (cfg.dodge_use_veil and thr.rem<=0.62+ping)) and (thr.edge or thr.rem) >= (ping + 0.02) and not self_info.rooted and not self_info.coiled and (not cfg.rupture_safe or not self_info.ruptured) then
@@ -15073,7 +16059,7 @@ function H.tick_auto_dodge(me, now, escape_walk, urgent_limit)
 					end
 				end
 			end
-			if commit and not escape_walk and thr.kind == "proj" and thr.disjoint and cfg.dodge_use_veil and H.ab_enabled_in_ui("kez_ravens_veil") and not self_info.silenced and not self_info.invis and not self_info.is_revealed then
+			if commit and not wait_parry and not escape_walk and thr.kind == "proj" and thr.disjoint and cfg.dodge_use_veil and H.ab_enabled_in_ui("kez_ravens_veil") and not self_info.silenced and not self_info.invis and not self_info.is_revealed then
 				local swap_t = (cur_stance == "sai") and 0.03 or 0.14
 				if ab.veil and H.ab_off_cd(ab.veil, mana) and thr.rem >= (0.30 + ping + swap_t) and thr.rem <= (0.62 + ping) then
 					local st = H.want_stance(me, "sai", now)
@@ -15104,7 +16090,7 @@ function H.tick_auto_dodge(me, now, escape_walk, urgent_limit)
 					or ((not thr.pierce) and (not self_info.debuff_immune) and contact <= (0.14 + ping))
 				if manta_ok and not thr.manta_pending and thr.rem >= (ping + 0.02) and H.item_allowed_combo("item_manta") then
 					local manta = H.find_ready_item(me, "item_manta", mana, now)
-					local last_hit = thr.latest or (thr.kind == "proj" and not thr.disjoint and contact)
+					local last_hit = thr.trail or thr.latest or (thr.kind == "proj" and not thr.disjoint and contact)
 					if manta and (not last_hit or last_hit <= ping + H.dodge_special(manta, "invuln_duration", 0.1) - 0.010)
 						and H.issue_cast_no_target(me, manta, now, false, "dodge_manta_" .. thr.ab_name) then
 						H.dodge_note_disjoint("manta", manta, now)
@@ -15153,7 +16139,7 @@ function H.tick_auto_dodge(me, now, escape_walk, urgent_limit)
 				local eligible = edge and not (not thr.pierce and self_info.debuff_immune and self_info.bkb_rem >= latest + 0.025)
 				local min_time = ping + swap + 0.02 + (((edge or thr.kind == "sun") and swap > 0) and 0.034 or 0)
 				if (eligible or (not edge and not thr.walk_unverified)) and rem >= min_time and rem <= window + lead then
-					local bm_ok = not (cfg.bm_safe and H.calc_raptor_value(me, now).bm_danger)
+				local bm_ok = not cfg.bm_safe or not H.raptor_reflect_unsafe(H.calc_raptor_value(me, now), self_info)
 					if bm_ok then
 						local st = H.want_stance(me, "katana", now)
 						if st == "swapped" or st == "wait" then
@@ -15249,10 +16235,10 @@ local function pending_hit(me, key, rec, now)
 		state.incoming[key] = nil
 		return false
 	end
-	if rec.response then
+	if rec.response or (rec.is_ranged and rec.disjoint and recent_veil(now)) then
 		local mx, my = H.unit_xy(me)
 		if not mx then return false end
-		local veil = rec.response.kind == "veil" and H.inspect_self(me, now)
+		local veil = (not rec.response or rec.response.kind == "veil") and H.inspect_self(me, now)
 		local done, waiting = H.dodge_check_disjoint(me, rec, now, H.get_ping(), mx, my, veil and veil.invis, veil and veil.is_revealed)
 		if done then state.incoming[key] = nil end
 		return not done and not waiting
@@ -15511,7 +16497,6 @@ function H.tick_auto_parry(me, in_combo, now, flight)
 					state.parry_expected_at = 0
 					state.parry_src = nil
 					state.parry_kind = nil
-					H.set_hud_reason("Parry Cancel", "cast")
 					return true
 				end
 			end
@@ -15532,7 +16517,6 @@ function H.tick_auto_parry(me, in_combo, now, flight)
 				and Entity.IsAbility(ab.parry) and (Ability.GetCooldown(ab.parry) or 1) <= 0.05
 				and not H.is_ab_in_phase(ab.parry) then return false end
 		end
-		H.set_hud_reason(L("kez_hud_parry_on"), "cast")
 		return true
 	end
 
@@ -15585,7 +16569,6 @@ function H.tick_auto_parry(me, in_combo, now, flight)
 			state.parry_kind = threat.is_ranged and "ranged" or "melee"
 			state.parry_external = false
 			state.parry_own = true
-			H.set_hud_reason(L("kez_hud_parry_on"), "cast")
 			return true
 		end
 	end
@@ -15689,9 +16672,9 @@ local function save_spell_contact(me, own, mx, my, now, ping)
 		local id = "lin_" .. tostring(key)
 		if not state.dodge_handled[id] and not state.dodge_pending[id] and now < rec.expires_at then
 			local rem, offset = H.dodge_linear_contact(rec, mx, my, now, ping + 0.02, limit + (rec.front_radius and 0.45 or 0))
-			local edge, latest
-			if rem and rec.front_radius then edge, latest = H.dodge_line_front(me, rec, rem, offset, ping) end
-			if edge or rec.ab_name ~= "invoker_tornado" then watch(rec, edge or rem, latest) end
+			local edge, latest, trail
+			if rem and rec.front_radius then edge, latest, trail = H.dodge_line_front(me, rec, rem, offset, ping) end
+			if edge or rec.ab_name ~= "invoker_tornado" then watch(rec, edge or rem, trail or latest) end
 		end
 	end
 	return first <= window, pierces
@@ -15962,7 +16945,7 @@ function H.tick_auto_save(me, now, echo_last)
 	end
 	local use_items = cfg.save_use_items and cfg.items_enable and not self_info.muted
 	local disarm_rem = self_info.disarmed and use_items and not self_info.rooted and not self_info.silenced and not self_info.invis
-		and #enemies == 1 and not state.locked_slot and state.active_mode ~= "ESCAPE" and not in_lock and not in_grace
+		and #enemies == 1 and not H.slot_steps_active() and state.active_mode ~= "ESCAPE" and not in_lock and not in_grace
 		and not state.tick_cache.save_pending and not state.orders.external
 		and not has_threat and not spell_contact and not lethal_flight and shots == 0 and not next(state.dodge_projs)
 		and not next(state.dodge_linear) and H.save_disarm_rem(me, self_info, now, ping)
@@ -16034,12 +17017,10 @@ function H.tick_auto_save(me, now, echo_last)
 		if not use_items or self_info.debuff_immune then return false end
 		local ww = H.item_allowed_combo("item_wind_waker") and H.find_ready_item(me, "item_wind_waker", mana, now)
 		if ww then
-			H.set_hud_reason("Save: Wind Waker", "cast")
 			return reserve(1.2, "cyclone", H.issue_cast_target(ww, me, now, false, "save_wind_waker"))
 		end
 		local cyc = H.item_allowed_combo("item_cyclone") and H.find_ready_item(me, "item_cyclone", mana, now)
 		if cyc then
-			H.set_hud_reason("Save: Eul", "cast")
 			return reserve(1.2, "cyclone", H.issue_cast_target(cyc, me, now, false, "save_eul"))
 		end
 		return false
@@ -16052,7 +17033,6 @@ function H.tick_auto_save(me, now, echo_last)
 	if use_items and (needs_dispel or H.pending_freeze(me, now, ping) or (disarm_rem and melee_atk_safe)) then
 		local manta = H.item_allowed_combo("item_manta") and H.find_ready_item(me, "item_manta", mana, now) or nil
 		if manta then
-			H.set_hud_reason("Save: Manta", "cast")
 			local ok = H.issue_cast_no_target(me, manta, now, false, "save_manta")
 			if ok then H.dodge_note_disjoint("manta", manta, now) end
 			return reserve(0.6, "manta", ok)
@@ -16068,11 +17048,10 @@ function H.tick_auto_save(me, now, echo_last)
 	local function try_raptor_save()
 		if not cfg.save_use_raptor or self_info.silenced or not ab.raptor or not H.ab_off_cd(ab.raptor, mana) then return false end
 		local val = H.calc_raptor_value(me, now)
-		if (cfg.bm_safe and val.bm_danger) or ((val.real_count < 1 or val.est_heal <= 0) and not H.cleanse_control(me, self_info, now, H.raptor_cast_time())) then return false end
+		if H.raptor_reflect_unsafe(val, self_info) or ((val.real_count < 1 or val.est_heal <= 0) and not H.cleanse_control(me, self_info, now, H.raptor_cast_time())) then return false end
 		local st = H.want_stance(me, "katana", now)
 		if st == "swapped" or st == "wait" then return true end
 		if st == "ready" and H.ab_ready(ab.raptor, mana, now) then
-			H.set_hud_reason("Save: Raptor Dance", "cast")
 			return reserve(1.2, "raptor", H.issue_cast_no_target(me, ab.raptor, now, false, "save_raptor"))
 		end
 		return false
@@ -16088,23 +17067,19 @@ function H.tick_auto_save(me, now, echo_last)
 	local allow_fallback = (not satanic_hold) or (not melee_atk_safe and not echo_cover)
 	if use_items then
 		if sat and can_heal and has_threat and (sat_dispel or melee_atk_safe) then
-			H.set_hud_reason("Save: Satanic", "cast")
 			return reserve(1.6, "satanic", H.issue_cast_no_target(me, sat, now, false, "save_satanic"))
 		end
 		if allow_fallback then
 			local mh = cfg.neutrals_enable and H.item_allowed_combo("item_minotaur_horn") and H.find_ready_item(me, "item_minotaur_horn", mana, now) or nil
 			if mh and not self_info.debuff_immune then
-				H.set_hud_reason("Save: Minotaur", "cast")
 				return reserve(1.6, "bkb", H.issue_cast_no_target(me, mh, now, false, "save_minotaur"))
 			end
 			local bkb = H.item_allowed_combo("item_black_king_bar") and H.find_ready_item(me, "item_black_king_bar", mana, now) or nil
 			if bkb and not self_info.debuff_immune then
-				H.set_hud_reason("Save: BKB", "cast")
 				return reserve(1.6, "bkb", H.issue_cast_no_target(me, bkb, now, false, "save_bkb"))
 			end
 			local fl = cfg.neutrals_enable and H.item_allowed_combo("item_flicker") and H.find_ready_item(me, "item_flicker", mana, now) or nil
 			if fl and has_threat and not self_info.rooted and not self_info.coiled and not (cfg.rupture_safe and self_info.ruptured) then
-				H.set_hud_reason("Save: Flicker", "cast")
 				return reserve(0.6, "flicker", H.issue_cast_no_target(me, fl, now, false, "save_flicker"))
 			end
 		end
@@ -16117,7 +17092,6 @@ function H.tick_auto_save(me, now, echo_last)
 			local st = H.want_stance(me, "katana", now)
 			if st == "swapped" or st == "wait" then return true end
 			if st == "ready" and H.ab_ready(ab.katana, mana, now) then
-				H.set_hud_reason("Save: Katana Heal", "cast")
 				return reserve(0.6, "katana_heal", H.issue_cast_target(ab.katana, target, now, false, "save_katana_heal"), eta)
 			end
 		end
@@ -16127,7 +17101,6 @@ function H.tick_auto_save(me, now, echo_last)
 		local st = H.want_stance(me, "sai", now)
 		if st == "swapped" or st == "wait" then return true end
 		if st == "ready" and H.ab_ready(ab.veil, mana, now) then
-			H.set_hud_reason("Save: Raven's Veil", "cast")
 			local ok = H.issue_cast_no_target(me, ab.veil, now, false, "save_veil")
 			if ok then
 				state.invis_guard_until = now + 1.35
@@ -16195,14 +17168,12 @@ local function escape_walk_guard(me, own, now, urgent_limit)
 					local cyc = ww or (H.item_allowed_combo("item_cyclone") and H.find_ready_item(me, "item_cyclone", own.mana, now))
 					if cyc and H.issue_cast_target(cyc, me, now, false, "esc_cyclone") then
 						note_cyclone(me, cyc, now, ping)
-						H.set_hud_reason(L("kez_hud_dodge"), "cast")
 						return true
 					end
 				end
 				local manta = disjoint and H.item_allowed_combo("item_manta") and H.find_ready_item(me, "item_manta", own.mana, now)
 				if manta and H.issue_cast_no_target(me, manta, now, false, "esc_manta") then
 					H.dodge_note_disjoint("manta", manta, now)
-					H.set_hud_reason(L("kez_hud_dodge"), "cast")
 					return true
 				end
 			end
@@ -16227,11 +17198,9 @@ function H.tick_tree_escape(me, now)
 		return
 	end
 	if now < (state.escape_claw_until or 0) and not self_info.rooted and not self_info.coiled then
-		H.set_hud_reason("Tree Escape!", "cast")
 		return
 	end
 	if now < (state.claw_flight_until or 0) and not self_info.rooted and not self_info.coiled then
-		H.set_hud_reason("Claw Flight", "cast")
 		return
 	end
 	if (state.orders.last_action=="kez_raptor_dance" or state.orders.last_action=="kez_ravens_veil")
@@ -16296,7 +17265,6 @@ function H.tick_tree_escape(me, now)
 	if not invis_protected and not self_info.silenced and tree and tpos and claw and H.ab_off_cd(claw, mana) then
 		local st = H.want_stance(me, "katana", now)
 		if st == "swapped" or st == "wait" then
-			H.set_hud_reason("Escape -> Katana", "cast")
 			return
 		end
 		if st == "ready" and H.ab_ready(claw, mana, now) then
@@ -16304,7 +17272,6 @@ function H.tick_tree_escape(me, now)
 				state.escape_claw_until = state.claw_flight_until
 				state.escape_claw_pos = tpos
 				state.escape_claw_started_at = now
-				H.set_hud_reason("Tree Escape!", "cast")
 			end
 			return
 		end
@@ -16321,7 +17288,6 @@ function H.tick_tree_escape(me, now)
 					if wd >= 100 and not H.is_pos_in_danger_zone(me, bx, by, now, 24) then
 						local bp = Vector(bx, by, mz or 0)
 						if not (GridNav and type(GridNav.IsTraversable) == "function") or GridNav.IsTraversable(bp) then
-							H.set_hud_reason("Escape: Blink", "cast")
 							if H.issue_cast_pos(bk, bp, now, false, "esc_blink") then
 								local turn = type(NPC.GetTimeToFacePosition) == "function" and NPC.GetTimeToFacePosition(me, bp) or 0
 								H.dodge_note_disjoint("blink", bk, now, mx, my, bp, turn)
@@ -16334,7 +17300,6 @@ function H.tick_tree_escape(me, now)
 			if cfg.neutrals_enable and H.item_allowed_combo("item_flicker") then
 				local fl = H.find_ready_item(me, "item_flicker", mana, now)
 				if fl then
-					H.set_hud_reason("Escape: Flicker", "cast")
 					H.issue_cast_no_target(me, fl, now, false, "esc_flicker")
 					return
 				end
@@ -16344,7 +17309,6 @@ function H.tick_tree_escape(me, now)
 			local st = H.want_stance(me, "sai", now)
 			if st == "swapped" or st == "wait" then return end
 			if st == "ready" and H.ab_ready(ab.veil, mana, now) then
-				H.set_hud_reason("Escape: Veil", "cast")
 				if H.issue_cast_no_target(me, ab.veil, now, false, "esc_veil") then
 					state.invis_guard_until = now + 1.35
 					state.invis_guard_repress = false
@@ -16380,7 +17344,6 @@ function H.tick_tree_escape(me, now)
 						return
 					end
 					if H.ab_ready(ab.echo, mana, now) then
-						H.set_hud_reason("Escape: Echo", "cast")
 						H.issue_cast_no_target(me, ab.echo, now, false, "esc_echo")
 						return
 					end
@@ -16703,6 +17666,15 @@ function H.can_drag_panel()
 	return cfg.hud_drag_mode == 2 or (cfg.hud_drag_mode == 1 and H.ctrl_held())
 end
 
+function H.move_cd_panel(mx, my, w, h, scr)
+	local hud = state.hud
+	local drag = hud.kb_drag
+	if not drag then return end
+	hud.kb_x = H.clamp(mx - drag.ox, 6, math.max(6, scr.x - w - 6))
+	hud.kb_y = H.clamp(my - drag.oy, 6, math.max(6, scr.y - h - 6))
+	drag.ox, drag.oy = mx - hud.kb_x, my - hud.kb_y
+end
+
 function H.hud_input_open()
 	if not cfg.enable or not cfg.draw_enable or not state.is_hero_active or R.hud_suspended then return false end
 	if Menu and type(Menu.Opened) == "function" and Menu.Opened() then return false end
@@ -16743,44 +17715,6 @@ function H.fit_text(font, sz, text, max_w)
 	return best
 end
 
-function H.key_code_name(code)
-	if not code or code <= 0 then return nil end
-	if not R.key_names then
-		local map = {}
-		local bc = Enum and Enum.ButtonCode
-		if bc then
-			for k, v in pairs(bc) do
-				if type(k) == "string" and type(v) == "number" and v > 0 then
-					local short = k:gsub("^KEY_", "")
-					if short == "MOUSE1" then short = "LMB"
-					elseif short == "MOUSE2" then short = "RMB"
-					elseif short == "MOUSE3" then short = "MMB"
-					elseif short == "MOUSE4" then short = "M4"
-					elseif short == "MOUSE5" then short = "M5"
-					elseif short == "SPACE" then short = "SPC"
-					elseif short == "ESCAPE" then short = "ESC"
-					elseif short == "LCONTROL" or short == "RCONTROL" then short = "CTRL"
-					elseif short == "LSHIFT" or short == "RSHIFT" then short = "SHFT"
-					elseif short == "LALT" or short == "RALT" then short = "ALT"
-					end
-					map[v] = short
-				end
-			end
-		end
-		R.key_names = map
-	end
-	return R.key_names[code]
-end
-
-function H.format_bind_keys(w)
-	if not w or type(w.Buttons) ~= "function" then return nil end
-	local b1, b2 = w:Buttons()
-	local n1 = H.key_code_name(b1)
-	local n2 = H.key_code_name(b2)
-	if n1 and n2 and n1 ~= n2 then return n1 .. "+" .. n2 end
-	return n1 or n2
-end
-
 function H.draw_hud_tag(scr, theme, pos, title, col)
 	if not pos or not title or title == "" then return end
 	local ts = H.text_size(R.font_b, 10, title)
@@ -16791,35 +17725,6 @@ function H.draw_hud_tag(scr, theme, pos, title, col)
 	H.panel_fill(x, y, w, h, H.panel_alpha(theme.main_background, 0.90), 4)
 	Render.Rect(Vec2(x, y), Vec2(x + w, y + h), H.panel_alpha(col or theme.primary, 0.72), 4, Enum.DrawFlags.RoundCornersAll, 1)
 	Render.Text(R.font_b, 10, title, Vec2(x + 6, y + 3), col or theme.active_widgets_text)
-end
-
-function H.draw_world_ring(wx, wy, wz, radius, scr, col, thickness)
-	if not R.ring_cos then return end
-	local segs = #R.ring_cos
-	local sx_t = R.ring_sx
-	local sy_t = R.ring_sy
-	local vis_t = R.ring_vis
-	local any_vis = false
-	local c_tbl = R.ring_cos
-	local s_tbl = R.ring_sin
-	for i = 1, segs do
-		local sp, ok = Render.WorldToScreen(Vector(wx + c_tbl[i] * radius, wy + s_tbl[i] * radius, wz))
-		if ok and sp and sp.x >= -240 and sp.x <= scr.x + 240 and sp.y >= -240 and sp.y <= scr.y + 240 then
-			sx_t[i] = sp.x
-			sy_t[i] = sp.y
-			vis_t[i] = true
-			any_vis = true
-		else
-			vis_t[i] = false
-		end
-	end
-	if not any_vis then return end
-	for i = 1, segs do
-		local j = (i % segs) + 1
-		if vis_t[i] and vis_t[j] then
-			Render.Line(Vec2(sx_t[i], sy_t[i]), Vec2(sx_t[j], sy_t[j]), col, thickness or 1.6)
-		end
-	end
 end
 
 function H.draw_tactical_hud(me, scr, theme, now)
@@ -16885,13 +17790,7 @@ function H.draw_tactical_hud(me, scr, theme, now)
 	if hud.kb_drag then
 		if H.hud_input_open() and H.can_drag_panel() and Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true) then
 			local mx, my = Input.GetCursorPos()
-			hud.kb_x = H.clamp(mx - hud.kb_drag.ox, 6, math.max(6, scr.x - w - 6))
-			hud.kb_y = H.clamp(my - hud.kb_drag.oy, 6, math.max(6, scr.y - h - 6))
-			hud.kb_drag.ox, hud.kb_drag.oy = mx - hud.kb_x, my - hud.kb_y
-		else
-			H.upd_kv_set("hud_kb_x", tostring(math.floor(hud.kb_x)))
-			H.upd_kv_set("hud_kb_y", tostring(math.floor(hud.kb_y)))
-			hud.kb_drag = nil
+			H.move_cd_panel(mx, my, w, h, scr)
 		end
 	end
 	local px = math.floor(H.clamp(hud.kb_x, 6, math.max(6, scr.x - w - 6)) + 0.5)
@@ -17035,6 +17934,294 @@ function H.builder_pending(active, slots)
 	return false
 end
 
+function H.shop_open()
+	return Engine and type(Engine.IsShopOpen) == "function" and Engine.IsShopOpen() == true
+end
+
+function H.quick_layout(scr)
+	local q = R.quick
+	if not q then
+		q = {
+			hits = {}, rx = 0.986, ry = 0.29, open = false,
+			amber = Color(255, 195, 110, 255), ice = Color(115, 209, 250, 255),
+			c_white = Color(255, 255, 255, 255), c_dim = Color(255, 255, 255, 110),
+			uv0 = Vec2(0, 0), uv1 = Vec2(1, 1),
+		}
+		for i = 1, 15 do q.hits[i] = {} end
+		R.quick = q
+	end
+	if q.storage ~= db and (type(db) == "table" or type(db) == "userdata") then
+		q.storage, q.sw = db, nil
+		if not state.builder_slots and type(H.load_builder_slots) == "function" then
+			H.load_builder_slots()
+		end
+		if q.moved then
+			H.quick_save(q, true)
+		else
+			q.rx = H.clamp(tonumber(H.upd_kv_get("quick_x")) or 0.986, 0, 1)
+			q.ry = H.clamp(tonumber(H.upd_kv_get("quick_y")) or 0.29, 0, 1)
+		end
+		if q.toggled then
+			H.quick_save(q, false)
+		else
+			q.open = H.upd_kv_get("quick_open") == "1"
+		end
+	elseif db == nil then
+		q.storage = nil
+	end
+	if q.sw ~= scr.x or q.sh ~= scr.y or q.expanded ~= q.open or q.scale ~= cfg.builder_scale then
+		q.sw, q.sh, q.expanded, q.scale = scr.x, scr.y, q.open, cfg.builder_scale
+		local sc = math.min(H.clamp((q.scale or 100) / 100, 0.85, 1.4), (scr.x - 12) / 246, (scr.y - 12) / 196)
+		q.sc = sc
+		q.w, q.h = math.floor((q.open and 246 or 162) * sc), math.floor((q.open and 196 or 30) * sc)
+		q.dx, q.dy = math.max(1, scr.x - q.w - 12), math.max(1, scr.y - q.h - 12)
+		q.base_x = 6 + math.floor(q.rx * q.dx + 0.5)
+		q.base_y = 6 + math.min(q.dy, math.floor(q.ry * (scr.y - 12) + 0.5))
+		q.x, q.y = q.base_x, q.base_y
+		for id = 1, q.open and 15 or 1 do
+			local h = q.hits[id]
+			local x, y, w, height = 0, 0, 162, 30
+			if id == 1 then
+				if q.open then w = 246 end
+			elseif id <= 6 then
+				x, y, w, height = id == 2 and 10 or 76 + 41 * (id - 3), 34, id == 2 and 61 or 37, 25
+			elseif id <= 14 then
+				x, y, w, height = 68 + 43 * ((id - 7) % 4), id <= 10 and 84 or 118, 39, 29
+			else
+				x, y, w, height = 10, 157, 226, 29
+			end
+			h.x, h.y, h.w, h.h = math.floor(x * sc), math.floor(y * sc), math.floor(w * sc), math.floor(height * sc)
+		end
+	end
+	if not (R.gesture and R.gesture.owner == "quick" and R.gesture.drag) then
+		local draw_y = q.base_y
+		local cr = state.upd and state.upd.card_open and state.upd.card_rect
+		if cr and q.base_x < cr.x + cr.w + 8 and q.base_x + q.w + 8 > cr.x
+			and draw_y < cr.y + cr.h + 8 and draw_y + q.h + 8 > cr.y then
+			draw_y = math.min(q.dy + 6, cr.y + cr.h + 10)
+		end
+		q.x, q.y = q.base_x, draw_y
+	end
+	return q
+end
+
+function H.quick_save(q, moved)
+	if type(db) ~= "table" and type(db) ~= "userdata" then
+		q.storage = nil
+		if moved then q.moved = true else q.toggled = true end
+		return
+	end
+	if moved then
+		q.moved = nil
+		H.upd_kv_set("quick_x", tostring(q.rx))
+		H.upd_kv_set("quick_y", tostring(q.ry))
+	else
+		q.toggled = nil
+		H.upd_kv_set("quick_open", q.open and "1" or "0")
+	end
+end
+
+function H.quick_hit(mx, my)
+	local q = R.quick
+	if not cfg.quick_panel or not q or not q.visible or H.shop_open() or not H.hud_inside(q, mx, my) then return nil end
+	if Menu and type(Menu.Opened) == "function" and Menu.Opened() then return nil end
+	if Input.IsInputCaptured() or (type(Input.IsPopupOpen) == "function" and Input.IsPopupOpen()) then return nil end
+	mx, my = mx - q.x, my - q.y
+	for i = 1, q.open and 15 or 1 do
+		if H.hud_inside(q.hits[i], mx, my) then return i end
+	end
+	return 0
+end
+
+function H.quick_blocked(mx, my)
+	return (state.builder_open and H.hud_inside(state.builder_rect, mx, my)) or H.badge_at(mx, my)
+		or (state.upd.card_open and H.hud_inside(state.upd.card_rect, mx, my))
+end
+
+function H.quick_press(g, id)
+	local q = R.quick
+	g.id, g.x, g.y, g.storage = id, q.x, q.y, db
+	g.active, g.open, g.editor = ui.combo_slot_active:Get(), q.open, state.builder_open
+	if id >= 7 and id <= 14 then
+		g.name = K.SPELL_ORDER[id - 6]
+		g.on = ui.combo_abilities:Get(g.name)
+	end
+end
+
+function H.quick_poll(g, mx, my)
+	local q, scr = R.quick, Render.ScreenSize()
+	if not cfg.quick_panel or not q.visible or q.open ~= g.open or q.sw ~= scr.x or q.sh ~= scr.y
+		or cfg.builder_scale ~= q.scale or state.builder_open ~= g.editor or g.active ~= ui.combo_slot_active:Get()
+		or g.storage ~= db or H.shop_open() or (not g.drag and H.quick_blocked(mx, my)) then
+		H.cancel_ui_gesture()
+		return
+	end
+	if g.drag or H.dist2d_xy(mx, my, g.sx, g.sy) > 5 then
+		if g.id ~= 1 then H.cancel_ui_gesture() return end
+		g.drag = true
+		q.x = math.floor(H.clamp(g.x + mx - g.sx, 6, q.dx + 6))
+		q.y = math.floor(H.clamp(g.y + my - g.sy, 6, q.dy + 6))
+	elseif g.id ~= H.quick_hit(mx, my) then
+		H.cancel_ui_gesture()
+	end
+end
+
+function H.quick_release(g)
+	local q = R.quick
+	if g.drag then
+		q.rx, q.ry = (q.x - 6) / q.dx, (q.y - 6) / math.max(1, q.sh - 12)
+		q.base_x, q.base_y = q.x, q.y
+		H.quick_save(q, true)
+	elseif g.id == 1 then
+		q.open, q.visible = not q.open, false
+		H.quick_save(q, false)
+	elseif g.id >= 2 and g.id <= 6 then
+		if g.active ~= g.id - 2 then ui.combo_slot_active:Set(g.id - 2) end
+	elseif g.name then
+		if ui.combo_abilities:Get(g.name) == g.on then ui.combo_abilities:Set(g.name, not g.on) end
+	elseif g.id == 15 then
+		if state.builder_open and state.builder_slot == g.active then
+			state.builder_open = false
+		elseif H.cfg_load_store() then
+			H.ensure_builder_slots()
+			state.builder_open, state.builder_slot = true, g.active
+			if g.active > 0 then state.builder_last_custom_slot = g.active end
+		else
+			q.wait = os.clock() + 2
+			return
+		end
+		state.builder_drag, state.builder_press, state.builder_rect = nil, nil, nil
+		H.builder_sync_menu()
+	end
+end
+
+function H.quick_mode(i)
+	return i == 0 and L("kez_bld_auto_tab") or string.format(L("kez_quick_slot"), i)
+end
+
+function H.quick_warning(active)
+	if active < 1 then return false end
+	local slot = state.builder_slots and state.builder_slots[active]
+	local actions = slot and slot.actions
+	if not actions then return false end
+	if #actions == 0 then return "empty" end
+	if state.quick_has_aghs ~= false then return false end
+	local kat,sai = false,false
+	for i = 1,#actions do
+		if actions[i]=="kez_raptor_dance" then kat=true end
+		if actions[i]=="kez_ravens_veil" then sai=true end
+		if kat and sai then return "aghs" end
+	end
+	return false
+end
+
+function H.quick_text(q, txt, size, x, y, w, h, color, center)
+	local fs = math.max(8, math.floor(size * q.sc + 0.5))
+	local ts = H.text_size(R.font_b, fs, txt)
+	if ts.x > w and fs > 8 then
+		fs = math.max(8, math.floor(fs * w / ts.x))
+		ts = H.text_size(R.font_b, fs, txt)
+	end
+	if ts.x > w then
+		txt = H.fit_text(R.font_b, fs, txt, w)
+		ts = H.text_size(R.font_b, fs, txt)
+	end
+	local tx = x + (center and (w - ts.x) * 0.5 or 0)
+	Render.Text(R.font_b, fs, txt, Vec2(math.floor(q.x + tx + 0.5), math.floor(q.y + y + (h - ts.y) * 0.5 + 0.5)), color)
+end
+
+function H.draw_quick_panel(scr, theme)
+	if not cfg.quick_panel then return end
+	local q = H.quick_layout(scr)
+	q.visible = true
+	local active = cfg.combo_slot_active or 0
+	local current = state.was_in_combo and (state.locked_slot or 0) or active
+	local warn = H.quick_warning(active)
+	local hint = warn == "empty" and "kez_quick_empty_tip" or "kez_quick_warn"
+	local pending = state.was_in_combo and H.builder_pending(active, state.builder_slots or K.BUILDER_PRESETS)
+	local mx, my = Input.GetCursorPos()
+	local hover = H.quick_hit(mx, my)
+	if hover and (R.gesture or not H.hud_input_open() or H.quick_blocked(mx, my) or Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true)) then hover = nil end
+	local x, y, sc, w = q.x, q.y, q.sc, q.w
+	local fg, muted = theme.active_widgets_text, theme.section_group_text
+	local accent = warn and q.amber or theme.primary
+	local tip, label = nil, active == 0 and L("kez_quick_auto") or H.quick_mode(active)
+	if pending then
+		label = current ~= active and (H.quick_mode(current) .. " > " .. (active == 0 and L("kez_bld_auto_tab") or tostring(active))) or (label .. " *")
+	elseif warn then
+		label = string.format(L(warn == "empty" and "kez_quick_empty" or "kez_quick_agh"),active)
+	end
+	if hover == 1 then
+		tip = warn and L(hint) or pending and string.format(L("kez_quick_mode"), H.quick_mode(active)) or L(q.open and "kez_quick_fold" or "kez_quick_drag")
+	end
+	H.panel_frame(x, y, w, q.h, theme, theme.main_background, math.floor(8 * sc), 0.97, false, not q.open)
+	local header = q.hits[1]
+	H.panel_fill(x + 9 * sc, y + 9 * sc, 3 * sc, 12 * sc, accent, 2)
+	H.quick_text(q, "Kez", 11, 18 * sc, 0, 26 * sc, header.h, accent)
+	H.quick_text(q, label, 11, 44 * sc, 0, w - 68 * sc, header.h, warn and q.amber or fg)
+	local dx, dy, sign = x + w - 15 * sc, y + 15 * sc, q.open and -1 or 1
+	local col = hover == 1 and accent or muted
+	local mid = Vec2(dx, dy + sign * 2 * sc)
+	Render.Line(Vec2(dx - 4 * sc, dy - sign * 2 * sc), mid, col, 1.5)
+	Render.Line(mid, Vec2(dx + 4 * sc, dy - sign * 2 * sc), col, 1.5)
+	local p = theme.primary
+	local pr, pg, pb, pa = p and p.r or 120, p and p.g or 190, p and p.b or 255, p and p.a or 255
+	if q.pr ~= pr or q.pg ~= pg or q.pb ~= pb or q.pa ~= pa then
+		q.pr, q.pg, q.pb, q.pa = pr, pg, pb, pa
+		q.c_bright = H.panel_alpha(p, 0.26)
+		q.c_soft_pri = H.panel_alpha(p, 0.15)
+		q.c_amber_b = H.panel_alpha(q.amber, 0.62)
+		q.c_ice_b = H.panel_alpha(q.ice, 0.62)
+	end
+	if q.open then
+		local bright = q.c_bright
+		for id = 2, 6 do
+			local h, idx = q.hits[id], id - 2
+			local sel = idx == active
+			local c = sel and warn and q.amber or theme.primary
+			H.panel_fill(x + h.x, y + h.y, h.w, h.h, (sel or hover == id) and bright or theme.button_background, 5)
+			if sel then Render.Rect(Vec2(x + h.x, y + h.y), Vec2(x + h.x + h.w, y + h.y + h.h), c, 5, Enum.DrawFlags.RoundCornersAll, 1) end
+			if idx == current then H.panel_fill(x + h.x + 7, y + h.y + h.h - 3, h.w - 14, 2, c, 1) end
+			H.quick_text(q, idx == 0 and L("kez_bld_auto_tab") or tostring(idx), 11, h.x, h.y - 1, h.w, h.h, sel and fg or muted, true)
+			if hover == id then tip = sel and warn and L(hint) or string.format(L("kez_quick_mode"), H.quick_mode(idx)) end
+		end
+		H.quick_text(q, L("kez_quick_skills"), 10, 10 * sc, 62 * sc, 220 * sc, 19 * sc, muted)
+		for id = 7, 14 do
+			local h, nm = q.hits[id], K.SPELL_ORDER[id - 6]
+			local card, c = K.SPELL_HELP[nm], id <= 10 and q.amber or q.ice
+			if id == 7 or id == 11 then
+				H.quick_text(q, L(id == 7 and "kez_quick_katana" or "kez_quick_sai"), 11, 10 * sc, h.y, 54 * sc, h.h, c)
+			end
+			local on = ui.combo_abilities:Get(nm) == true
+			local paused = on and nm == "kez_shodo_sai" and not cfg.auto_parry
+			local live = on and not paused
+			local bx, by = x + h.x, y + h.y
+			H.panel_fill(bx, by, h.w, h.h, hover == id and bright or theme.button_background, 4)
+			local img = H.img(K.ICONS[nm])
+			if img then
+				local side = h.h - 6
+				Render.Image(img, Vec2(bx + h.w - side - 3, by + 3), Vec2(side, side), live and q.c_white or q.c_dim, 3, Enum.DrawFlags.RoundCornersAll, q.uv0, q.uv1, live and 0 or 0.9)
+			end
+			H.quick_text(q, card[1], 10, h.x + 1, h.y, h.w - h.h + 2, h.h, live and c or muted, true)
+			if live or hover == id then
+				Render.Rect(Vec2(bx, by), Vec2(bx + h.w, by + h.h), hover == id and theme.primary or (id <= 10 and q.c_amber_b or q.c_ice_b), 4, Enum.DrawFlags.RoundCornersAll, 1)
+			end
+			if not live then
+				Render.Line(Vec2(bx + h.w - h.h + 4, by + h.h - 4), Vec2(bx + h.w - 4, by + 4), paused and q.amber or muted, 1.5)
+			end
+			if hover == id then tip = L(card[3]) .. " · " .. L(paused and "kez_info_paused" or on and "kez_badge_on" or "kez_badge_off") end
+		end
+		local h = q.hits[15]
+		local closing = state.builder_open and state.builder_slot == active
+		local waiting = q.wait and os.clock() < q.wait
+		local caption = waiting and L("kez_quick_wait") or closing and L("kez_quick_close") or string.format(L("kez_quick_edit"), H.quick_mode(active))
+		H.panel_fill(x + h.x, y + h.y, h.w, h.h, hover == 15 and bright or q.c_soft_pri, 5)
+		H.quick_text(q, caption, 11, h.x, h.y, h.w, h.h, waiting and q.amber or fg, true)
+		if hover == 15 and not closing then tip = L("kez_quick_tabs") end
+	end
+	if tip then H.draw_hud_tag(scr, theme, Vec2(x + w * 0.5, y > 32 and y - 15 or y + q.h + 15), tip, warn and q.amber or fg) end
+end
+
 function H.draw_combo_builder(scr, theme)
 	R.builder_hover = nil
 	if not state.builder_open then
@@ -17062,6 +18249,10 @@ function H.draw_combo_builder(scr, theme)
 	if not state.builder_pos then
 		local bx = tonumber(H.upd_kv_get("builder_x", ""))
 		local by = tonumber(H.upd_kv_get("builder_y", ""))
+		local q = R.quick
+		if not bx and q and q.visible and q.x - w >= 16 then
+			bx = math.min(math.floor((scr.x - w) * 0.5), q.x - w - 8)
+		end
 		state.builder_pos = {
 			x = bx or math.floor((scr.x - w) * 0.5),
 			y = by or math.floor((scr.y - h) * 0.42),
@@ -17092,6 +18283,7 @@ function H.draw_combo_builder(scr, theme)
 	local tw_auto = math.floor(50 * sc)
 	local tw_num = math.floor(28 * sc)
 	local tx = px + pad
+	local tab_x, tab_y = Input.GetCursorPos()
 	local active = cfg.combo_slot_active or 0
 	local current = state.was_in_combo and (state.locked_slot or 0) or active
 	for i = 0, 4 do
@@ -17104,6 +18296,7 @@ function H.draw_combo_builder(scr, theme)
 		Render.Text(R.font_b, math.max(9, math.floor(11 * sc)), lbl, Vec2(tx + math.floor((tw - ls.x) * 0.5), y + math.floor((th - ls.y) * 0.5)), theme.active_widgets_text)
 		if current == i then H.panel_fill(tx + 4, y + th - 2, tw - 8, 2, theme.primary, 1) end
 		hits[#hits + 1] = { x = tx, y = y, w = tw, h = th, kind = "tab", val = i }
+		if H.hud_inside(hits[#hits], tab_x, tab_y) and not R.gesture then R.builder_hover = hits[#hits] end
 		tx = tx + tw + math.floor(4 * sc)
 	end
 	local mode = string.format(L(H.builder_pending(active, slots) and "kez_bld_next" or "kez_bld_mode"), active == 0 and L("kez_bld_auto_tab") or tostring(active))
@@ -17153,7 +18346,7 @@ function H.draw_combo_builder(scr, theme)
 			local on = ui.combo_abilities:Get(nm) == true
 			local paused = on and nm == "kez_shodo_sai" and not cfg.auto_parry
 			local live = on and not paused
-			local rect = { x = bx, y = by, w = cw, h = ch, kind = "toggle_auto", val = nm }
+			local rect = { x = bx, y = by, w = cw, h = ch, kind = "toggle_auto", val = nm, on = on }
 			hits[#hits + 1] = rect
 			local hover = can_hover and H.hud_inside(rect, mx, my)
 			if hover then focus = nm end
@@ -17340,13 +18533,13 @@ function H.builder_on_key(data)
 				elseif data.key == Enum.ButtonCode.KEY_MOUSE1 then
 					if h.kind == "drag" then
 						state.builder_press = nil
-						state.builder_drag = { kind = "move", ox = mx - br.x, oy = my - br.y }
+						state.builder_drag = { kind = "move", ox = mx - br.x, oy = my - br.y, x = br.x, y = br.y }
 					elseif h.kind == "qitem" then
 						state.builder_press = nil
 						state.builder_drag = { kind = "reorder", idx = h.val }
 					else
 						state.builder_press = {
-							key = data.key, kind = h.kind, val = h.val, slot = state.builder_slot,
+							key = data.key, kind = h.kind, val = h.val, slot = state.builder_slot, on = h.on,
 							sx = mx, sy = my, x = h.x, y = h.y, w = h.w, h = h.h,
 						}
 					end
@@ -17417,7 +18610,7 @@ function H.builder_on_key(data)
 			end
 			H.builder_sync_menu()
 		elseif p.kind == "toggle_auto" then
-			ui.combo_abilities:Set(p.val, not ui.combo_abilities:Get(p.val))
+			if ui.combo_abilities:Get(p.val) == p.on then ui.combo_abilities:Set(p.val, not p.on) end
 		elseif p.kind == "opt" then
 			local sl = state.builder_slots and state.builder_slots[state.builder_slot]
 			if sl then
@@ -17512,7 +18705,6 @@ function H.refresh_inv_rects(scr, clk)
 		end
 		local b = H.inv_panel_bounds(p, scr)
 		R.inv_panels[slot] = b and p or nil
-		R.inv_rects[slot] = b
 	end
 end
 
@@ -17634,7 +18826,6 @@ function H.draw_inventory_badges(me, scr, theme, clk)
 			local slot = R.inv_slots[i]
 			local panel = R.inv_panels[slot]
 			local b = H.inv_panel_bounds(panel, scr)
-			R.inv_rects[slot] = b
 			local it
 			if b then
 				if slot == "neutral" then it = H.neutral_badge_item(unit, clk, cache[slot])
@@ -17667,7 +18858,7 @@ function H.draw_inventory_badges(me, scr, theme, clk)
 	local labels = R.inv_lbl_cache
 	if not labels or labels.lang ~= lang or labels.size ~= size then
 		labels = { lang = lang, size = size }
-		local keys = { "kez_badge_on", "kez_badge_off", "kez_badge_pop" }
+		local keys = { "kez_badge_on", "kez_badge_off", "kez_badge_pop", "kez_hud_distiller_heal" }
 		for i = 1, #keys do
 			local k = keys[i]
 			local lbl = L(k)
@@ -17684,15 +18875,19 @@ function H.draw_inventory_badges(me, scr, theme, clk)
 			if mx >= ent.bx and mx < ent.bx + ent.bw and my >= ent.by and my < ent.by + ent.bh then
 				if input_open == nil then
 					input_open = H.hud_input_open() and not (state.upd.card_open and H.hud_inside(state.upd.card_rect, mx, my))
+						and not Input.IsKeyDown(Enum.ButtonCode.KEY_MOUSE1, true)
 					can_click = input_open and H.can_toggle_badge()
 				end
 				if input_open then ent.permission = H.item_permission_mask(ent.item_nm) end
 			end
 			local key, paused, cause = H.hud_slot_status(ent.permission, ent.info)
 			local on_flag = (ent.permission ~= 0)
+			local ally = ent.item_nm == "item_essence_distiller" and cfg.distiller_ally
+			local heal_only = ally and (paused or not on_flag)
+			if heal_only then key = "kez_hud_distiller_heal" end
 			local text = labels[key].text
 			local ts = labels[key].ts
-			local w = math.min(ent.bw - 2, labels.width)
+			local w = math.min(ent.bw - 2, heal_only and math.max(labels.width, math.ceil(ts.x + 6)) or labels.width)
 			local h = math.min(ent.bh - 2, math.max(16, math.floor(ts.y + 5)))
 			local x = math.floor(ent.bx + ent.bw - w - 1)
 			local y = math.floor(ent.by + 1)
@@ -17705,19 +18900,26 @@ function H.draw_inventory_badges(me, scr, theme, clk)
 			end
 			local border = (hover and can_click) and accent or (on_flag and H.panel_alpha(accent, 0.58 * alpha) or H.panel_alpha(theme.outline, alpha))
 			Render.Rect(Vec2(x, y), Vec2(x + w, y + h), border, 3, Enum.DrawFlags.RoundCornersAll, 1.0)
-			local color = H.panel_alpha(on_flag and accent or theme.primary_widgets_text, alpha)
+			local color = heal_only and theme.indication_active or H.panel_alpha(on_flag and accent or theme.primary_widgets_text, alpha)
 			local fit, mt = text, ts
 			if ts.x > w - 2 then
 				fit = H.fit_text(R.font_b, size, text, w - 2)
 				mt = H.text_size(R.font_b, size, fit)
 			end
 			Render.Text(R.font_b, size, fit, Vec2(x + math.floor((w - mt.x) * 0.5), y + math.floor((h - mt.y) * 0.5)), color)
-			if cause then
+			if ally then
+				H.panel_fill(x + 3, y + h - 3, w - 6, 2, theme.indication_active, 1)
+			elseif cause then
 				H.panel_fill(x + 3, y + h - 2, w - 6, 1, theme.indication_inactive, 0)
 			end
 			if hover and input_open then
 				local tip = cause or H.hud_badge_role(ent)
-				H.draw_hud_tag(scr, theme, Vec2(x + w * 0.5, y - 16), L(tip), cause and theme.indication_inactive or accent)
+				if ally then
+					tip = on_flag and not paused and "kez_hud_distiller_on" or "kez_hud_distiller_off"
+				elseif ent.item_nm == "item_essence_distiller" and on_flag and not paused then
+					tip = "kez_hud_distiller_solo"
+				end
+				H.draw_hud_tag(scr, theme, Vec2(x + w * 0.5, y - 16), L(tip), ally and theme.indication_active or cause and theme.indication_inactive or accent)
 			end
 			hits[#hits + 1] = ent
 		end
@@ -17733,6 +18935,19 @@ function H.badge_at(mx, my)
 end
 
 function H.cancel_ui_gesture()
+	if R.gesture and R.gesture.owner == "quick" and R.gesture.drag and R.quick then
+		R.quick.x, R.quick.y = R.gesture.x, R.gesture.y
+	end
+	local move = state.builder_drag
+	if move and move.kind == "move" and state.builder_pos then
+		state.builder_pos.x, state.builder_pos.y = move.x, move.y
+		state.builder_rect = nil
+	end
+	local kb = state.hud.kb_drag
+	if kb then
+		state.hud.kb_x, state.hud.kb_y = kb.x, kb.y
+		state.hud.kb_rect_active = false
+	end
 	if R.gesture and R.ui_keys and not Input.IsKeyDown(R.gesture.key, true) then
 		R.ui_keys[R.gesture.key] = nil
 	end
@@ -17780,33 +18995,49 @@ function H.poll_ui_gesture(clk)
 			H.cancel_ui_gesture()
 			return
 		end
-	elseif not H.hud_input_open() or (state.upd.card_open and H.hud_inside(state.upd.card_rect, mx, my)) then
-		H.cancel_ui_gesture()
-		return
-	elseif g.owner == "builder" then
-		local edit = state.builder_press or state.builder_drag
-		if edit and H.builder_edits_slot(edit.kind) and (not H.cfg_load_store() or R.builder_hits_dirty) then
-			H.cancel_ui_gesture()
-			return
-		end
-		if not state.builder_rect or not state.builder_open or state.builder_slot ~= g.slot or state.builder_slots[g.slot] ~= g.ref or R.builder_last_scale ~= cfg.builder_scale then
-			H.cancel_ui_gesture()
-			return
-		end
-		local p = state.builder_press
-		if p and H.dist2d_xy(mx, my, p.sx, p.sy) > 6 then p.cancel = true end
-		if state.builder_drag then H.builder_move(mx, my) end
 	else
-		local p = R.vis_press
-		if not p then
+		local active_drag = (g.owner == "quick" and g.drag)
+			or (g.owner == "builder" and state.builder_drag ~= nil)
+			or (g.owner == "visual" and R.vis_press ~= nil and R.vis_press.kind == "panel")
+		if not H.hud_input_open() or (not active_drag and state.upd.card_open and H.hud_inside(state.upd.card_rect, mx, my)) then
 			H.cancel_ui_gesture()
 			return
-		end
-		if p.kind == "item" and not p.cancel then
-			if H.dist2d_xy(mx, my, p.sx, p.sy) > 5 or not H.hud_badge_valid(p) then p.cancel = true end
-		elseif p.kind == "panel" and (not cfg.draw_hud_panel or not H.can_drag_panel()) then
-			H.cancel_ui_gesture()
-			return
+		elseif g.owner == "quick" then
+			H.quick_poll(g, mx, my)
+			if not R.gesture then return end
+		elseif g.owner == "builder" then
+			local scr = Render.ScreenSize()
+			if R.builder_screen_x ~= scr.x or R.builder_screen_y ~= scr.y then
+				H.cancel_ui_gesture()
+				return
+			end
+			local edit = state.builder_press or state.builder_drag
+			if edit and H.builder_edits_slot(edit.kind) and (not H.cfg_load_store() or R.builder_hits_dirty) then
+				H.cancel_ui_gesture()
+				return
+			end
+			if not state.builder_rect or not state.builder_open or state.builder_slot ~= g.slot or state.builder_slots[g.slot] ~= g.ref or R.builder_last_scale ~= cfg.builder_scale then
+				H.cancel_ui_gesture()
+				return
+			end
+			local p = state.builder_press
+			if p and H.dist2d_xy(mx, my, p.sx, p.sy) > 6 then p.cancel = true end
+			if state.builder_drag then H.builder_move(mx, my) end
+		else
+			local p = R.vis_press
+			if not p then
+				H.cancel_ui_gesture()
+				return
+			end
+			if p.kind == "item" and not p.cancel then
+				if H.dist2d_xy(mx, my, p.sx, p.sy) > 5 or not H.hud_badge_valid(p) then p.cancel = true end
+			elseif p.kind == "panel" then
+				local scr = Render.ScreenSize()
+				if not cfg.draw_hud_panel or not H.can_drag_panel() or p.sw ~= scr.x or p.sh ~= scr.y then
+					H.cancel_ui_gesture()
+					return
+				end
+			end
 		end
 	end
 	if not Input.IsKeyDown(g.key, true) then
@@ -17857,6 +19088,7 @@ function H.route_ui_key(data)
 	end
 	local g = R.gesture
 	local consumed = held[key]
+	if mouse and down and consumed and not g and Input.IsKeyDown(key, true) then return false end
 	if mouse and consumed == false and (up or Input.IsKeyDown(key, true)) then
 		if up then held[key] = nil end
 		return true
@@ -17884,6 +19116,8 @@ function H.route_ui_key(data)
 		R.gesture = nil
 		if g.owner == "card" then
 			H.upd_on_key(data)
+		elseif g.owner == "quick" then
+			H.quick_release(g)
 		elseif g.owner == "builder" then
 			if H.badge_at(mx, my) and not (state.builder_drag and state.builder_drag.kind == "move") then
 				H.cancel_ui_gesture()
@@ -17896,7 +19130,7 @@ function H.route_ui_key(data)
 		return false
 	end
 	if mouse then held[key] = false end
-	local owner
+	local owner, quick
 	if not H.upd_on_key(data) then
 		owner = "card"
 	elseif H.hud_input_open() then
@@ -17904,11 +19138,16 @@ function H.route_ui_key(data)
 		local me = Heroes.GetLocal()
 		if not me or not Entity.IsAlive(me) or NPC.GetUnitName(me) ~= K.HERO_NAME or GameRules.IsPaused() then return true end
 		local badge = mouse and H.badge_at(mx, my)
+		quick = mouse and H.quick_hit(mx, my)
 		if badge then
 			if key ~= Enum.ButtonCode.KEY_MOUSE1 or not H.hud_badge_valid(badge) then return true end
 			if not H.on_vis_key(data, badge) then owner = "visual" end
 		elseif not H.builder_on_key(data) then
 			owner = "builder"
+		elseif quick then
+			if key == Enum.ButtonCode.KEY_MOUSE2 then return false end
+			if key ~= Enum.ButtonCode.KEY_MOUSE1 then return true end
+			owner = "quick"
 		elseif not H.on_vis_key(data) then
 			owner = "visual"
 		end
@@ -17918,6 +19157,7 @@ function H.route_ui_key(data)
 	if mouse then
 		local slot = state.builder_slot
 		R.gesture = { key = key, owner = owner, hero = Heroes.GetLocal(), sx = mx, sy = my, slot = slot, ref = state.builder_slots and state.builder_slots[slot] }
+		if owner == "quick" then H.quick_press(R.gesture, quick) end
 	end
 	return false
 end
@@ -17961,8 +19201,9 @@ function H.on_vis_key(data, badge)
 		end
 		local kr = state.hud.kb_rect
 		if state.hud.kb_rect_active and kr and cfg.draw_hud_panel and H.can_drag_panel() and H.hud_inside(kr, mx, my) then
-			state.hud.kb_drag = { ox = mx - kr.x, oy = my - kr.y }
-			R.vis_press = { kind = "panel", sx = mx, sy = my }
+			local scr = Render.ScreenSize()
+			state.hud.kb_drag = { ox = mx - kr.x, oy = my - kr.y, x = state.hud.kb_x, y = state.hud.kb_y }
+			R.vis_press = { kind = "panel", sx = mx, sy = my, sw = scr.x, sh = scr.y }
 			return false
 		end
 		return true
@@ -17971,6 +19212,8 @@ function H.on_vis_key(data, badge)
 		R.vis_press = nil
 		if not p then return true end
 		if p.kind == "panel" then
+			local kr = state.hud.kb_rect
+			if kr then H.move_cd_panel(mx, my, kr.w, kr.h, Render.ScreenSize()) end
 			if state.hud.kb_x ~= nil and state.hud.kb_y ~= nil then
 				H.upd_kv_set("hud_kb_x", tostring(math.floor(state.hud.kb_x)))
 				H.upd_kv_set("hud_kb_y", tostring(math.floor(state.hud.kb_y)))
@@ -18004,6 +19247,7 @@ function H.on_vis_key(data, badge)
 end
 
 function H.clear_visual_hits()
+	if R.quick then R.quick.visible = false end
 	if R.gesture and R.gesture.owner ~= "card" then H.cancel_ui_gesture() end
 	if #R.inv_hits > 0 then R.inv_badge_cache_at = -999 end
 	for i = #R.inv_hits, 1, -1 do R.inv_hits[i] = nil end
@@ -18034,7 +19278,7 @@ function H.draw_visuals()
 	R.panel_clk = clk
 	R.panel_time = R.panel_time + R.panel_dt
 
-	H.held_ui_keys(false)
+	H.held_ui_keys(not R.gesture)
 	if R.gesture then H.poll_ui_gesture(clk) end
 	H.draw_world_visuals(me, scr, theme, now)
 	H.draw_tactical_hud(me, scr, theme, now)
@@ -18057,12 +19301,16 @@ function H.draw_visuals()
 		end
 		H.draw_hud_tag(scr, theme, Vec2(scr.x * 0.5, scr.y * 0.78), stamp .. reason, theme.active_widgets_text)
 	end
+	H.draw_quick_panel(scr, theme)
 	H.draw_combo_builder(scr, theme)
 	H.draw_inventory_badges(me, scr, theme, clk)
 	local h = R.builder_hover
 	if h and H.hud_input_open() then
 		local mx, my = Input.GetCursorPos()
 		if not H.badge_at(mx, my) and not (state.upd.card_open and H.hud_inside(state.upd.card_rect, mx, my)) then
+			if h.kind == "tab" and cfg.quick_panel then
+				H.draw_hud_tag(scr, theme, Vec2(h.x + h.w * 0.5, h.y - 15), L("kez_quick_tabs"), theme.active_widgets_text)
+			end
 			Render.Rect(Vec2(h.x, h.y), Vec2(h.x + h.w, h.y + h.h), theme.primary, 5, Enum.DrawFlags.RoundCornersAll, 1.5)
 		end
 	end
@@ -18074,19 +19322,6 @@ function H.ensure_render()
 	if not R.font_b then
 		R.font_b = Render.LoadFont("Inter", Enum.FontCreate.FONTFLAG_ANTIALIAS, Enum.FontWeight.BOLD)
 		R.font_n = Render.LoadFont("Inter", Enum.FontCreate.FONTFLAG_ANTIALIAS, Enum.FontWeight.NORMAL)
-	end
-	if not R.ring_cos then
-		local cos_t = {}
-		local sin_t = {}
-		local segs = 36
-		local step = (math.pi * 2) / segs
-		for i = 1, segs do
-			local ang = (i - 1) * step
-			cos_t[i] = math.cos(ang)
-			sin_t[i] = math.sin(ang)
-		end
-		R.ring_cos = cos_t
-		R.ring_sin = sin_t
 	end
 end
 
@@ -18183,6 +19418,7 @@ function H.reset_match_state()
 	state.stack_minute = nil
 	state.stack_probe = nil
 	state.stack_credit, state.stack_notice, state.tp_contact = nil, nil, nil
+	state.quick_has_aghs = nil
 	if state.roster then ui.force_burst:Update({}, true, false) end
 	state.roster, state.roster_next = nil, nil
 	state.stance, state.stance_last, state.last_swap_at = "unknown", nil, -999
@@ -18541,6 +19777,7 @@ end
 
 function H.upd_open_card(mode)
 	local u = state.upd
+	u._stack_list = nil
 	u.card_gen = (u.card_gen or 0) + 1
 	u.card_open = true
 	u.card_mode = mode or "whatsnew"
@@ -18708,9 +19945,9 @@ function H.upd_install(target_ver, manual)
 	if u.st == "downloading" and clk_now >= (u.busy_since or 0) and (clk_now - (u.busy_since or 0)) <= 125 then
 		return
 	end
-	if u.pending_reload and u.latest then
+	if u.pending_reload and u.installed_ver then
 		local tv_t = H.upd_parse_ver(target_ver)
-		local lv_t = H.upd_parse_ver(u.latest)
+		local lv_t = H.upd_parse_ver(u.installed_ver)
 		if tv_t and lv_t and H.upd_ver_cmp(tv_t, lv_t) <= 0 then
 			u.st = "ready"
 			H.upd_refresh_ui()
@@ -18721,7 +19958,7 @@ function H.upd_install(target_ver, manual)
 	local my_id = u.req_id
 	u.st = "downloading"
 	u.busy_since = clk_now
-	u.latest = target_ver
+	u.dl_ver = target_ver
 	u._dl_hb_at = u.busy_since
 	H.upd_dl_mark(true)
 	H.upd_refresh_ui()
@@ -18737,6 +19974,7 @@ function H.upd_install(target_ver, manual)
 		end
 		H.upd_dl_mark(false)
 		if not ok then
+			u.dl_ver = nil
 			u.st = "err"
 			u.err = tostring(body or "dl")
 			H.upd_refresh_ui()
@@ -18757,6 +19995,7 @@ function H.upd_install(target_ver, manual)
 					or "write_fail"
 				Log.Write("[" .. K.SCRIPT_TITLE .. "] Update write failed (" .. fail_why .. "): " .. tostring(path or "nil"))
 			end
+			u.dl_ver = nil
 			u.st = "nowrite"
 			u.err = "write"
 			H.upd_refresh_ui()
@@ -18765,6 +20004,9 @@ function H.upd_install(target_ver, manual)
 		local _, kept = H.upd_clean_copies(path, body, H.upd_scan_files(true))
 		u.dup_warn = kept > 0 and kept or nil
 		H.upd_kv_set("upd_post_ver", target_ver)
+		u.installed_ver = target_ver
+		u.latest = target_ver
+		u.dl_ver = nil
 		u.st = "ready"
 		u.pending_reload = true
 		local in_game_now = Engine and type(Engine.IsInGame) == "function" and Engine.IsInGame()
@@ -18843,8 +20085,8 @@ function H.upd_check(manual)
 			return
 		end
 		local rv = string.format("v%d.%d.%d", rv_t[1], rv_t[2], rv_t[3])
-		if u.pending_reload and u.latest then
-			local lv_t = H.upd_parse_ver(u.latest)
+		if u.pending_reload and u.installed_ver then
+			local lv_t = H.upd_parse_ver(u.installed_ver)
 			if lv_t and H.upd_ver_cmp(rv_t, lv_t) <= 0 then
 				u.st = "ready"
 				H.upd_refresh_ui()
@@ -18900,6 +20142,7 @@ end
 
 function H.upd_stack_clear()
 	local u = state.upd
+	if u then u._stack_list = nil end
 	if not u or not u._stack_written then
 		return
 	end
@@ -18918,7 +20161,9 @@ function H.upd_stack_clear()
 	u._stack_op_ep = 0
 end
 
-function H.upd_stack_collect(clk)
+function H.upd_stack_collect(clk, force)
+	local u = state.upd
+	if not force and u._stack_list and clk >= u._stack_read_at and clk - u._stack_read_at < 0.25 then return u._stack_list end
 	local out = {}
 	local seen = {}
 	local now_ep = (os and type(os.time) == "function") and os.time() or math.floor(clk)
@@ -18966,6 +20211,7 @@ function H.upd_stack_collect(clk)
 		if a.opened_at ~= b.opened_at then return (a.opened_at or 0) < (b.opened_at or 0) end
 		return tostring(a.id) < tostring(b.id)
 	end)
+	u._stack_list, u._stack_read_at = out, clk
 	return out
 end
 
@@ -18981,7 +20227,12 @@ function H.upd_stack_pos(w, h, scr, clk)
 		if type(g_tbl.__better_upd_cards) ~= "table" then
 			g_tbl.__better_upd_cards = {}
 		end
-		g_tbl.__better_upd_cards[K.DB_KEY] = { id = K.DB_KEY, w = w, h = h, opened_at = op_ep, ts = clk }
+		local own = g_tbl.__better_upd_cards[K.DB_KEY]
+		if type(own) ~= "table" or own.id ~= K.DB_KEY then
+			own = { id = K.DB_KEY }
+			g_tbl.__better_upd_cards[K.DB_KEY] = own
+		end
+		own.w, own.h, own.opened_at, own.ts = w, h, op_ep, clk
 		if state.upd then state.upd._stack_written = true end
 	end
 	local has_db = (type(db) == "userdata" or type(db) == "table")
@@ -19001,7 +20252,8 @@ function H.upd_stack_pos(w, h, scr, clk)
 			db["__better_uc_" .. K.DB_KEY] = string.format("%d|%.2f|%d", h_i, op_ep, now_ep)
 		end
 	end
-	local list = H.upd_stack_collect(clk)
+	local list = H.upd_stack_collect(clk, state.upd._stack_height ~= h)
+	state.upd._stack_height = h
 	if #list == 0 then return math.max(12, math.floor(scr.x - w - 20)), 64 end
 	local col, y_cur = 0, 64
 	for i = 1, #list do
@@ -19023,8 +20275,8 @@ function H.upd_stack_pos(w, h, scr, clk)
 	return math.max(12, math.floor(scr.x - w - 20 - col * (w + 14))), y_cur
 end
 
-function H.upd_is_top_card(clk)
-	local list = H.upd_stack_collect(clk)
+function H.upd_is_top_card(clk, cached)
+	local list = H.upd_stack_collect(clk, not cached)
 	if #list == 0 then return true end
 	return list[#list].id == K.DB_KEY
 end
@@ -19142,10 +20394,24 @@ function H.upd_wrap_lines(font, fsz, text, max_w)
 	return lines
 end
 
-function H.upd_draw_btn(id, bx, by, bw, bh, label, accent_fill, e, ac)
-	local hov = Input.IsCursorInRect(bx, by, bw, bh)
+function H.upd_hide_card()
 	local u = state.upd
+	if R.gesture and R.gesture.owner == "card" then H.cancel_ui_gesture() end
+	u.card_gen = (u.card_gen or 0) + 1
+	u.card_open, u.mouse_down, u.can_hover = false, false, false
+	u.card_rect, u.press, u.sb_rect, u.sb_drag, u.btns = nil, nil, nil, nil, {}
+	H.upd_stack_clear()
+end
+
+function H.upd_draw_btn(id, bx, by, bw, bh, label, accent_fill, e, ac, theme)
+	local u = state.upd
+	local hov = u.can_hover and Input.IsCursorInRect(bx, by, bw, bh)
 	u.btns[#u.btns + 1] = { id = id, x = bx, y = by, w = bw, h = bh }
+	theme = theme or H.panel_theme(false)
+	local fg = theme.active_widgets_text
+	local muted = theme.section_group_text
+	local base_bg = theme.button_background
+	local bdr_base = theme.outline
 	local bg, bdr, txt
 	if accent_fill == "primary" then
 		local boost = hov and 18 or 0
@@ -19153,13 +20419,13 @@ function H.upd_draw_btn(id, bx, by, bw, bh, label, accent_fill, e, ac)
 		bdr = Color(math.min(255, ac.r + 25), math.min(255, ac.g + 25), math.min(255, ac.b + 25), math.floor(235 * e))
 		txt = Color(255, 255, 255, math.floor(255 * e))
 	elseif accent_fill == "soft" then
-		bg = Color(255, 255, 255, math.floor((hov and 26 or 14) * e))
-		bdr = Color(255, 255, 255, math.floor((hov and 48 or 24) * e))
-		txt = Color(230, 234, 242, math.floor(245 * e))
+		bg = H.panel_alpha(base_bg, (hov and 0.98 or 0.80) * e)
+		bdr = H.panel_alpha(hov and ac or bdr_base, (hov and 0.72 or 0.50) * e)
+		txt = H.panel_alpha(fg, (hov and 1.0 or 0.94) * e)
 	else
-		bg = Color(255, 255, 255, math.floor((hov and 16 or 6) * e))
-		bdr = Color(255, 255, 255, math.floor((hov and 30 or 12) * e))
-		txt = Color(175, 182, 196, math.floor((hov and 245 or 200) * e))
+		bg = H.panel_alpha(base_bg, (hov and 0.72 or 0.40) * e)
+		bdr = H.panel_alpha(bdr_base, (hov and 0.55 or 0.30) * e)
+		txt = H.panel_alpha(hov and fg or muted, (hov and 0.96 or 0.85) * e)
 	end
 	Render.FilledRect(Vec2(bx, by), Vec2(bx + bw, by + bh), bg, 6, Enum.DrawFlags.RoundCornersAll)
 	Render.Rect(Vec2(bx, by), Vec2(bx + bw, by + bh), bdr, 6, Enum.DrawFlags.RoundCornersAll, 1)
@@ -19181,12 +20447,7 @@ function H.upd_draw_card()
 	end
 	local in_game = Engine and type(Engine.IsInGame) == "function" and Engine.IsInGame()
 	if in_game and u.card_mode == "done" then
-		u.card_open = false
-		H.upd_stack_clear()
-		u.card_rect = nil
-		u.btns = {}
-		u.sb_rect = nil
-		u.sb_drag = nil
+		H.upd_hide_card()
 		return
 	end
 	H.ensure_render()
@@ -19210,8 +20471,11 @@ function H.upd_draw_card()
 	u.scroll = H.clamp(u.scroll or 0, 0, u.max_scroll)
 
 	local is_dl = (u.st == "downloading")
-	local is_ready = (u.pending_reload == true) or (u.card_mode == "ready")
-	local is_avail = (u.card_mode == "avail") and (not is_ready)
+	local lv_t = u.latest and H.upd_parse_ver(u.latest) or nil
+	local iv_t = u.installed_ver and H.upd_parse_ver(u.installed_ver) or nil
+	local has_newer = u.pending_reload and lv_t and iv_t and H.upd_ver_cmp(lv_t, iv_t) > 0
+	local is_ready = (u.pending_reload == true and not has_newer) or (u.card_mode == "ready" and not has_newer)
+	local is_avail = (u.card_mode == "avail" or has_newer) and (not is_ready) and (not is_dl)
 	local extra_h = (is_dl or is_ready) and 28 or 0
 	local header_h = 46
 	local footer_h = 30
@@ -19222,10 +20486,17 @@ function H.upd_draw_card()
 	local py = math.floor(py_s + (1 - e) * 8)
 	u.card_rect = { x = px, y = py, w = w, h = h }
 	u.btns = {}
+	u.can_hover = Input.IsCursorInRect(px, py, w, h) and not Input.IsInputCaptured()
+		and not (type(Input.IsPopupOpen) == "function" and Input.IsPopupOpen()) and H.upd_is_top_card(clk, true)
+	local theme = H.panel_theme(false)
+	local fg = theme.active_widgets_text
+	local muted = theme.section_group_text
+	local bg_soft = theme.button_background
+	local outline = theme.outline
 
 	Render.FilledRect(Vec2(px - 2, py + 3), Vec2(px + w + 2, py + h + 5), Color(0, 0, 0, math.floor(110 * e)), 12, Enum.DrawFlags.RoundCornersAll)
-	Render.FilledRect(Vec2(px, py), Vec2(px + w, py + h), Color(15, 16, 20, math.floor(244 * e)), 10, Enum.DrawFlags.RoundCornersAll)
-	Render.Rect(Vec2(px, py), Vec2(px + w, py + h), Color(255, 255, 255, math.floor(26 * e)), 10, Enum.DrawFlags.RoundCornersAll, 1)
+	Render.FilledRect(Vec2(px, py), Vec2(px + w, py + h), H.panel_alpha(theme.main_background, e), 10, Enum.DrawFlags.RoundCornersAll)
+	Render.Rect(Vec2(px, py), Vec2(px + w, py + h), H.panel_alpha(outline, e), 10, Enum.DrawFlags.RoundCornersAll, 1)
 
 	local ih = H.img(K.HERO_ICON)
 	local ix = px + pad
@@ -19235,24 +20506,24 @@ function H.upd_draw_card()
 	end
 
 	local tx = ix + 34
-	Render.Text(R.font_b, 14, L("kez_upd_card_title"), Vec2(tx, py + pad - 1), Color(242, 244, 248, math.floor(255 * e)))
+	Render.Text(R.font_b, 14, L("kez_upd_card_title"), Vec2(tx, py + pad - 1), H.panel_alpha(fg, e))
 	local sub_key = "kez_upd_card_sub_cur"
 	if u.card_mode == "done" or is_ready then
 		sub_key = "kez_upd_card_sub_done"
 	elseif is_avail then
 		sub_key = "kez_upd_card_sub_avail"
 	end
-	Render.Text(R.font_n, 12, L(sub_key), Vec2(tx, py + pad + 17), Color(158, 165, 178, math.floor(230 * e)))
+	Render.Text(R.font_n, 12, L(sub_key), Vec2(tx, py + pad + 17), H.panel_alpha(muted, 0.90 * e))
 
 	local pill_text = K.VERSION
-	local pill_col = Color(ac.r, ac.g, ac.b, math.floor(225 * e))
+	local pill_col = Color(ac.r, ac.g, ac.b, math.floor(235 * e))
 	local pill_bg = Color(ac.r, ac.g, ac.b, math.floor(38 * e))
 	if is_avail or is_dl then
-		pill_text = K.VERSION .. " -> " .. tostring(u.latest or K.VERSION)
+		pill_text = K.VERSION .. " -> " .. tostring(u.dl_ver or u.latest or K.VERSION)
 	elseif is_ready or u.card_mode == "done" then
-		pill_text = tostring(u.latest or K.VERSION)
-		pill_col = Color(94, 224, 140, math.floor(245 * e))
-		pill_bg = Color(94, 224, 140, math.floor(36 * e))
+		pill_text = tostring(u.installed_ver or u.latest or K.VERSION)
+		pill_col = Color(48, 178, 102, math.floor(245 * e))
+		pill_bg = Color(48, 178, 102, math.floor(36 * e))
 	end
 	local psz = H.text_size(R.font_b, 11, pill_text)
 	local pw = psz.x + 14
@@ -19264,13 +20535,13 @@ function H.upd_draw_card()
 	Render.FilledRect(Vec2(pbx, pby), Vec2(pbx + pw, pby + ph), pill_bg, 5, Enum.DrawFlags.RoundCornersAll)
 	Render.Text(R.font_b, 11, pill_text, Vec2(pbx + 7, pby + 3), pill_col)
 
-	local xhov = Input.IsCursorInRect(cx, cy, 20, 20)
+	local xhov = u.can_hover and Input.IsCursorInRect(cx, cy, 20, 20)
 	u.btns[#u.btns + 1] = { id = "close", x = cx, y = cy, w = 20, h = 20 }
-	Render.FilledRect(Vec2(cx, cy), Vec2(cx + 20, cy + 20), Color(255, 255, 255, math.floor((xhov and 30 or 12) * e)), 5, Enum.DrawFlags.RoundCornersAll)
-	Render.Text(R.font_b, 11, "X", Vec2(cx + 6, cy + 3), Color(210, 215, 224, math.floor((xhov and 255 or 200) * e)))
+	Render.FilledRect(Vec2(cx, cy), Vec2(cx + 20, cy + 20), H.panel_alpha(bg_soft, (xhov and 0.98 or 0.65) * e), 5, Enum.DrawFlags.RoundCornersAll)
+	Render.Text(R.font_b, 11, "X", Vec2(cx + 6, cy + 3), H.panel_alpha(xhov and fg or muted, e))
 
 	local div_y = py + pad + header_h
-	Render.FilledRect(Vec2(px + pad, div_y), Vec2(px + w - pad, div_y + 1), Color(255, 255, 255, math.floor(16 * e)))
+	Render.FilledRect(Vec2(px + pad, div_y), Vec2(px + w - pad, div_y + 1), H.panel_alpha(outline, 0.45 * e))
 
 	local body_top = div_y + 10
 	local body_bot = body_top + view_h
@@ -19312,11 +20583,11 @@ function H.upd_draw_card()
 	local vis_bot = scroll_px + view_h + 24
 	local col_cur_bg = Color(ac.r, ac.g, ac.b, math.floor(38 * e))
 	local col_cur_fg = Color(ac.r, ac.g, ac.b, math.floor(240 * e))
-	local col_old_bg = Color(255, 255, 255, math.floor(16 * e))
-	local col_old_fg = Color(175, 182, 196, math.floor(225 * e))
-	local col_rule = Color(255, 255, 255, math.floor(14 * e))
+	local col_old_bg = H.panel_alpha(bg_soft, 0.72 * e)
+	local col_old_fg = H.panel_alpha(muted, 0.90 * e)
+	local col_rule = H.panel_alpha(outline, 0.40 * e)
 	local col_dot = Color(ac.r, ac.g, ac.b, math.floor(235 * e))
-	local col_txt = Color(224, 228, 236, math.floor(245 * e))
+	local col_txt = H.panel_alpha(fg, 0.96 * e)
 	Render.PushClip(Vec2(px + pad, body_top), Vec2(px + w - pad, body_bot), false)
 	for s_i = 1, #wrapped_secs do
 		local sec = wrapped_secs[s_i]
@@ -19354,24 +20625,24 @@ function H.upd_draw_card()
 
 	if u.sb_rect then
 		local sb = u.sb_rect
-		local sb_hov = (u.sb_drag ~= nil) or Input.IsCursorInRect(sb.x, sb.y, sb.w, sb.h)
-		Render.FilledRect(Vec2(sb.trk_x, sb.trk_y0), Vec2(sb.trk_x + 6, sb.trk_y0 + sb.trk_h), Color(255, 255, 255, math.floor((sb_hov and 28 or 18) * e)), 3, Enum.DrawFlags.RoundCornersAll)
+		local sb_hov = u.can_hover and ((u.sb_drag ~= nil) or Input.IsCursorInRect(sb.x, sb.y, sb.w, sb.h))
+		Render.FilledRect(Vec2(sb.trk_x, sb.trk_y0), Vec2(sb.trk_x + 6, sb.trk_y0 + sb.trk_h), H.panel_alpha(bg_soft, (sb_hov and 0.90 or 0.60) * e), 3, Enum.DrawFlags.RoundCornersAll)
 		Render.FilledRect(Vec2(sb.trk_x, sb.th_y), Vec2(sb.trk_x + 6, sb.th_y + sb.th_h), Color(ac.r, ac.g, ac.b, math.floor((sb_hov and 245 or 185) * e)), 3, Enum.DrawFlags.RoundCornersAll)
 	end
 
 	local fy_base = body_bot
 	if is_dl then
-		Render.Text(R.font_n, 12, L("kez_upd_card_dl"), Vec2(px + pad, fy_base), Color(180, 186, 198, math.floor(240 * e)))
+		Render.Text(R.font_n, 12, L("kez_upd_card_dl"), Vec2(px + pad, fy_base), H.panel_alpha(muted, 0.94 * e))
 		local bar_y = fy_base + 17
 		local bar_w = w - pad * 2
-		Render.FilledRect(Vec2(px + pad, bar_y), Vec2(px + pad + bar_w, bar_y + 4), Color(255, 255, 255, math.floor(20 * e)), 2, Enum.DrawFlags.RoundCornersAll)
+		Render.FilledRect(Vec2(px + pad, bar_y), Vec2(px + pad + bar_w, bar_y + 4), H.panel_alpha(bg_soft, 0.72 * e), 2, Enum.DrawFlags.RoundCornersAll)
 		local seg_w = math.floor(bar_w * 0.35)
 		local travel = bar_w - seg_w
 		local phase = (clk * 1.4) % 1
 		local sx = px + pad + math.floor(travel * phase)
 		Render.FilledRect(Vec2(sx, bar_y), Vec2(sx + seg_w, bar_y + 4), Color(ac.r, ac.g, ac.b, math.floor(235 * e)), 2, Enum.DrawFlags.RoundCornersAll)
 	elseif is_ready then
-		Render.Text(R.font_n, 12, L("kez_upd_card_ready"), Vec2(px + pad, fy_base + 4), Color(94, 224, 140, math.floor(245 * e)))
+		Render.Text(R.font_n, 12, L("kez_upd_card_ready"), Vec2(px + pad, fy_base + 4), Color(48, 178, 102, math.floor(245 * e)))
 	end
 
 	local fy = py + h - pad - footer_h
@@ -19379,20 +20650,20 @@ function H.upd_draw_card()
 	if is_ready then
 		local bw1 = math.floor((inner_w - 8) * 0.6)
 		local bw2 = inner_w - 8 - bw1
-		H.upd_draw_btn("reload", px + pad, fy, bw1, footer_h, L("kez_upd_btn_reload"), "primary", e, ac)
-		H.upd_draw_btn("later", px + pad + bw1 + 8, fy, bw2, footer_h, L("kez_upd_btn_later"), "soft", e, ac)
+		H.upd_draw_btn("reload", px + pad, fy, bw1, footer_h, L("kez_upd_btn_reload"), "primary", e, ac, theme)
+		H.upd_draw_btn("later", px + pad + bw1 + 8, fy, bw2, footer_h, L("kez_upd_btn_later"), "soft", e, ac, theme)
 	elseif is_dl then
-		H.upd_draw_btn("later", px + pad, fy, inner_w, footer_h, L("kez_upd_btn_later"), "soft", e, ac)
+		H.upd_draw_btn("later", px + pad, fy, inner_w, footer_h, L("kez_upd_btn_later"), "soft", e, ac, theme)
 	elseif is_avail then
 		local gap = 6
 		local bw3 = math.floor((inner_w - gap * 2) * 0.30)
 		local bw2 = math.floor((inner_w - gap * 2) * 0.28)
 		local bw1 = inner_w - gap * 2 - bw2 - bw3
-		H.upd_draw_btn("update", px + pad, fy, bw1, footer_h, L("kez_upd_btn_update"), "primary", e, ac)
-		H.upd_draw_btn("later", px + pad + bw1 + gap, fy, bw2, footer_h, L("kez_upd_btn_later"), "soft", e, ac)
-		H.upd_draw_btn("skip", px + pad + bw1 + gap + bw2 + gap, fy, bw3, footer_h, L("kez_upd_btn_skip"), "ghost", e, ac)
+		H.upd_draw_btn("update", px + pad, fy, bw1, footer_h, L("kez_upd_btn_update"), "primary", e, ac, theme)
+		H.upd_draw_btn("later", px + pad + bw1 + gap, fy, bw2, footer_h, L("kez_upd_btn_later"), "soft", e, ac, theme)
+		H.upd_draw_btn("skip", px + pad + bw1 + gap + bw2 + gap, fy, bw3, footer_h, L("kez_upd_btn_skip"), "ghost", e, ac, theme)
 	else
-		H.upd_draw_btn("ok", px + pad, fy, inner_w, footer_h, L("kez_upd_btn_ok"), "soft", e, ac)
+		H.upd_draw_btn("ok", px + pad, fy, inner_w, footer_h, L("kez_upd_btn_ok"), "soft", e, ac, theme)
 	end
 end
 
@@ -19566,8 +20837,7 @@ do
 	ui.upd_changelog:SetCallback(function()
 		local u = state.upd
 		if u.card_open then
-			u.card_open = false
-			H.upd_stack_clear()
+			H.upd_hide_card()
 			return
 		end
 		local mode = u.pending_reload and "ready" or ((u.st == "avail") and "avail" or "whatsnew")
@@ -19631,7 +20901,7 @@ do
 		local delta = n - w.start
 		if delta > w.total then
 			w.total = delta
-			state.stack_notice = { phase = "done", why = "credit", credit = delta, end_at = now + 2.1 }
+			state.stack_notice = { phase = "done", why = "credit", credit = delta, minute = w.minute, end_at = now + 2.1 }
 			H.trace("stack", "camp", "CHECK", "camps_stacked+" .. tostring(delta), now)
 			if delta >= 3 then state.stack_credit = nil end
 		end
@@ -19764,8 +21034,10 @@ do
 		local len, x, y = 0, ax, ay
 		for i = 1, #path do
 			local p = path[i]
-			if H.is_segment_in_danger_zone(me, x, y, p.x, p.y, now, 48) then return false end
-			len, x, y = len + dist(x, y, p.x, p.y), p.x, p.y
+			if p.x ~= x or p.y ~= y then
+				if H.is_segment_in_danger_zone(me, x, y, p.x, p.y, now, 48) then return false end
+				len, x, y = len + dist(x, y, p.x, p.y), p.x, p.y
+			end
 		end
 		local tail = dist(x, y, bx, by)
 		if tail > 128 or H.is_segment_in_danger_zone(me, x, y, bx, by, now, 48) then return false end
@@ -19832,12 +21104,12 @@ do
 		local start_x, start_y = o.x, o.y
 		local safe, path, paths, checks = o.safe, o.path, 0, 0
 		local function checked_path(ax, ay, bx, by)
-			if paths >= 8 then return false end
+			if paths >= 18 then return false end
 			paths = paths + 1
 			return path(ax, ay, bx, by)
 		end
 		for _, camp in ipairs(candidates) do
-			if paths >= 8 or checks >= 3 then break end
+			if paths >= 18 or checks >= 3 then break end
 			o.x, o.y, o.safe, o.path = camp.x, camp.y, nil, nil
 			camp.units = { { u = camp.id, x = camp.x, y = camp.y, hp = 1, speed = 270 } }
 			local route = H.stack_plan(o)
@@ -19858,7 +21130,7 @@ do
 						local checked = H.stack_plan(o)
 						if checked and checked.first == camp and checked.q == route.q and checked.w == route.w then
 							local d = dist(start_x, start_y, point.x, point.y)
-							if d < 60 or d > 1600 or checked_path(start_x, start_y, point.x, point.y) then return point end
+							if d < 60 or checked_path(start_x, start_y, point.x, point.y) then return point end
 						end
 					end
 				end
@@ -19913,8 +21185,9 @@ do
 		local tc = state.tick_cache
 		local p = tc.stack_preview
 		if p then
-			if p.owner == me and p.team == Entity.GetTeamNum(me) and now >= p.since and now <= p.end_at and not Menu.Opened() and Entity.IsAlive(me)
+			if p.owner == me and p.team == Entity.GetTeamNum(me) and now >= p.since and now <= p.end_at and Entity.IsAlive(me)
 				and MiniMap and type(MiniMap.DrawCircle) == "function" then
+				if Menu.Opened() then return end
 				MiniMap.DrawCircle(p.goal, 80, 225, 193, 245, 650)
 				return p
 			end
@@ -20289,7 +21562,17 @@ do
 			state.stack_probe = nil
 			if state.stack_minute == minute then finish(s, "late", now); return end
 			s.minute = minute
-		elseif s.phase == "exit" and t >= 60 and t <= 61 then finish(s, "missed", now); return
+		elseif s.phase == "checking" or (s.phase == "exit" and t >= 60) then
+			local credit, watch = state.stack_notice, state.stack_credit
+			s.goal, s.plan, s.sec = nil, nil, nil
+			if credit and credit.minute == s.minute and credit.credit then
+				s.phase, s.why, s.end_at = "done", "credit", now
+			elseif watch and watch.owner == me and watch.minute == s.minute and now <= watch.until_at then
+				s.phase = "checking"
+			else
+				finish(s, "missed", now)
+			end
+			return
 		elseif t < 43 or t > 60.25 or (s.sec and t + 0.04 < s.sec) then finish(s, "late", now); return end
 		s.sec = t
 		local x, y = H.unit_xy(me)
@@ -20459,6 +21742,8 @@ function H.run_update()
 		return
 	end
 	if GameRules.IsPaused() then
+		state.tick_cache.manual_echo = nil
+		if state.tick_cache.manual_cast then H.clear_manual_cast() end
 		if state.stack then H.cancel_stack(GameRules.GetGameTime()) end
 		H.suspend_ui()
 		return
@@ -20474,7 +21759,7 @@ function H.run_update()
 		state.last_sim_tick, state.last_sim_now, state.roster_next = nil, nil, nil
 	end
 	state.last_game_time = now
-	if R.gesture then H.poll_ui_gesture(os.clock()) end
+	if R.gesture then H.poll_ui_gesture(os.clock()) elseif R.ui_keys then H.held_ui_keys(true) end
 
 	local srv_tick = (GlobalVars and type(GlobalVars.GetServerTick) == "function") and GlobalVars.GetServerTick() or nil
 	local new_sim_tick
@@ -20497,6 +21782,7 @@ function H.run_update()
 	local captured = Input.IsInputCaptured() or menu_open or (type(Input.IsPopupOpen) == "function" and Input.IsPopupOpen())
 	local vis_busy = R.vis_press ~= nil
 	local can_act = (not captured) and (not vis_busy)
+	if not can_act then state.tick_cache.manual_echo = nil end
 	local phys_combo_down = H.combat_bind_down(ui.combo_key)
 	local phys_escape_down = H.combat_bind_down(ui.escape_key)
 	local phys_stack_down = H.combat_bind_down(ui.stack_key)
@@ -20514,7 +21800,7 @@ function H.run_update()
 	end
 	local stack_pressed = phys_stack_down and not state.stack_consumed
 	state.stack_consumed = phys_stack_down or not can_act
-	if not can_act or phys_combo_down or phys_escape_down or not cfg.draw_enable then state.tick_cache.stack_preview = nil end
+	if (not can_act and not menu_open) or phys_combo_down or phys_escape_down or not cfg.draw_enable then state.tick_cache.stack_preview = nil end
 	if not phys_stack_down or not can_act or phys_escape_down or phys_combo_down then
 		local last = state.stack
 		if last and last.phase == "done" and last.why ~= "preview" and last.why ~= "cancel"
@@ -20537,6 +21823,7 @@ function H.run_update()
 	end
 	if escape_pressed and can_act then
 		state.invis_guard_escape_repress = true
+		if state.tick_cache.manual_echo and state.tick_cache.manual_echo.dx then state.tick_cache.manual_echo = nil end
 	end
 	if not phys_combo_down and state.was_in_combo then
 		H.end_sequence()
@@ -20611,7 +21898,12 @@ function H.run_update()
 		if p.manual_done ~= nil then state.tick_cache.manual_manta = nil end
 	end
 	H.update_weapon_state(me, now)
-	if state.tick_cache.defense_profile ~= cfg.defense_profile then
+	if cfg.draw_enable and cfg.quick_panel and (cfg.combo_slot_active or 0) > 0 then
+		state.quick_has_aghs = NPC.HasScepter(me) == true
+	else
+		state.quick_has_aghs = nil
+	end
+	if cfg.debug_trace and state.tick_cache.defense_profile ~= cfg.defense_profile then
 		state.tick_cache.defense_profile = cfg.defense_profile
 		H.defense_log(now,"READY","settings",cfg.defense_profile)
 	end
@@ -20620,12 +21912,21 @@ function H.run_update()
 	if state.stack_notice and (stack_pressed or mode == "ESCAPE" or mode == "COMBO" or now > state.stack_notice.end_at) then state.stack_notice = nil end
 	if state.builder_open and cfg.draw_enable then H.update_pair_hint(me, now) else R.pair_hint = nil end
 	if H.is_self_channeling_or_tp(me) then
+		state.tick_cache.manual_echo = nil
+		if state.tick_cache.manual_cast then H.clear_manual_cast() end
 		H.cancel_stack(now)
-		H.set_hud_reason("Channeling / TP", "wait")
 		return
 	end
 
+	local me_echo = state.tick_cache.manual_echo
+	if me_echo and not me_echo.dx and H.tick_manual_echo(me, now) then return end
+	local manual_cast, casting
+	if state.tick_cache.manual_cast then
+		manual_cast, casting = H.tick_manual_cast(me, now)
+		if casting then return end
+	end
 	if mode == "ESCAPE" then
+		state.tick_cache.manual_echo = nil
 		local prior = state.orders.serial
 		H.tick_tree_escape(me, now)
 		if prior == state.orders.serial and cfg.auto_save and cfg.escape_fallback
@@ -20643,10 +21944,13 @@ function H.run_update()
 
 	local before = state.orders.serial
 	if H.tick_auto_dodge(me, now) or H.tick_auto_parry(me, mode == "COMBO", now) or H.tick_auto_save(me, now) then
+		state.tick_cache.manual_echo = nil
 		if mode == "STACK" then H.cancel_stack(now) end
 		if mode == "COMBO" then H.capture_defense_step(me, now, before) end
 		return
 	end
+	if state.tick_cache.manual_echo and H.tick_manual_echo(me, now) then return end
+	if manual_cast then return end
 	if mode == "STACK" and (stack_pressed or (state.stack and state.stack.phase ~= "done")) then
 		H.stack_tick(me, now)
 		if state.tick_cache.walk then H.stop_unsafe_walk(me, now) end
@@ -20664,7 +21968,6 @@ function H.run_update()
 	end
 	if new_sim_tick and not H.is_umbrella_lh_busy() then
 		H.try_distiller_ally_heal(me, now)
-		H.set_hud_reason(L("kez_hud_ready"), "idle")
 	end
 end
 
@@ -20753,18 +22056,27 @@ end
 
 function script.OnParticleUpdateEntity(data)
 	local w=state.return_watch
-	local p=w and w.wait_attachment
-	if not p or not data or data.index~=p.id then return end
-	local now=GameRules.GetGameTime()
-	if now>=p.at and now-p.at<0.16 and (data.entity==w.me or (data.entIdx and data.entIdx>0 and data.entIdx==Entity.GetIndex(w.me))) then
-		w.wait_attachment=nil
-		H.return_event({entity=w.me,attached_at=p.at,name="disruptor_glimpse_targetstart"},true)
+	local pending = w and w.wait_attachment
+	local at = pending and data and pending[data.index]
+	if not at then return end
+	local now = GameRules.GetGameTime()
+	if now < at or now-at >= 0.16 then
+		pending[data.index] = nil
+		return
+	end
+	local is_me = data.entity == w.me or (data.entIdx and data.entIdx>0 and data.entIdx==Entity.GetIndex(w.me))
+	if is_me then
+		pending[data.index] = nil
+		H.return_event({entity=w.me,attached_at=at,name="disruptor_glimpse_targetstart"},true)
+	elseif (data.controlPoint == nil or data.controlPoint == 0)
+		and (data.entity ~= nil or (data.entIdx and data.entIdx > 0)) then
+		pending[data.index] = nil
 	end
 end
 
 function script.OnParticleDestroy(data)
 	local w=state.return_watch
-	if w and w.wait_attachment and data and data.index==w.wait_attachment.id then w.wait_attachment=nil end
+	if w and w.wait_attachment and data and data.index then w.wait_attachment[data.index] = nil end
 	H.on_dodge_particle_destroy(data)
 end
 
@@ -20778,6 +22090,7 @@ end
 
 function script.OnModifierCreate(unit, mod)
 	if not state.is_hero_active or not mod or not unit or not Entity.IsEntity(unit) then return end
+	H.invalidate_unit_snapshot(unit)
 	local me = Heroes and type(Heroes.GetLocal) == "function" and Heroes.GetLocal() or nil
 	if not me then return end
 	local mn = Modifier.GetName(mod) or ""
@@ -20789,35 +22102,52 @@ function script.OnModifierCreate(unit, mod)
 		state.tick_cache.danger_at = nil
 	elseif unit == me then
 		H.return_modifier(me, mod, mn, false)
-		if mn == "modifier_invoker_tornado" and cfg.auto_dodge then
+		if mn == "modifier_invoker_tornado" and cfg.auto_dodge and cfg.debug_trace then
 			state.tick_cache.lift_at = now
 			H.defense_log(now,"CHECK","invoker_tornado","lift_start")
 		end
-		if mn == "modifier_kez_echo_slash_echo_damage" then
-			state.echo_last_pulse_at = now
+		if mn == "modifier_kez_echo_slash_echo_damage" and Modifier.GetCaster(mod) == me then
+			local line = state.tick_cache.echo_line
+			if line and line.owner == me then line.pulse = now end
 		elseif mn == "modifier_kez_shodo_sai_parry" then
 			state.parry_started_at = now
 		end
 	elseif Entity.IsHero(unit) and Entity.GetTeamNum(unit) ~= Entity.GetTeamNum(me) then
-		if mn == "modifier_kez_shodo_sai_mark" and Modifier.GetCaster(mod) == me then
+		if mn == "modifier_kez_echo_slash_slow" and Modifier.GetCaster(mod) == me then
+			local line = state.tick_cache.echo_line
+			if line and line.owner == me and line.enemy == unit and now >= line.sent then
+				if not line.hit or now-line.hit > 0.18 then
+					local expected = line.hit and line.hit+line.gap or line.launch
+					if math.abs(now-expected) > 0.21 or line.n+1 >= line.count then
+						state.tick_cache.echo_line = nil
+					else
+						line.n,line.hit = line.n+1,now
+						line.tx,line.ty = H.unit_xy(unit)
+					end
+				end
+			end
+		elseif mn == "modifier_kez_shodo_sai_mark" and Modifier.GetCaster(mod) == me then
 			H.on_parry_mark(me, unit, now)
 		end
 	end
 end
 
 function script.OnModifierUpdate(unit, mod)
-	if unit and unit == state.life_hero and mod and state.return_watch then
+	if not state.is_hero_active or not unit then return end
+	H.invalidate_unit_snapshot(unit)
+	if unit == state.life_hero and mod and state.return_watch then
 		H.return_modifier(unit, mod, Modifier.GetName(mod), false)
 	end
 end
 
 function script.OnModifierDestroy(unit, mod)
+	H.invalidate_unit_snapshot(unit)
 	if unit and unit ~= state.life_hero and mod and state.dodge_casts and next(state.dodge_casts) then
 		H.forget_ground(unit,mod)
 	end
 	if unit and unit == state.life_hero and mod and (state.return_watch or state.tick_cache.lift_at) then
 		local name=Modifier.GetName(mod)
-		if name=="modifier_invoker_tornado" and state.tick_cache.lift_at then
+		if name=="modifier_invoker_tornado" and cfg.debug_trace and state.tick_cache.lift_at then
 			local now=GameRules.GetGameTime()
 			H.defense_log(now,"CHECK","invoker_tornado",string.format("lift_end_%.3fs",now-state.tick_cache.lift_at))
 			state.tick_cache.lift_at=nil
@@ -20852,7 +22182,9 @@ function script.OnScriptsLoaded()
 	H.sync_cfg()
 	H.load_builder_slots()
 	H.cfg_load_store()
-	H.write_log("[KezPro][DEF] build=15 LOADED enabled="..(cfg.enable and "1" or "0"))
+	if cfg.debug_trace then
+		H.write_log("[KezPro][DEF] build="..K.TRACE_BUILD.." LOADED enabled="..(cfg.enable and "1" or "0"))
+	end
 end
 
 return script
