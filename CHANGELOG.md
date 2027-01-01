@@ -2,6 +2,20 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-kez/releases/latest/download/kez_pro.lua)
 
+## v1.1.2
+
+### Русский
+- Умное позиционирование во время Raptor Dance: в настройках ульты катаны добавлен параметр Движение под R с 4 режимами (Адаптивный по умолчанию, Фокус цели, Максимум AoE и Выкл.).
+- Выбор позиции перед R и между ударами: при удержании комбо Кез может сделать короткий выгодный шаг перед ультой (не задерживая срочный отхил, а в Адаптивном и Фокусе - и добивание), стоит во время подготовки и смещается между ударами с учётом движения врагов, окончания контроля и отхила.
+- Безопасность маршрута и приоритет управления: при смещении учитываются опасные зоны, Blade Mail, Spiked Carapace, Rupture и Dream Coil. Любой ручной приказ, отпускание клавиши или побег сразу возвращают контроль, а ручная R, доджер и автосейв движение не запускают.
+- Сохранение цели и совместимость: после серии ударов Кез продолжает комбо по исходной цели (в Авто и в пользовательских слотах). Старые конфиги, настройки и все ваши бинды сохраняются без изменений.
+
+### English
+- Smart positioning during Raptor Dance: added Movement during R in Raptor Settings with 4 modes (Adaptive by default, Focus target, Maximize AoE and Off).
+- Positioning before R and between strikes: while holding combo, Kez can take a short step before casting (without delaying urgent healing, or kills in Adaptive and Focus modes), holds still during windup, and repositions between strikes based on enemy movement, expiring disables and healing.
+- Path safety and manual priority: repositioning checks danger zones, Blade Mail, Spiked Carapace, Rupture and Dream Coil. Any manual order, key release or escape immediately hands control back, and manual R, Auto-Dodge or Auto-Save never start movement.
+- Target continuity and compatibility: after the strikes finish, Kez resumes the original target in both Auto and custom slots. Existing configs, settings and all your keybinds remain intact.
+
 ## v1.1.1
 
 ### Русский

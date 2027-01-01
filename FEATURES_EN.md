@@ -1,8 +1,8 @@
-# Kez Pro 1.1.1 · Player guide
+# Kez Pro 1.1.2 · Player guide
 
 [Русский](FEATURES.md) · English
 
-This guide covers **v1.1.1**. Reload Lua in Umbrella after replacing the script.
+This guide covers **v1.1.2**. Reload Lua in Umbrella after replacing the script.
 
 **Upgrading from 1.1.0** removes the triple-stack bind and the experimental head-on Tornado hook. Hook Spirit Breaker and Side hook vs Tornado have independent switches. Neither inherits the old Invoker setting.
 
@@ -84,6 +84,21 @@ Katana offers a line attack, a gap closer and a way to cash in accumulated bleed
 - **Blink behind -> Katana E** with Shard swaps to Katana before blinking when possible, falls back to normal Blink within E range if the rear spot is blocked, and avoids deadlocking in strict mode if the enemy turns around.
 - **Silence before an escape**. During Falcon Rush without Scepter, swapping to Katana may cost Kez a chance to silence. If a learned escape is about to come off cooldown and Talon Toss can land first, Kez can use Sai W before swapping. Custom slots and explicit opening preferences still apply.
 
+## Movement during Raptor Dance
+
+Open **Combo Settings -> Kez Abilities -> Raptor Dance -> gear -> Movement during R**. This option controls positioning. The main Raptor Dance menu still decides when to cast.
+
+| Mode | Positioning |
+| --- | --- |
+| Adaptive (default) | Keeps valuable hits on the combo target and looks for additional heroes within reach. At low HP, expected healing matters more. |
+| Focus target | Follows the selected enemy if moving can secure another strike. Ignores opportunities to hit other enemies. |
+| Maximize AoE | Favors more useful hits across the group. May sacrifice hits on the main target. |
+| Off | Leaves movement during R to you. |
+
+Hold the combo key in Auto or a custom slot. Kez may take a short step before casting if that improves coverage. Urgent healing takes priority. Kez stands still through the windup. As the strikes land, he evaluates enemy movement, expiring disables, radius and remaining hits. When moving offers no advantage, staying in place is intentional.
+
+After the strikes, Kez resumes the original target if it is alive, visible and within reach. Normal targeting rules apply if it is lost. Releasing the key, issuing a manual order or switching to escape ends the assist. Manual R, automatic dodges and automatic saves never start this movement.
+
 ## Manual control and defense
 
 **Combo Settings -> Kez Abilities -> Manual Katana Q to cursor** is on for fresh installs. Turning handles movement and walls (short steps down to 48/28/18), ignores stale post-Blink/W casts, and never blocks dodge, parry or saves even when the option is disabled. Stop or another order cancels the turn.
@@ -137,3 +152,5 @@ For a late W on Spirit Breaker, `STOP ... own_W_not_started` means Kez tried onc
 During a combo, `BEGIN silence` records the source, slot, step, orbwalk setting, whether a full dispel is possible and whether items are muted. `ORDER silence` marks an item attempt. `silence_unconfirmed` means the script stopped waiting for an unconfirmed cast of its own. `END silence` marks when the script observed the silence ending.
 
 The `CHECK kez_raptor_dance` entry for manual casts reports observed order intervals, cast phase, protection, cooldown, mana change and debuffs before and after the cast. An interval of -1 means that the corresponding order was not observed. Mana change includes regeneration and other costs.
+
+For ultimate movement, look for `R_move`. `STEP` marks a short approach, `START` the strike phase, `MOVE` a change of position, `RETRY` one retry if Kez stays still and `END` the end of the sequence. `hits`, `gain` and `primary` are predictions. Verify actual hits in the game.

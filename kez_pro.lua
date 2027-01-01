@@ -544,6 +544,12 @@ local localization = qLocalization.new({
 		kez_raptor_mode = "Raptor Dance",
 		kez_raptor_mode_tip = "Check where enemies will be at each strike, including when control expires.\nCompares a full Dance and follow-up with attacks, enemy saves and useful healing.",
 		kez_gear_raptor = "Raptor Settings",
+		kez_dance_move = "Movement during R",
+		kez_dm_adaptive = "Adaptive",
+		kez_dm_focus = "Focus target",
+		kez_dm_area = "Maximize AoE",
+		kez_dm_off = "Off",
+		kez_dance_move_tip = "Hold combo. Kez can take a short step before R and reposition between strikes.\nAdaptive balances the target, nearby enemies and healing. Focus follows the target.\nAoE favors more hero hits. Off leaves all R movement to you.\nManual orders end assistance. Saves and manual casts never start it.",
 		kez_rm_smart = "Smart",
 		kez_rm_always = "Always in Combo",
 		kez_rm_aoe_heal = "Only AoE or Heal",
@@ -1116,6 +1122,12 @@ local localization = qLocalization.new({
 		kez_raptor_mode = "Raptor Dance",
 		kez_raptor_mode_tip = "Оценивает, где будет враг к каждому удару и когда закончится контроль.\nСравнивает серию и добивание с обычными ударами. Учитывает сейвы, отхил и число бойцов.",
 		kez_gear_raptor = "Настройки Raptor Dance",
+		kez_dance_move = "Движение под R",
+		kez_dm_adaptive = "Адаптивный",
+		kez_dm_focus = "Фокус цели",
+		kez_dm_area = "Максимум AoE",
+		kez_dm_off = "Выкл.",
+		kez_dance_move_tip = "В комбо Кез может сделать короткий шаг перед R и смещаться между ударами.\nАдаптивный учитывает цель, других врагов и отхил. Фокус держит цель в радиусе.\nМаксимум AoE старается задеть больше героев. Выкл. оставляет движение тебе.\nРучной приказ прерывает помощь. При ручной R и автосейве Кез сам не идёт.",
 		kez_rm_smart = "Умный",
 		kez_rm_always = "Всегда в комбо",
 		kez_rm_aoe_heal = "Только AoE или хил",
@@ -1494,29 +1506,40 @@ local K = {
 	DB_KEY = "kez_pro",
 	CFG_PREFIX = "KEZCFG1",
 	ORDER_TAG = "kez_pro",
-	TRACE_BUILD = 27,
+	TRACE_BUILD = 28,
 	ASSASSINATE_WINDOW = 1.65,
 	FINGERPRINT_KEY = "kez_group_main",
-	VERSION = "v1.1.1",
+	VERSION = "v1.1.2",
 	CHANGELOG = {
 		ru = {
-			"Комбо под сайленсом и конструктор: исправлены зависания и потеря готовых шагов под сайленсом в строгом режиме и Пропуске КД, добавлены безопасный орбволк и проверка окна подхода к ТП, повтор сорванных кастов и защита от повторного расхода диспел-предметов.",
-			"Защита по пику и Доджер Umbrella: в основных настройках появились иконки заклинаний, парирования на E и атак врагов (с учётом Рубика и Морфлинга), блок управления штатным Dodger и разделение W и R без двойных кастов.",
-			"Новые реакции против героев: добавлено парирование ударов Тини, Тайда, Марса, МК и Даунбрейкер, тайминги против Бары (крюк в героя или дерево), Грима, Течиса, Шейкера, Вайпера, Хускара и Гиро, возврат крюком к дереву от свапа Венги и 10 новых снарядов.",
-			"Снайпер, Торнадо, Глимпс и кинжал PA: ульт Снайпера больше не тратит E и Raven's Veil впустую (при риске смерти и без предметов спасает Raptor Dance); против Торнадо убран неработающий прыжок в лоб и добавлен крюк в кастера сбоку; улучшены Глимпс и парирование кинжала с разворотом и сменой стойки.",
-			"Боёвка и добивание: в казни Katana (E) учтён крит по метке Shodo Sai и безопасный хил с Шардом, добавлен Talon Toss перед сменой стойки против врага с откатывающимся блинком, улучшены проверки Linken's Sphere, Halberd, Gleipnir, Blood Grenade и меток инвентаря.",
-			"Удалён тройной стак лагерей (его бинд и подсказки убраны); сохранённые профили, остальные настройки и ваши бинды комбо и побега остаются без изменений.",
+			"Умное позиционирование во время Raptor Dance: в настройках ульты катаны добавлен параметр Движение под R с 4 режимами (Адаптивный по умолчанию, Фокус цели, Максимум AoE и Выкл.).",
+			"Выбор позиции перед R и между ударами: при удержании комбо Кез может сделать короткий выгодный шаг перед ультой (не задерживая срочный отхил, а в Адаптивном и Фокусе - и добивание), стоит во время подготовки и смещается между ударами с учётом движения врагов, окончания контроля и отхила.",
+			"Безопасность маршрута и приоритет управления: при смещении учитываются опасные зоны, Blade Mail, Spiked Carapace, Rupture и Dream Coil. Любой ручной приказ, отпускание клавиши или побег сразу возвращают контроль, а ручная R, доджер и автосейв движение не запускают.",
+			"Сохранение цели и совместимость: после серии ударов Кез продолжает комбо по исходной цели (в Авто и в пользовательских слотах). Старые конфиги, настройки и все ваши бинды сохраняются без изменений.",
 		},
 		en = {
-			"Silence and Combo Builder fixes: stopped strict and Skip-CD slots from stalling or dropping ready steps during silence, added safe orbwalk and TP approach checks, interrupted cast retries, and a shared lockout against double-spending dispel items.",
-			"Draft Defenses and Umbrella Dodger: added per-match icons in Main Settings for spell dodges, Sai E parries and hero attacks (with Rubick and Morphling support), a built-in Dodger control block, and W/R separation to prevent double casts.",
-			"New hero and spell counters: added attack parries for Tiny, Tidehunter, Mars, Monkey King and Dawnbreaker, timed defenses for Spirit Breaker (hook hero or tree), Grimstroke, Techies, Earthshaker, Viper, Huskar and Gyrocopter, Vengeful Spirit swap tree-pull, and 10 new spell projectiles.",
-			"Sniper, Tornado, Glimpse and PA Dagger: stopped wasting E parry or Raven's Veil on Sniper Assassinate (uses Raptor Dance only when lethal with no cheaper escape), replaced head-on Tornado hook with Side hook vs Tornado and improved Q/Glimpse/Dagger timing.",
-			"Combat and executes: Katana (E) counts guaranteed Shodo Sai mark crits and Shard solo heals, Falcon Rush casts Talon Toss before swapping against an incoming escape blink, plus cleaner Linken's, Halberd, Gleipnir, Blood Grenade and inventory badge handling.",
-			"Removed the Triple Stack feature (its bind and camp hints are gone); your other settings, custom profiles, and Combo / Tree Escape keybinds are preserved.",
+			"Smart positioning during Raptor Dance: added Movement during R in Raptor Settings with 4 modes (Adaptive by default, Focus target, Maximize AoE and Off).",
+			"Positioning before R and between strikes: while holding combo, Kez can take a short step before casting (without delaying urgent healing, or kills in Adaptive and Focus modes), holds still during windup, and repositions between strikes based on enemy movement, expiring disables and healing.",
+			"Path safety and manual priority: repositioning checks danger zones, Blade Mail, Spiked Carapace, Rupture and Dream Coil. Any manual order, key release or escape immediately hands control back, and manual R, Auto-Dodge or Auto-Save never start movement.",
+			"Target continuity and compatibility: after the strikes finish, Kez resumes the original target in both Auto and custom slots. Existing configs, settings and all your keybinds remain intact.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.2",
+			ru = {
+				"Умное позиционирование во время Raptor Dance: в настройках ульты катаны добавлен параметр Движение под R с 4 режимами (Адаптивный по умолчанию, Фокус цели, Максимум AoE и Выкл.).",
+				"Выбор позиции перед R и между ударами: при удержании комбо Кез может сделать короткий выгодный шаг перед ультой (не задерживая срочный отхил, а в Адаптивном и Фокусе - и добивание), стоит во время подготовки и смещается между ударами с учётом движения врагов, окончания контроля и отхила.",
+				"Безопасность маршрута и приоритет управления: при смещении учитываются опасные зоны, Blade Mail, Spiked Carapace, Rupture и Dream Coil. Любой ручной приказ, отпускание клавиши или побег сразу возвращают контроль, а ручная R, доджер и автосейв движение не запускают.",
+				"Сохранение цели и совместимость: после серии ударов Кез продолжает комбо по исходной цели (в Авто и в пользовательских слотах). Старые конфиги, настройки и все ваши бинды сохраняются без изменений.",
+			},
+			en = {
+				"Smart positioning during Raptor Dance: added Movement during R in Raptor Settings with 4 modes (Adaptive by default, Focus target, Maximize AoE and Off).",
+				"Positioning before R and between strikes: while holding combo, Kez can take a short step before casting (without delaying urgent healing, or kills in Adaptive and Focus modes), holds still during windup, and repositions between strikes based on enemy movement, expiring disables and healing.",
+				"Path safety and manual priority: repositioning checks danger zones, Blade Mail, Spiked Carapace, Rupture and Dream Coil. Any manual order, key release or escape immediately hands control back, and manual R, Auto-Dodge or Auto-Save never start movement.",
+				"Target continuity and compatibility: after the strikes finish, Kez resumes the original target in both Auto and custom slots. Existing configs, settings and all your keybinds remain intact.",
+			},
+		},
 		{
 			ver = "v1.1.1",
 			ru = {
@@ -2704,6 +2727,9 @@ do
 	ui.raptor_mode:Image(K.ICONS.kez_raptor_dance)
 	ui.raptor_mode:ToolTip("kez_raptor_mode_tip")
 	local g_rap = ui.raptor_mode:Gear("kez_gear_raptor", "\u{f0c9}")
+	ui.dance_move = g_rap:Combo("kez_dance_move", { "kez_dm_adaptive", "kez_dm_focus", "kez_dm_area", "kez_dm_off" }, 0)
+	ui.dance_move:Image(K.ICONS.kez_raptor_dance)
+	ui.dance_move:ToolTip("kez_dance_move_tip")
 	ui.raptor_min_enemies = g_rap:Slider("kez_raptor_min_enemies", 1, 5, 2, "%d")
 	ui.raptor_min_enemies:Image(K.ICONS.kez_raptor_dance)
 	ui.raptor_min_enemies:ToolTip("kez_raptor_min_enemies_tip")
@@ -3139,6 +3165,7 @@ function H.sync_cfg()
 	cfg.katana_min_stacks = ui.katana_min_stacks:Get()
 	cfg.katana_shard_heal_hp = ui.katana_shard_heal_hp:Get()
 	cfg.raptor_mode = ui.raptor_mode:Get()
+	cfg.dance_move = ui.dance_move:Get()
 	cfg.raptor_min_enemies = ui.raptor_min_enemies:Get()
 	cfg.raptor_heal_hp = ui.raptor_heal_hp:Get()
 	cfg.ravens_veil_mode = ui.ravens_veil_mode:Get()
@@ -3311,6 +3338,7 @@ function H.refresh_disabled()
 	ui.katana_min_stacks:Disabled(not on)
 	ui.katana_shard_heal_hp:Disabled(not on)
 	ui.raptor_mode:Disabled(not on)
+	ui.dance_move:Disabled(not on)
 	ui.raptor_min_enemies:Disabled(not on)
 	ui.raptor_heal_hp:Disabled(not on)
 	ui.ravens_veil_mode:Disabled(not on)
@@ -3444,7 +3472,7 @@ do
 		ui.team_greaves, ui.team_bearing, ui.team_shivas, ui.distiller_ally, ui.distiller_ally_hp,
 		ui.linken_enable, ui.linken_talon_pop, ui.reflect_safe, ui.manual_echo_cursor, ui.aghs_cycle, ui.first_stance, ui.spend, ui.falcon_katana_swap,
 		ui.katana_execute, ui.katana_min_stacks, ui.katana_shard_heal_hp, ui.raptor_mode,
-		ui.raptor_min_enemies, ui.raptor_heal_hp, ui.ravens_veil_mode, ui.ravens_veil_min_enemies,
+		ui.raptor_min_enemies, ui.raptor_heal_hp, ui.dance_move, ui.ravens_veil_mode, ui.ravens_veil_min_enemies,
 		ui.claw_save_for_chase, ui.escape_fallback, ui.escape_boost, ui.escape_rush, ui.auto_dodge, ui.dodge_special, ui.dodge_return, ui.dodge_return_tree, ui.dodge_tornado, ui.dodge_use_raptor, ui.dodge_use_veil,
 		ui.dodge_echo, ui.dodge_use_claw_tree, ui.dodge_claw_hero, ui.dodge_tornado_side, ui.dodge_use_items, ui.auto_parry, ui.parry_mode, ui.parry_cancel,
 		ui.parry_swap_mode, ui.parry_min_dmg_pct, ui.parry_melee, ui.parry_ranged, ui.auto_save, ui.save_hp_pct,
@@ -4509,7 +4537,7 @@ function H.inspect_self(me, now)
 			info.in_fountain = true
 		end
 	end
-	if tc and (info.silenced or tc.silence) then H.observe_silence(me, info, now) end
+	if tc and not info.raptor_active and (info.silenced or tc.silence) then H.observe_silence(me, info, now) end
 	if tc then
 		tc.self_at = now
 		tc.self_serial = ser
@@ -4526,6 +4554,7 @@ function H.hit_step_done(now)
 end
 
 function H.clear_step()
+	state.custom_dance_at = nil
 	state.custom_step_sent = false
 	state.custom_step_interrupted, state.custom_step_rejected = nil, nil
 	state.silence_step = nil
@@ -4542,6 +4571,7 @@ function H.clear_step()
 end
 
 function H.reset_sequence(retarget)
+	H.drop_dance()
 	H.clear_step()
 	state.step_blink_rear_at = nil
 	state.step_blink_rear_target = nil
@@ -4652,6 +4682,10 @@ function H.acquire_target(me, now)
 
 	local my_team = Entity.GetTeamNum(me)
 	local mode = cfg.target_mode or 0
+	if state.tick_cache.dance_pin then
+		local kept=H.dance_focus(me,now)
+		if kept then return kept end
+	end
 	local cur = state.target
 	local cur_valid = cur ~= nil and H.is_valid_enemy_hero(cur, my_team, true)
 	if cur_valid then
@@ -5555,6 +5589,289 @@ do
 		return type(tp) ~= "table" or tp.override_selection_entity == nil or tp.override_selection_entity == me
 	end
 
+	local function valid_focus(p)
+		local u=p.target
+		return u and H.is_valid_enemy_hero(u,Entity.GetTeamNum(p.owner),false)
+			and (not p.id or Entity.GetIndex(u)==p.id)
+	end
+
+	local function permitted(me,now)
+		local tc=state.tick_cache
+		return state.active_mode=="COMBO" and cfg.dance_move~=3 and not tc.manual_cast and not tc.manual_echo
+			and now>=(state.manual_pause_until or 0) and now>=(state.dodge_move_until or 0)
+			and now>=(state.claw_flight_until or 0) and not H.manual_shift_held()
+			and owns_input(me) and not H.foreign_busy(me,now) and not H.hook_busy(me,now)
+	end
+
+	local function can_walk(me,own)
+		return not (own.stunned or own.hexed or own.rooted or own.coiled or own.ruptured or own.parrying
+			or H.save_order_blocked(me) or H.is_self_channeling_or_tp(me))
+	end
+
+	local function remember(me,enemy,now,pre)
+		return {owner=me, target=enemy, id=type(Entity.GetIndex)=="function" and Entity.GetIndex(enemy) or nil,
+			pre=pre, press=state.press_seq, at=now, serial=state.orders.serial, ab=state.ab.raptor,
+			mode=cfg.dance_move or 0}
+	end
+
+	function H.drop_dance()
+		local tc=state.tick_cache
+		tc.dance,tc.dance_pin=nil,nil
+	end
+
+	local function pin_target(p,now)
+		if p.target==state.target and valid_focus(p) then
+			local duration=0.30
+			if not p.pre then
+				local x,y=H.unit_xy(p.owner)
+				local tx,ty=H.unit_xy(p.target)
+				local distance=x and tx and H.dist2d_xy(x,y,tx,ty) or 0
+				local reach=(NPC.GetAttackRange(p.owner) or 150)+(NPC.GetAttackRangeBonus(p.owner) or 0)
+				duration=H.clamp((distance-reach)/math.max(1,NPC.GetMoveSpeed(p.owner) or 0)+0.40,0.65,1.35)
+			end
+			p.until_at=now+duration
+			state.tick_cache.dance_pin=p
+		end
+	end
+
+	function H.dance_focus(me,now)
+		local tc,ord=state.tick_cache,state.orders
+		local p=tc.dance_pin
+		if p and p.owner==me and state.active_mode=="COMBO" and cfg.dance_move~=3 and p.press==state.press_seq
+			and now>=p.at and now<=p.until_at and p.target==state.target and valid_focus(p)
+			and (p.serial==ord.serial or ord.last_target~=p.target or
+				(ord.last_action=="attack" and (now<(state.pending_atk_until or 0) or now<(state.attack_swing_until or 0))))
+			and owns_input(me) then
+			local x,y=H.unit_xy(me)
+			local tx,ty=H.unit_xy(p.target)
+			if x and tx and H.dist2d_xy(x,y,tx,ty)<=1850 then return p.target end
+		end
+		tc.dance_pin=nil
+	end
+
+	local function tell(p,now,what,plan)
+		if not cfg.debug_trace then return end
+		local s=string.format("mode=%d target=%d press=%d",p.mode,p.id or -1,p.press or 0)
+		if plan then
+			s=s..string.format(" hits=%d gain=%d primary=%d step=%.0f",plan.hits,plan.hits-plan.base,plan.main,plan.len)
+		end
+		H.defense_log(now,what,"R_move",s)
+	end
+
+	function H.prepare_dance(me,enemy,info,own,val,now,slot)
+		local tc=state.tick_cache
+		if cfg.dance_move==3 or not val.can_shift or state.active_mode~="COMBO" or state.target~=enemy or state.stance~="katana"
+			or state.expected_stance or tc.dance or now<(tc.dance_cool or 0)
+			or own.hp_pct<=(cfg.raptor_heal_hp or 45) or own.silenced or own.invis or own.raptor_active
+			or info.is_channeling or info.borrowed or info.blade_mail or info.invuln or info.untargetable or info.out_of_game
+			or val.bm_danger or val.main_secured or (not slot and val.tgt_can_finish_attack)
+			or (own.aghs_win and (own.aghs_win_rem or 0)<H.raptor_cast_time()+0.40)
+			or now<(state.attack_swing_until or 0) or now<(state.pending_atk_until or 0)
+			or now<(state.invis_guard_until or 0) or now<(state.orders.next_order_at or 0)
+			or tc.contact_at==now or tc.special_wait_at==now or state.tp_contact
+			or (tc.save_pending and now<tc.save_pending.deadline) then return false end
+		local x,y,z=H.unit_xy(me)
+		local ex,ey=H.unit_xy(enemy)
+		if not x or not ex or H.dist2d_xy(x,y,ex,ey)>val.radius+170 then return false end
+		local total=val.strike_count or 4
+		if cfg.dance_move==1 and (val.tgt_hits or 0)>=total then return false end
+		if cfg.dance_move~=2 and (val.tgt_dmg or 0)>=(Entity.GetHealth(enemy) or math.huge) then return false end
+		if not can_walk(me,own) or not permitted(me,now) or not H.ab_ready(state.ab.raptor,own.mana,now)
+			or H.conflicting_guard(me,now,"kez_raptor_dance") then return false end
+		local ping=H.get_ping()
+		local first=H.raptor_cast_time()+ping
+		local cc=info.immobile_rem or 0
+		if cc>0 and cc<=first+0.38 then return false end
+		tc.dance_cool=now+0.16
+		local q=H.dance_route(me,enemy,own,now,first,total,val.strike_gap or 0.25)
+		if not q or q.len<16 then return false end
+		local dest=Vector(q.x,q.y,z or 0)
+		local turn=type(NPC.GetTimeToFacePosition)=="function" and NPC.GetTimeToFacePosition(me,dest) or 0
+		local delay=q.delay+math.max(0,turn-0.04)
+		if delay>0.38 or (cc>=first and cc<first+delay+0.08) then return false end
+		local next_val=H.calc_raptor_value(me,now,{target=enemy,primary=info,origin=dest,delay=delay})
+		if next_val.bm_danger or next_val.tgt_dmg<=0 or next_val.tgt_hits<val.tgt_hits
+			or next_val.total_hits<=val.total_hits or (not slot and not H.raptor_allowed(me,enemy,info,own,next_val,own.mana)) then return false end
+		if not H.issue_move(me,dest,now,"dance_setup") then return false end
+		local p=remember(me,enemy,now,true)
+		p.tx,p.ty=q.x,q.y
+		p.deadline=now+math.min(0.43,delay+0.10)
+		tc.dance,tc.dance_pin,tc.dance_cool=p,nil,now+1.15
+		tell(p,now,"STEP",q)
+		return true
+	end
+
+	function H.arm_dance(me,enemy,now)
+		local tc=state.tick_cache
+		tc.dance_pin=nil
+		if cfg.dance_move==3 or not permitted(me,now) or state.target~=enemy then return end
+		local p=remember(me,enemy,now,false)
+		local radius,count,gap,base,pct=H.dance_stats(me)
+		p.radius,p.base,p.pct=radius,base,pct
+		p.count,p.gap,p.windup=count,gap,H.raptor_cast_time()
+		p.deadline=now+p.windup+H.get_ping()+math.max(0.36,p.gap)*(count-1)+0.70
+		tc.dance=p
+	end
+
+	function H.dance_event(p,mn,now)
+		if p.pre or now<p.at or now>p.deadline then return end
+		if mn=="modifier_kez_raptor_dance_immune" then
+			p.buff_at=p.buff_at or now
+		elseif mn=="modifier_kez_raptor_dance_fixed_damage" and (not p.pulse or now-p.pulse>=0.10) then
+			if p.pulse then
+				local elapsed=now-p.pulse
+				local steps=math.max(1,math.floor(elapsed/p.gap+0.5))
+				if elapsed/steps>=0.15 and elapsed/steps<=0.38 then p.gap=elapsed/steps end
+				p.index=p.index+steps
+			else
+				p.index=p.started and math.max(1,math.floor((now-p.started)/p.gap+0.5)+1) or 1
+			end
+			p.pulse=now
+			p.started=p.started or now
+			p.next_check=0
+		end
+	end
+	local function stop_step(p,now,reason)
+		if p.tx and p.serial==state.orders.serial and state.orders.last_action=="move" and not H.save_order_blocked(p.owner)
+			and not H.is_any_kez_cast_phase(p.owner) and H.hold_owned(p.owner,now,p.target,reason) then
+			p.serial=state.orders.serial
+			p.tx,p.ty=nil,nil
+		end
+	end
+
+	local function path_lost(p,x,y,z,now)
+		if not p.tx or (p.safety and now<p.safety) then return false end
+		p.safety=now+0.055
+		if H.dist2d_xy(x,y,p.tx,p.ty)<=10 then
+			p.tx,p.ty=nil,nil
+			return false
+		end
+		if H.dance_clear_path(p.owner,x,y,z,p.tx,p.ty,now,false) then return false end
+		stop_step(p,now,"dance_unsafe")
+		return true
+	end
+
+	local function setup_in_progress(me,p,now)
+		local tc=state.tick_cache
+		local x,y,z=H.unit_xy(me)
+		if x and not valid_focus(p) then
+			if not H.is_self_channeling_or_tp(me) then stop_step(p,now,"dance_focus_lost") end
+			tc.dance=nil
+			return false
+		end
+		if not x or p.target~=state.target or H.is_any_kez_cast_phase(me)
+			or H.is_self_channeling_or_tp(me) or H.is_in_raptor_dance(me) then
+			tc.dance=nil
+			return false
+		end
+		local own=H.inspect_self(me,now)
+		if not can_walk(me,own) or own.silenced or not H.ab_ready(p.ab,own.mana,now) then
+			if not own.stunned and not own.hexed then stop_step(p,now,"dance_blocked") end
+			tc.dance=nil
+			return false
+		end
+		if own.hp_pct<=(cfg.raptor_heal_hp or 45) or path_lost(p,x,y,z,now) then
+			tc.dance=nil
+			return false
+		end
+		if p.tx and now<p.deadline and H.dist2d_xy(x,y,p.tx,p.ty)>12 then return true end
+		tc.dance=nil
+		pin_target(p,now)
+		return false
+	end
+
+	function H.tick_dance(me,now)
+		local tc=state.tick_cache
+		local p=tc.dance
+		if p.owner~=me or p.press~=state.press_seq or p.serial~=state.orders.serial or now<p.at
+			or p.ab~=state.ab.raptor or not Entity.IsAbility(p.ab) or p.mode~=cfg.dance_move or not permitted(me,now) then
+			H.drop_dance()
+			return false
+		end
+		if p.pre then return setup_in_progress(me,p,now) end
+		local phase=H.is_ab_in_phase(p.ab)
+		local buff=NPC.HasModifier(me,"modifier_kez_raptor_dance_immune")
+		if phase then p.phase_at=p.phase_at or now end
+		if buff then p.buff_at=p.buff_at or now end
+		if (p.ended or (p.buff_at and not buff and not phase and now-p.buff_at>0.045)) or now>p.deadline then
+			tc.dance=nil
+			if p.started then
+				pin_target(p,now)
+				tell(p,now,"END")
+			end
+			return false
+		end
+		if phase then return true end
+		if not p.started then
+			if buff and now-p.at>=p.windup-0.001 and (Ability.GetCooldown(p.ab) or 0)>0.05 then
+				p.started=now
+			elseif buff then
+				return true
+			else
+				if now>p.at+H.get_ping()+0.38 then tc.dance=nil end
+				return false
+			end
+		end
+		if not p.confirmed then
+			p.confirmed=true
+			if state.custom_step_sent and state.custom_step_ab==p.ab and state.custom_step_at==p.at then
+				state.custom_dance_at=p.at
+			end
+			tell(p,now,"START")
+		end
+		if not p.pulse and (not buff or now-p.started < H.defense_tick()-0.001) then return true end
+		local elapsed=math.max(0, now-(p.pulse or p.started))
+		local beyond=math.floor((elapsed+0.001)/p.gap)
+		local left=p.count-(p.index or 1)-beyond
+		if left<=0 then
+			if not buff and elapsed>(beyond*p.gap+0.06) then tc.dance=nil pin_target(p,now) return false end
+			return true
+		end
+		local x,y,z=H.unit_xy(me)
+		if not x then return true end
+		if path_lost(p,x,y,z,now) then p.next_check=now+0.08 return true end
+		if p.tx and (NPC.HasModifier(me,"modifier_bloodseeker_rupture") or NPC.HasModifier(me,"modifier_puck_coiled"))
+			and not NPC.HasState(me,Enum.ModifierState.MODIFIER_STATE_STUNNED)
+			and not NPC.HasState(me,Enum.ModifierState.MODIFIER_STATE_HEXED)
+			and not H.is_self_channeling_or_tp(me) then
+			stop_step(p,now,"dance_control")
+			return true
+		end
+		if now<(p.next_check or 0) or now<(state.orders.next_order_at or 0) then return true end
+		p.next_check=now+math.min(0.115,p.gap*0.42)
+		local own=H.inspect_self(me,now)
+		if (own.ruptured or own.coiled) and not own.stunned and not own.hexed and not H.is_self_channeling_or_tp(me) then
+			stop_step(p,now,"dance_control")
+			return true
+		end
+		if not can_walk(me,own) or H.is_any_kez_cast_phase(me) then return true end
+		local live=valid_focus(p)
+		if not live and p.mode==1 then stop_step(p,now,"dance_lost") return true end
+		if p.issued and now-p.issued<0.125 then
+			p.next_check=p.issued+0.125
+			return true
+		end
+		local first=(beyond+1)*p.gap-elapsed
+		local q,brake=H.dance_route(me,live and p.target or nil,own,now,first,left,p.gap,p)
+		if not q then
+			if brake or not live then stop_step(p,now,"dance_keep") end
+			return true
+		end
+		if q.len<14 then return true end
+		local same = q.previous or (p.tx and H.dist2d_xy(q.x,q.y,p.tx,p.ty)<38)
+		if same then
+			if p.retried or not p.issued or now-p.issued < H.get_ping()+0.15 or NPC.IsRunning(me)
+				or H.dist2d_xy(x,y,p.fromx,p.fromy)>5 or not H.dance_clear_path(me,x,y,z,q.x,q.y,now,true) then return true end
+			p.retried=true
+		end
+		if H.issue_move(me,Vector(q.x,q.y,z or 0),now,same and "dance_retry" or "dance_move") then
+			p.serial,p.issued,p.tx,p.ty,p.safety,p.next_check=state.orders.serial,now,q.x,q.y,now+0.035,now+0.125
+			p.fromx,p.fromy=x,y
+			tell(p,now,same and "RETRY" or "MOVE",q)
+		end
+		return true
+	end
+
 	local function can_turn(me, ab, now)
 		if state.stance ~= "katana" or state.stance_observed ~= "katana" or state.expected_stance
 			or NPC.GetAbility(me, "kez_echo_slash") ~= ab
@@ -5825,6 +6142,9 @@ function H.on_prepare_unit_orders(data)
 		and H.observe_defense_order(me,data,id,is_human,now) then return false end
 	local is_stop = (o == uo.DOTA_UNIT_ORDER_STOP or o == uo.DOTA_UNIT_ORDER_HOLD_POSITION)
 	local is_move = (o == uo.DOTA_UNIT_ORDER_MOVE_TO_POSITION or (uo.DOTA_UNIT_ORDER_MOVE_TO_TARGET and o == uo.DOTA_UNIT_ORDER_MOVE_TO_TARGET))
+	if (state.tick_cache.dance or state.tick_cache.dance_pin) and (is_cast or is_stop or is_move or H.order_takes_control(o,uo)) then
+		H.drop_dance()
+	end
 	if is_cast and not local_order and not data.queue and o == uo.DOTA_UNIT_ORDER_CAST_TARGET
 		and data.ability and Entity.IsAbility(data.ability) and data.ability == state.ab.katana
 		and Ability.GetName(data.ability) == "kez_kazurai_katana" and not H.is_ab_in_phase(data.ability)
@@ -7451,13 +7771,7 @@ local function fighting_nearby(e,mx,my,now)
 	return false
 end
 
-function H.calc_raptor_value(me, now, opts)
-	local mx, my, mz = H.unit_xy(me)
-	if not mx or not my then
-		return { real_count = 0, reliable_count = 0, total_hits = 0, tgt_hits = 0, tgt_dmg = 0, tgt_barrier = 0, tgt_can_finish_attack = false, illu_count = 0, total_dmg = 0, est_heal = 0, radius = 425, bm_danger = false }
-	end
-	local allow_landing = type(opts) == "table" and opts.allow_landing == true
-	local target_u = type(opts) == "table" and opts.target or nil
+function H.dance_stats(me)
 	local rad = H.raptor_radius(me)
 	local ab = state.ab.raptor
 	local base_dmg = 50
@@ -7474,14 +7788,27 @@ function H.calc_raptor_value(me, now, opts)
 	if H.talent_learned(state.ab.t_raptor_strikes) and strikes < 5 then
 		strikes = strikes + 1
 	end
+	return rad, strikes, interval, base_dmg, max_hp_pct
+end
+
+function H.calc_raptor_value(me, now, opts)
+	local mx, my, mz = H.unit_xy(me)
+	if not mx or not my then
+		return { real_count = 0, reliable_count = 0, total_hits = 0, tgt_hits = 0, tgt_dmg = 0, tgt_barrier = 0, tgt_can_finish_attack = false, illu_count = 0, total_dmg = 0, est_heal = 0, radius = 425, bm_danger = false }
+	end
+	local allow_landing = type(opts) == "table" and opts.allow_landing == true
+	local target_u = type(opts) == "table" and opts.target or nil
+	local rad, strikes, interval, base_dmg, max_hp_pct = H.dance_stats(me)
+	if opts and opts.origin then mx, my, mz = opts.origin.x, opts.origin.y, opts.origin.z end
 	local ping = H.get_ping()
-	local t1 = H.raptor_cast_time() + ping + (target_u and state.stance == "sai" and ping + 0.055 or 0)
+	local t1 = H.raptor_cast_time() + ping + (opts and opts.delay or 0) + (target_u and state.stance == "sai" and ping + 0.055 or 0)
 	local my_team = Entity.GetTeamNum(me)
 	local list = Heroes.InRadius(Vector(mx, my, mz or 0), rad + 320, my_team, Enum.TeamType.TEAM_ENEMY, false, true)
 	local real_c = 0
 	local linked, distinct, fighting = nil, 0, 0
 	local rel_c = 0
 	local tot_hits = 0
+	local can_shift = false
 	local illu_c = 0
 	local tot_dmg = 0
 	local tgt_hits = 0
@@ -7582,6 +7909,7 @@ function H.calc_raptor_value(me, now, opts)
 								end
 							end
 						end
+						if hits < strikes and not is_illu and not can_shift and (vx~=0 or vy~=0 or H.dist2d_xy(mx,my,ex,ey)<=rad+125) then can_shift=true end
 						if hits > 0 then
 							local limit, ratio = mana_cover(e, last_hit, mult)
 							local hit_dmg = math.max(0, per_strike * hits - math.min(limit, per_strike * hits * ratio) - barrier)
@@ -7649,7 +7977,260 @@ function H.calc_raptor_value(me, now, opts)
 	if cfg.bm_safe and no_heal and own.hp_pct <= 70 and bm_loss > 0 and bm_loss >= (own.hp + H.physical_barrier(me)) * 0.75 then
 		bm_heavy, bm_danger = true, true
 	end
-	return { secured = secured, main_secured = main_secured, real_count = real_c, distinct_count = distinct, fighting_count = fighting, reliable_count = rel_c, total_hits = tot_hits, tgt_hits = tgt_hits, tgt_dmg = tgt_dmg, last_strike = t1 + (strikes-1)*interval, strike_count = strikes, tgt_first = tgt_first, tgt_per = tgt_per, tgt_interval = tgt_interval, tgt_barrier = tgt_barrier, tgt_can_finish_attack = tgt_can_finish_attack, illu_count = illu_c, total_dmg = tot_dmg, est_heal = est_heal, radius = rad, bm_danger = bm_danger, shell_danger = shell_danger, bm_lethal = bm_lethal, bm_heavy = bm_heavy }
+	return { secured = secured, main_secured = main_secured, real_count = real_c, distinct_count = distinct, fighting_count = fighting, reliable_count = rel_c, total_hits = tot_hits, tgt_hits = tgt_hits, tgt_dmg = tgt_dmg, last_strike = t1 + (strikes-1)*interval, can_shift = can_shift, strike_count = strikes, strike_gap = interval, tgt_first = tgt_first, tgt_per = tgt_per, tgt_interval = tgt_interval, tgt_barrier = tgt_barrier, tgt_can_finish_attack = tgt_can_finish_attack, illu_count = illu_c, total_dmg = tot_dmg, est_heal = est_heal, radius = rad, bm_danger = bm_danger, shell_danger = shell_danger, bm_lethal = bm_lethal, bm_heavy = bm_heavy }
+end
+
+do
+	local function snapshot(me, target, own, now, mode, first, left, stride, ride)
+		local pre=not ride
+		local x,y,z = H.unit_xy(me)
+		if not x or not y or left < 1 then return end
+		local speed = NPC.GetMoveSpeed(me) or 0
+		local ping = H.get_ping()
+		local lag = ping + 0.04
+		local horizon = first + (left - 1) * stride
+		local budget = pre and math.min(100, speed * (0.32 - lag)) or math.min(540, speed * (horizon - lag))
+		if speed < 1 or budget < 16 then return end
+		local radius,base,pct
+		if ride then
+			radius,base,pct=ride.radius,ride.base,ride.pct
+		else
+			local count,interval
+			radius,count,interval,base,pct=H.dance_stats(me)
+		end
+		local team = Entity.GetTeamNum(me)
+		local here = Vector(x,y,z or 0)
+		local c = { me=me, x=x, y=y, z=z or 0, here=here, now=now, radius=radius, speed=speed, lag=lag,
+			horizon=horizon, first=first, left=left, gap=stride, pre=pre, mode=mode, budget=budget, rows={} }
+		local missing = math.max(0, own.max_hp - own.hp)
+		c.heal = mode == 0 and own.hp_pct <= (cfg.raptor_heal_hp or 45) and missing > 0
+			and not H.healing_disabled(me) and H.lifesteal_floor(me) or 0
+		c.missing = missing
+		local clones
+		local function add(u)
+			if not H.is_valid_enemy_hero(u, team, false) then return end
+			local ex,ey = H.unit_xy(u)
+			if not ex or not ey then return end
+			local info = H.inspect_enemy(me,u,now)
+			local closed = math.max(info.banish_rem or 0, info.protected_rem or 0, info.ethereal_rem or 0)
+			if (info.invuln or info.untargetable or info.out_of_game) and (info.banish_rem or 0) <= 0 then return end
+			if (info.ethereal and (info.ethereal_rem or 0)<=0) or (info.no_damage and closed<=0)
+				or closed > horizon + (pre and 0.32 or 0) then return end
+			local main = u == target
+			local reflect = cfg.bm_safe and info.blade_mail and (info.bm_rem or math.huge) or nil
+			local shell = H.carapace_risk(me,u,own,now,first)
+			if mode == 1 and not main and not reflect and not shell then return end
+			if NPC.GetUnitName(u)=="npc_dota_hero_meepo" and not reflect and not shell then
+				local id = Hero.GetPlayerID(u)
+				if id and id >= 0 then
+					clones = clones or {}
+					if clones[id] then return end
+					clones[id] = true
+				end
+			end
+			local cc = math.max(info.immobile_rem or 0, info.banish_rem or 0)
+			local vx,vy = H.dance_velocity(u,now,x,y,ex,ey,cc>0)
+			local margin = math.min(18, math.sqrt(vx*vx+vy*vy)*0.033)
+			local per = (base + (Entity.GetMaxHealth(u) or 0)*pct*0.01)*H.physical_floor_mult(u)
+			if per <= 0 and not reflect and not shell then return end
+			local hp = H.finish_hp(u,horizon)
+			local shield = H.physical_barrier(u)
+			local need = hp < math.huge and math.ceil((hp+shield)/math.max(1,per)) or left+1
+			local row = { main=main, dx=ex-x, dy=ey-y, vx=vx, vy=vy, cc=cc, closed=closed,
+				inside=(radius-margin)^2, unsafe=(radius+margin+10)^2, need=need, per=per, hp=hp, barrier=shield,
+				reflect=reflect, shell=shell, own=own }
+			c.rows[#c.rows+1] = row
+			if main then c.primary = row end
+		end
+		if target then add(target) end
+		local nearby = Heroes.InRadius(here, radius+budget+math.min(480,horizon*425),team,Enum.TeamType.TEAM_ENEMY,true,true)
+		for i=1, nearby and #nearby or 0 do
+			local u = nearby[i]
+			if u ~= target then add(u) end
+		end
+		if not c.primary and (mode==1 or pre) or #c.rows==0 then return end
+		return c
+	end
+
+	local function value(c, dx, dy, len)
+		local delay = c.pre and len>0 and len/c.speed+c.lag or 0
+		local main, killed, touched, total, risk, damage, hits, first = 0,false,0,0,0,0,0,0
+		for i=1,#c.rows do
+			local r = c.rows[i]
+			local n = 0
+			for j=0,c.left-1 do
+				local t = c.first + j*c.gap + delay
+				if t >= r.closed then
+					local alpha = (c.pre or len<1) and 1 or math.min(1, math.max(0,t-c.lag)*c.speed/len)
+					local run = math.max(0,t-r.cc)
+					local x = r.dx + r.vx*run - dx*alpha
+					local y = r.dy + r.vy*run - dy*alpha
+					local d2 = x*x+y*y
+					if d2 <= r.unsafe and (r.shell or (r.reflect and H.reflect_at(r.own,r.reflect,t,false))) then
+						risk = risk+1
+					elseif d2 <= r.inside and (r.main or c.mode~=1) then
+						n = n+1
+						if j==0 then first=first+1 end
+						if n>=r.need then break end
+					end
+				end
+			end
+			if n>0 then
+				local dealt = math.min(r.hp, math.max(0,n*r.per-r.barrier))
+				if dealt>0 then
+					total = total+n
+					touched = touched+1
+					damage = damage+dealt
+					if r.main then main=n killed=n>=r.need end
+					hits = hits+n*math.min(1,dealt/math.max(1,r.per*n))
+				end
+			end
+		end
+		local bonus = c.mode==2 and 0.07 or c.mode==1 and 2 or 1.65
+		local score = hits + main*bonus + touched*(c.mode==2 and 0.68 or 0.31)
+			+ (c.pre and first*0.55 or first*0.14) - risk*100
+		if c.heal>0 then score = score + math.min(c.missing,damage*c.heal)/140 end
+		if killed and c.mode~=2 then score = score + 10 end
+		return score,main,killed,total,risk,first
+	end
+
+	function H.dance_clear_path(me, x, y, z, tx, ty, now, full)
+		local length = H.dist2d_xy(x,y,tx,ty)
+		if length < 1 then return true end
+		if H.is_pos_in_danger_zone(me,tx,ty,now,28) or H.is_segment_in_danger_zone(me,x,y,tx,ty,now,28) then return false end
+		if not GridNav or not GridNav.IsTraversable then return false end
+		local a,b = Vector(x,y,z or 0),Vector(tx,ty,z or 0)
+		if not GridNav.IsTraversable(b) then return false end
+		if not full then return true end
+		if GridNav.IsTraversableFromTo and not GridNav.IsTraversableFromTo(a,b,false) then return false,true end
+		local n = math.ceil(length/42)
+		for i=1,n-1 do
+			local f=i/n
+			if not GridNav.IsTraversable(Vector(x+f*(tx-x),y+f*(ty-y),z or 0)) then return false,true end
+		end
+		if GridNav.BuildPath and length > 80 then
+			local path = GridNav.BuildPath(a,b,false)
+			if not path or #path==0 then return false,true end
+			local lx,ly,walk = x,y,0
+			for i=1,#path+1 do
+				local q = i<=#path and path[i] or b
+				walk=walk+H.dist2d_xy(lx,ly,q.x,q.y)
+				if walk>length*1.14+20 or H.is_segment_in_danger_zone(me,lx,ly,q.x,q.y,now,28) then return false,true end
+				lx,ly=q.x,q.y
+			end
+		end
+		return true,true
+	end
+	local function best_route(c, ride)
+		local stay, main, kill, total, risk, first = value(c,0,0,0)
+		if not ride and c.mode~=2 and kill and risk==0 then return end
+		local prior, points, keys = nil, {}, {}
+		local function sample(dx,dy,previous)
+			local d2=dx*dx+dy*dy
+			if d2 < 9*9 then return end
+			local length=math.sqrt(d2)
+			if length>c.budget then
+				dx,dy=dx*c.budget/length,dy*c.budget/length
+				length=c.budget
+			end
+			local key=math.floor(dx/9+0.5)*2048+math.floor(dy/9+0.5)
+			if keys[key] then return end
+			keys[key]=true
+			local score, hit, willKill, all, unsafe, opening = value(c,dx,dy,length)
+			local better = unsafe<risk
+			if unsafe>risk or (not better and c.mode~=2 and kill and not willKill)
+				or (not better and c.mode~=2 and main>0 and hit==0)
+				or (not better and c.mode==1 and hit<=main)
+				or (not better and c.mode==0 and hit<main and (c.heal==0 or all<total+2))
+				or (not better and c.mode==2 and all<total)
+				or (not better and c.pre and (opening<first or all<total or (opening==first and hit<=main and all<=total))) then
+				if previous and (unsafe>risk or hit<main or all<total) then prior=-math.huge end
+				return
+			end
+			if previous then prior=score end
+			local benefit = score-stay
+			if benefit <= 0.06 or (c.pre and (hit<=0 or unsafe>0)) then return end
+			local rank=benefit - 0.22*length/c.budget + (previous and 0.36 or 0)
+			if rank<=0 and not previous then return end
+			local k=#points+1
+			while k>1 and points[k-1].rank<rank do k=k-1 end
+			if k>7 then return end
+			for i=math.min(7,#points+1),k+1,-1 do points[i]=points[i-1] end
+			points[k]={x=c.x+dx,y=c.y+dy,len=length,rank=rank,hits=all,base=total,main=hit,opening=opening,previous=previous}
+		end
+		if ride and ride.tx then sample(ride.tx-c.x,ride.ty-c.y,true) end
+		local sx,sy,n = 0,0,0
+		local function aim(dx,dy)
+			local d=math.sqrt(dx*dx+dy*dy)
+			if d<1 then return end
+			local needed=d-c.radius+24
+			if needed>0 and needed<c.budget then sample(dx*needed/d,dy*needed/d) end
+			sample(dx,dy)
+		end
+		for i=1,#c.rows do
+			local r=c.rows[i]
+			local run=math.max(0,c.horizon-r.cc)
+			local dx,dy=r.dx+r.vx*run,r.dy+r.vy*run
+			r.lx,r.ly=dx,dy
+			local soon=math.max(0,c.first-r.cc)
+			local ax,ay=r.dx+r.vx*soon,r.dy+r.vy*soon
+			local maxdist=(c.radius-16)^2
+			if dx*dx+dy*dy>maxdist or ax*ax+ay*ay>maxdist or r.reflect or r.shell then
+				aim(dx,dy)
+				if math.abs(dx-ax)+math.abs(dy-ay)>35 then aim(ax,ay) end
+			end
+			if not r.reflect and not r.shell then
+				sx,sy,n=sx+dx,sy+dy,n+1
+				for j=1,math.min(i-1,6) do
+					local other=c.rows[j]
+					if not other.reflect and not other.shell then
+						local ux,uy=(dx+other.lx)*0.5,(dy+other.ly)*0.5
+						local vx,vy=(dx-other.lx)*0.5,(dy-other.ly)*0.5
+						local half=vx*vx+vy*vy
+						if half<(c.radius-6)^2 then
+							aim(ux,uy)
+							if half>32*32 then
+								local m=math.sqrt(((c.radius-6)^2-half)/half)
+								sample(ux+vy*m,uy-vx*m)
+								sample(ux-vy*m,uy+vx*m)
+							end
+						end
+					end
+				end
+			end
+		end
+		if n>2 then aim(sx/n,sy/n) end
+		if risk>0 or (#points>0 and c.mode~=1 and #c.rows>1) then
+			for i=0,11 do
+				local a=i*math.pi/6
+				sample(math.cos(a)*c.budget,math.sin(a)*c.budget)
+			end
+		end
+		local probes = 0
+		for i=1,#points do
+			local q=points[i]
+			if q.previous then
+				q.delay=q.len/c.speed+c.lag
+				return q
+			elseif probes < 3 then
+				local ok, heavy = H.dance_clear_path(c.me,c.x,c.y,c.z,q.x,q.y,c.now,true)
+				if ok then
+					q.delay=q.len/c.speed+c.lag
+					return q
+				end
+				if heavy then probes = probes + 1 end
+			end
+		end
+		return nil, prior and prior+0.01 < stay
+	end
+
+	function H.dance_route(me, target, own, now, first, left, step, ride)
+		local mode=cfg.dance_move or 0
+		if mode==3 or own.stunned or own.hexed or own.rooted or own.coiled or own.ruptured
+			or H.save_order_blocked(me) then return end
+		local c=snapshot(me,target,own,now,mode,first,left,step,ride)
+		if c then return best_route(c,ride) end
+	end
 end
 
 function H.count_unmarked_in_radius(me, radius, enough, focus, now)
@@ -9559,6 +10140,7 @@ function H.try_cast_raptor_dance(me, enemy, enemy_info, self_info, mana, now, ur
 	if state.stance == "sai" and not state.reset_probe and sw and Entity.IsAbility(sw)
 		and (Ability.GetCooldown(sw) or 0) > 0.05 then return false end
 	local val = prediction or H.calc_raptor_value(me, now, { target = enemy, allow_landing = allow_landing == true })
+	if not urgent and not allow_landing and H.prepare_dance(me,enemy,enemy_info,self_info,val,now,false) then return true end
 	if val.real_count <= 0 or (enemy_info.no_damage and val.real_count < 2 and (val.tgt_hits or 0) <= 0) then
 		dance_trace(me,enemy,val,now,false,"no_contact")
 		return false
@@ -9585,7 +10167,10 @@ function H.try_cast_raptor_dance(me, enemy, enemy_info, self_info, mana, now, ur
 	end
 	if H.ab_ready(rd, mana, now) then
 		local ok=H.issue_cast_no_target(me, rd, now, false, "raptor_dance")
-		if ok then dance_trace(me,enemy,val,now,true,reason) end
+		if ok then
+			H.arm_dance(me,enemy,now)
+			dance_trace(me,enemy,val,now,true,reason)
+		end
 		return ok
 	end
 	return false
@@ -12306,7 +12891,7 @@ function H.tick_custom_combo(me, slot_idx, now)
 			local ch_drop = (state.custom_step_charges ~= nil and step_ab and Entity.IsAbility(step_ab) and (Ability.GetCurrentCharges(step_ab) or 0) < state.custom_step_charges)
 			local buff_ok = (prev_aid == "kez_falcon_rush" and self_info.falcon_rush_rem > 0)
 				or (prev_aid == "kez_shodo_sai" and self_info.parrying)
-				or (prev_aid == "kez_raptor_dance" and self_info.raptor_active)
+				or (prev_aid == "kez_raptor_dance" and (self_info.raptor_active or state.custom_dance_at==state.custom_step_at))
 				or (prev_aid == "kez_ravens_veil" and self_info.invis)
 				or (prev_aid == "item_black_king_bar" and self_info.debuff_immune)
 				or (prev_aid == "item_satanic" and self_info.satanic_active)
@@ -12538,9 +13123,11 @@ function H.tick_custom_combo(me, slot_idx, now)
 	elseif aid == "kez_raptor_dance" then
 		if ab.raptor and H.ab_ready(ab.raptor, mana, now) then
 			local val = H.calc_raptor_value(me, now, { target = enemy })
+			if H.prepare_dance(me,enemy,enemy_info,self_info,val,now,true) then return end
 			if (val.tgt_dmg > 0 or (enemy_info.borrowed and val.distinct_count and val.distinct_count >= 2))
 				and not H.raptor_reflect_unsafe(val,self_info,true) then
 				sent = H.issue_cast_no_target(me, ab.raptor, now, false, "custom_raptor")
+				if sent then H.arm_dance(me,enemy,now) end
 			end
 		end
 	elseif aid == "kez_falcon_rush" then
@@ -12734,6 +13321,7 @@ function H.cfg_schema()
 		{ k = "rm", w = "raptor_mode", t = "i", def = 0, min = 0, max = 2 },
 		{ k = "rme", w = "raptor_min_enemies", t = "i", def = 2, min = 1, max = 5 },
 		{ k = "rhh", w = "raptor_heal_hp", t = "i", def = 45, min = 15, max = 75 },
+		{ k = "rdm", w = "dance_move", t = "i", def = 0, min = 0, max = 3 },
 		{ k = "vm", w = "ravens_veil_mode", t = "i", def = 0, min = 0, max = 2 },
 		{ k = "vme", w = "ravens_veil_min_enemies", t = "i", def = 1, min = 1, max = 5 },
 		{ k = "csc", w = "claw_save_for_chase", t = "b", def = true },
@@ -23611,6 +24199,7 @@ function script.OnUpdate()
 		return
 	end
 	if GameRules.IsPaused() then
+		H.drop_dance()
 		state.tick_cache.manual_echo = nil
 		if state.tick_cache.manual_cast then H.clear_manual_cast() end
 		H.suspend_ui()
@@ -23724,6 +24313,7 @@ function script.OnUpdate()
 	elseif can_act and phys_combo_down then mode = "COMBO"
 	end
 	state.active_mode = mode
+	if mode~="COMBO" and (state.tick_cache.dance or state.tick_cache.dance_pin) then H.drop_dance() end
 	if not mode and state.tick_cache.walk then state.tick_cache.walk = nil end
 
 	if not new_sim_tick and not (can_act and (combo_pressed or escape_pressed)) then
@@ -23763,6 +24353,7 @@ function script.OnUpdate()
 	if state.tick_cache.ink_probe then H.check_ink(me,now) end
 	if state.tick_cache.rush_probe then H.check_breaker(me,now) end
 	if state.tick_cache.pending_hook and H.check_pending_hook(me,now) then return end
+	if state.tick_cache.dance and not state.tick_cache.dance.pre and H.tick_dance(me,now) then return end
 	if state.builder_open and cfg.draw_enable then H.update_pair_hint(me, now) else R.pair_hint = nil end
 	if H.is_self_channeling_or_tp(me) then
 		state.tick_cache.manual_echo = nil
@@ -23804,6 +24395,7 @@ function script.OnUpdate()
 	if state.tick_cache.manual_echo and H.tick_manual_echo(me, now) then return end
 	if manual_cast then return end
 	if mode == "COMBO" then
+		if state.tick_cache.dance and state.tick_cache.dance.pre and H.tick_dance(me,now) then return end
 		local slot = state.locked_slot or 0
 		if slot >= 1 and slot <= 4 then
 			H.tick_custom_combo(me, slot, now)
@@ -23938,6 +24530,7 @@ function script.OnModifierCreate(unit, mod)
 	elseif unit == me then
 		H.return_modifier(me, mod, mn, false)
 		local tc=state.tick_cache
+		if tc.dance then H.dance_event(tc.dance,mn,now) end
 		if mn == "modifier_grimstroke_ink_creature_debuff" and tc.ink_probe then
 			tc.ink_probe.latch_at=tc.ink_probe.latch_at or now
 			tc.ink_probe.last_latch=now
@@ -24009,6 +24602,10 @@ end
 
 function script.OnModifierDestroy(unit, mod)
 	H.invalidate_unit_snapshot(unit)
+	local dance=state.tick_cache.dance
+	if dance and not dance.pre and unit==dance.owner and mod and Modifier.GetName(mod)=="modifier_kez_raptor_dance_immune" then
+		dance.ended=true
+	end
 	if unit and mod and state.tick_cache.ink then H.forget_ink(unit, mod) end
 	if unit and mod and state.tick_cache.missiles then H.forget_missile(unit, mod) end
 	if unit and unit ~= state.life_hero and mod and state.dodge_casts and next(state.dodge_casts) then

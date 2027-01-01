@@ -1,15 +1,11 @@
-[v1.1.1]
+[v1.1.2]
 ru:
-- Комбо под сайленсом и конструктор: исправлены зависания и потеря готовых шагов под сайленсом в строгом режиме и Пропуске КД, добавлены безопасный орбволк и проверка окна подхода к ТП, повтор сорванных кастов и защита от повторного расхода диспел-предметов.
-- Защита по пику и Доджер Umbrella: в основных настройках появились иконки заклинаний, парирования на E и атак врагов (с учётом Рубика и Морфлинга), блок управления штатным Dodger и разделение W и R без двойных кастов.
-- Новые реакции против героев: добавлено парирование ударов Тини, Тайда, Марса, МК и Даунбрейкер, тайминги против Бары (крюк в героя или дерево), Грима, Течиса, Шейкера, Вайпера, Хускара и Гиро, возврат крюком к дереву от свапа Венги и 10 новых снарядов.
-- Снайпер, Торнадо, Глимпс и кинжал PA: ульт Снайпера больше не тратит E и Raven's Veil впустую (при риске смерти и без предметов спасает Raptor Dance); против Торнадо убран неработающий прыжок в лоб и добавлен крюк в кастера сбоку; улучшены Глимпс и парирование кинжала с разворотом и сменой стойки.
-- Боёвка и добивание: в казни Katana (E) учтён крит по метке Shodo Sai и безопасный хил с Шардом, добавлен Talon Toss перед сменой стойки против врага с откатывающимся блинком, улучшены проверки Linken's Sphere, Halberd, Gleipnir, Blood Grenade и меток инвентаря.
-- Удалён тройной стак лагерей (его бинд и подсказки убраны); сохранённые профили, остальные настройки и ваши бинды комбо и побега остаются без изменений.
+- Умное позиционирование во время Raptor Dance: в настройках ульты катаны добавлен параметр Движение под R с 4 режимами (Адаптивный по умолчанию, Фокус цели, Максимум AoE и Выкл.).
+- Выбор позиции перед R и между ударами: при удержании комбо Кез может сделать короткий выгодный шаг перед ультой (не задерживая срочный отхил, а в Адаптивном и Фокусе - и добивание), стоит во время подготовки и смещается между ударами с учётом движения врагов, окончания контроля и отхила.
+- Безопасность маршрута и приоритет управления: при смещении учитываются опасные зоны, Blade Mail, Spiked Carapace, Rupture и Dream Coil. Любой ручной приказ, отпускание клавиши или побег сразу возвращают контроль, а ручная R, доджер и автосейв движение не запускают.
+- Сохранение цели и совместимость: после серии ударов Кез продолжает комбо по исходной цели (в Авто и в пользовательских слотах). Старые конфиги, настройки и все ваши бинды сохраняются без изменений.
 en:
-- Silence and Combo Builder fixes: stopped strict and Skip-CD slots from stalling or dropping ready steps during silence, added safe orbwalk and TP approach checks, interrupted cast retries, and a shared lockout against double-spending dispel items.
-- Draft Defenses and Umbrella Dodger: added per-match icons in Main Settings for spell dodges, Sai E parries and hero attacks (with Rubick and Morphling support), a built-in Dodger control block, and W/R separation to prevent double casts.
-- New hero and spell counters: added attack parries for Tiny, Tidehunter, Mars, Monkey King and Dawnbreaker, timed defenses for Spirit Breaker (hook hero or tree), Grimstroke, Techies, Earthshaker, Viper, Huskar and Gyrocopter, Vengeful Spirit swap tree-pull, and 10 new spell projectiles.
-- Sniper, Tornado, Glimpse and PA Dagger: stopped wasting E parry or Raven's Veil on Sniper Assassinate (uses Raptor Dance only when lethal with no cheaper escape), replaced head-on Tornado hook with Side hook vs Tornado and improved Q/Glimpse/Dagger timing.
-- Combat and executes: Katana (E) counts guaranteed Shodo Sai mark crits and Shard solo heals, Falcon Rush casts Talon Toss before swapping against an incoming escape blink, plus cleaner Linken's, Halberd, Gleipnir, Blood Grenade and inventory badge handling.
-- Removed the Triple Stack feature (its bind and camp hints are gone); your other settings, custom profiles, and Combo / Tree Escape keybinds are preserved.
+- Smart positioning during Raptor Dance: added Movement during R in Raptor Settings with 4 modes (Adaptive by default, Focus target, Maximize AoE and Off).
+- Positioning before R and between strikes: while holding combo, Kez can take a short step before casting (without delaying urgent healing, or kills in Adaptive and Focus modes), holds still during windup, and repositions between strikes based on enemy movement, expiring disables and healing.
+- Path safety and manual priority: repositioning checks danger zones, Blade Mail, Spiked Carapace, Rupture and Dream Coil. Any manual order, key release or escape immediately hands control back, and manual R, Auto-Dodge or Auto-Save never start movement.
+- Target continuity and compatibility: after the strikes finish, Kez resumes the original target in both Auto and custom slots. Existing configs, settings and all your keybinds remain intact.
