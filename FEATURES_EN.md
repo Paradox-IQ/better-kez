@@ -1,17 +1,56 @@
-# Kez Pro 1.1.0 · Player guide
+# Kez Pro 1.1.1 · Player guide
 
 [Русский](FEATURES.md) · English
 
-This guide covers **v1.1.0** (build 17). Reload Lua in Umbrella after replacing the script.
+This guide covers **v1.1.1**. Reload Lua in Umbrella after replacing the script.
+
+**Upgrading from 1.1.0** removes the triple-stack bind and the experimental head-on Tornado hook. Hook Spirit Breaker and Side hook vs Tornado have independent switches. Neither inherits the old Invoker setting.
 
 ## First use
 
-1. Open **Heroes -> Hero List -> Kez Pro -> Main Settings**. Disable overlapping combo and cursor-turn features in the built-in Kez script.
+1. Open **Heroes -> Hero List -> Kez Pro -> Main Settings**. Disable overlapping combo and cursor-turn features in the built-in Kez script. If conflicts occur with kill steals, turn off the main **Enable** toggle in **General -> Kill Stealer**.
 2. Assign **Combo Key**. All new hotkeys start unbound. Start with **Combo Mode -> Auto**, **First Move Stance -> Auto** and **Auto combo spending -> Adaptive**.
 3. Aim near a hero and hold the key. Releasing stops new combo orders. A cast already in progress can finish. Defense has separate switches.
-4. Bind **Tree Escape** and **Triple stack** only if you want to use them. Manual Echo Slash uses your regular Dota key.
+4. Optionally bind **Tree Escape**. Manual Echo Slash uses your regular Dota key.
 
 Under target selection, **Adaptive** keeps the chosen enemy and looks near your cursor for a replacement if the target is lost or very far away. **Hold** stays on one target for the entire press. **Cursor** follows your aim.
+
+## When Kez is silenced
+
+Keep holding the combo key. Once the silence ends, Kez rechecks the next step. Releasing the key stops new combo orders. A new press starts the sequence from the beginning.
+
+- With **Orbwalk Between Spells** enabled, Kez can attack or approach while a spell is blocked. Disarm, restricted orders or an unsafe path may leave him waiting. Turning orbwalk off leaves additional attacks and movement to you.
+- In both builder modes, silence alone keeps an otherwise ready spell in the sequence. **Skip CD** can still skip unavailable spells due to cooldown or insufficient mana. **Strict** waits for each required step. If a target has moved away during silence, check your range.
+- Kez checks whether the effect can be dispelled. Manta and Disperser need to be enabled and ready. Strict slots preserve the order of a Manta planned for later during ordinary combo execution. Emergency saves and dodges follow their own settings.
+- When a silence overlaps a cast order, the script checks cast phase, effects, mana and cooldown. It can retry an interrupted step if the order failed. A spell already spent will not be issued again for that step.
+
+## Running a single dodger
+
+Open **Main Settings -> Umbrella Dodger**. When both dodgers are active we recommend leaving Kez Pro in charge. Click **On · Turn off for all heroes** to disable Umbrella’s built-in Dodger globally. Use **Off · Turn on for all heroes** to restore it. This change persists across hero switches. Kez Pro changes this setting only on a direct click.
+
+**Open Dodger** takes you to the original setting. If the switch is unavailable, check **General -> Main -> Dodger -> Main -> General -> Enable**. Loading a Kez profile leaves Umbrella Dodger unchanged.
+
+With both dodgers enabled, Kez Pro checks the incoming spell and the responses available in Umbrella. If Katana R or a matching parry is enabled and ready for that spell, Kez Pro can defer to Umbrella. It checks again after switching weapons. A lethal-only rule, a known chance below 100%, or a missing rule alone cannot trigger a handoff.
+
+If an offensive hook would overlap Umbrella’s expected response, Kez Pro waits and keeps the W step in your slot. The combo can resume on the same key press if the enemy cancels the cast or Umbrella’s response becomes unavailable. A short hook that can finish in time still goes through. The trace labels this pause `native_contact`.
+
+**Use a single dodger to prioritize lower-cost responses.** Umbrella uses its own action order and can spend R even if W is ready. Some of its orders are invisible to other scripts. Kez Pro leaves those priorities unchanged.
+
+Kez Pro separates its automatic W and R. It holds R during an observed hook flight or pull and can use a fallback if the first order fails. A slot can still use W followed by R after arrival. Player input and queued orders take priority.
+
+## Choosing defenses for the draft
+
+While playing Kez open **Main Settings -> Draft defenses**. Click an icon to toggle it. Icons use the current Umbrella theme. Each row shows how many are enabled. Hover to see the name and current state. Empty rows are hidden.
+
+| Row | What it allows |
+| --- | --- |
+| Dodge | Respond to the selected spell using available evasion options. Requires **Auto-Dodge**. |
+| Parry with E | Allow Sai E against marked attacks. Requires both **Auto-Dodge** and **Attack Parry (E)**. |
+| Hero attacks | Parry basic attacks from selected heroes according to the active parry mode and damage settings. |
+
+For a **parry-only** response to Stifling Dagger, enable its E icon and disable its Dodge icon. If E is unavailable, Kez will skip the fallback dodge for that dagger. Turn off both icons to ignore it entirely. The Phantom Assassin portrait controls basic attacks separately. **Auto-Save** can still respond to a risk of death.
+
+An enemy Rubick adds eligible allied spells, including Kez’s Talon Toss. An enemy Morphling adds potential copies of basic spells. The tooltip distinguishes potential copies from detected ones. One setting covers all casters of the same spell. The list refreshes while the menu is open. Exclusions are saved in the Kez profile. **Enable all shown here** resets only visible exclusions.
 
 ## Setting up a combo
 
@@ -40,9 +79,10 @@ Katana offers a line attack, a gap closer and a way to cash in accumulated bleed
 
 - **First Move Stance** considers distance, time to the first hit, attack speed, mana, control and known escapes. An early silence can help against a mobile target. Falcon Rush into Katana can be useful for extended attacks. You can set a preferred stance. Emergency saves, kills and interrupts can take priority.
 - **Auto combo spending** sets how far to look for cheaper options. Adaptive checks one or two attacks, Talon Toss, Toss plus an attack and Echo Slash. Economy also considers a third hit on a held enemy. Aggressive moves sooner into the usual opener. Use the priority list to bypass ordinary economy checks on specific enemies.
-- **Raptor Dance** evaluates individual strikes. Instant finishes (Katana E / Toss / Echo) outrank R when HP is not critical. Low-HP healing counts any real enemy in range. Blade Mail reflection under blocked healing is guarded even above 60% HP.
+- **Raptor Dance** evaluates individual strikes, movement, armor, barriers and saves. When healing is the only reason to use Dance, Shard Katana E may take priority against one disabled enemy if the bleed alone secures the kill and heals enough. Extra enemies, incoming threats and damage reflection can change the decision.
 - **Raven's Veil** weighs whether Kez can use the mark. Group Veil against 3+ unmarked enemies is not blocked by primary-target flags. Spiked Carapace and easy 2-hit finishes during a long stun are respected.
 - **Blink behind -> Katana E** with Shard swaps to Katana before blinking when possible, falls back to normal Blink within E range if the rear spot is blocked, and avoids deadlocking in strict mode if the enemy turns around.
+- **Silence before an escape**. During Falcon Rush without Scepter, swapping to Katana may cost Kez a chance to silence. If a learned escape is about to come off cooldown and Talon Toss can land first, Kez can use Sai W before swapping. Custom slots and explicit opening preferences still apply.
 
 ## Manual control and defense
 
@@ -50,10 +90,11 @@ Katana offers a line attack, a gap closer and a way to cash in accumulated bleed
 
 Check individual switches under **Dodge, Parry & Save**.
 
-- **Attack Parry (E)** reserves the free parry window against Phantom Assassin's dagger at 520-1200 range so Manta, Blink and Veil are saved. Concurrent unparryable stuns take dodge priority. Brief menu or chat interruptions during parry verification no longer lock out retries or Manta fallback.
-- **Auto Dodge** checks existing movement first. Linear wave checks cover Hoodwink Sharpshooter with trailing exit support.
-- **Glimpse and X** controls the response to a return. **Claw to a tree vs Glimpse** is a separate permission. Allied Glimpse particle attachments are cleared cleanly.
-- **Diagonal Q vs Tornado** requires Q dodges. **W on Invoker (experimental)** starts off.
+- **Attack Parry (E)** checks turn time, stance change, cooldown and mana before reserving a parry against Phantom Assassin’s dagger. If the parry fails to start and the projectile is still approaching, an item may be available as a fallback. Against Stifling Dagger, Kez allows up to four ticks for confirmation when there is still time for a retry.
+- **Auto Dodge** checks whether a sidestep, Q or Claw to a tree clears a line. To disjoint an eligible projectile it compares Flicker, Blink and Manta by cooldown, mana, turn and time to impact. Disabled inventory items stay disabled.
+- **Assassinate**. A targeting mark may disappear without a shot. Raven’s Veil cannot hide Kez from the bullet. When a dangerous shot has no cheaper answer, Kez can time Katana R for the first 0.2 s of protection. Latency and stance affect that window. Other nearby attackers may separately trigger a heal.
+- **Glimpse and X Marks the Spot** handles returns. **Claw to a tree vs Glimpse** has a separate switch. From Sai, Kez prepares Katana early for Glimpse. A tree with an open window takes priority over one that requires waiting. If a tree is about to become too close, Kez can use an available Q instead.
+- **Diagonal Q vs Tornado** requires Q dodges. Kez waits for Katana to appear after switching. **Side hook vs Tornado** requires the caster to be visible, stationary and off the projectile line, with a clear escape path. Kez checks a sidestep, a tree and safe Q first. Head-on hooks are blocked.
 - **Auto Save** weighs incoming danger against healing and available items. Other safeguards cover damage reflection, blocked healing, spell block, Lotus, Counterspell, Spiked Carapace, Rupture, Dream Coil, Chronosphere and Black Hole.
 - **Tree Escape** looks for a suitable tree toward your cursor. Configure fallback tools separately.
 
@@ -67,10 +108,32 @@ The **Off-Stance CDs Panel** starts hidden. Use its gear to select Q, W, E, R an
 
 **Configs** supports named profiles, full `KEZCFG1` codes and older `KEZ1` slots. Imports leave your keybinds alone. The updater card adapts to light and dark Umbrella themes, tracks consecutive versions accurately and allows retrying after a failed download.
 
-## Triple stack
+## How Kez chooses a defense
 
-Tap the key before **:43** with the HUD enabled to preview the start marker. Kez stays still. Go to the marker with Katana, ready Q and W, and enough mana. Press and hold again between **:43 and :47**. Release to regain control. There is no automatic farming.
+Hover over each icon in **Main Settings -> Draft defenses** for timing and targeting conditions. These reactions use the existing switches and need no new key.
+
+| Incoming threat | Response | Limits |
+| --- | --- | --- |
+| Stifling Dagger, Acorn Shot | Face the attack with Sai E. A fallback dodge can be enabled separately. | Turn on **Auto-Dodge** and **Attack Parry (E)**. In Auto, enable E in the Sai row. |
+| Tree Throw, Anchor Smash, God's Rebuke, Boundless Strike, Starbreaker | Check the direct target, radius, cone, line or next hammer swing. Kez keeps parrying between swings while Starbreaker continues. | Only the attack is considered for parry. Stuns, knockback and splash can still apply. |
+| Charge of Darkness and Nether Strike | Aim Katana W at Spirit Breaker or a suitable tree. Time W so the hook is airborne at impact and can pull Kez afterwards. Damage and a stun are still possible. | **Hook Spirit Breaker** and **Dodge with Claw to Tree** are independent under **Auto-Dodge**. Unclear targets are skipped. |
+| Phantom Embrace | Try to start Katana R just before latch, checking the phantom's motion and nearby allies. | Too late once attached. The ultimate can go on cooldown. |
+| Blast Off! and Enchant Totem | Estimate the landing position and try to leave the area first. Aftershock must be active, including when Earthshaker casts in place. | The empowered attack is separate. A canceled leap or a miss alone should not trigger R. |
+| Viper Strike | Check available items if the projectile allows a disjoint. Otherwise time protection for impact. | Speed alone cannot turn an ordinary attack into an ultimate. |
+| Life Break and Homing Missile | Time protection for contact. Check rocket launch, movement, closing speed and alternate targets. | Kez skips Blink as a disjoint. A stationary or destroyed rocket alone should not trigger R. |
+
+For a single imminent threat, Kez can briefly reserve Katana R for contact. With orbwalking enabled, an attack in range may still fit. Canceling the cast or losing the target releases the reservation. When Manta is ready and its protection can cover the impact, Kez can wait for that window and keep R.
+
+Dodge switches are independent of combos and HP saves. Budget the full cost of R against Techies. Grimstroke’s phantom can interrupt a cast. Blast Off does not guarantee a cancellation.
 
 ## Reporting a problem
 
-Enable **Debug Combat Trace** in the **Main Settings -> Enable** gear before reproducing it. A short clip and the matching `build=17` section from `debug.log` help. Confirm the outcome in game. Disable tracing afterwards.
+Enable **Debug Combat Trace** in the **Main Settings -> Enable** gear before reproducing the issue. Find `[KezPro]` entries in the relevant session of `debug.log`. `TRACK` records a projectile, `PLAN` explains the choice, `ORDER` is a Kez Pro order, `OBSERVED` records an observed command and `EFFECT` indicates an observed effect. Compare with HP and video timing. Disable tracing afterwards.
+
+`YIELD` shows that Kez Pro deferred based on settings. It cannot confirm what another script cast. `OVERLAP` marks an R effect during the estimated flight of an observed hook or an active pull. `unknown` means order attribution was unavailable. For Spirit Breaker, `shot_dt`, `pull_dt`, `stun_dt` and `R_dt` in `CHECK` are seconds since the W order. A value of -1 means the event was not observed. `hp_low` is the largest observed health drop in that interval, regardless of damage source.
+
+For a late W on Spirit Breaker, `STOP ... own_W_not_started` means Kez tried once to clear his own unconfirmed hook during the stun. A newer order takes precedence. `SAMPLE` records timing observations for the switch and hook release.
+
+During a combo, `BEGIN silence` records the source, slot, step, orbwalk setting, whether a full dispel is possible and whether items are muted. `ORDER silence` marks an item attempt. `silence_unconfirmed` means the script stopped waiting for an unconfirmed cast of its own. `END silence` marks when the script observed the silence ending.
+
+The `CHECK kez_raptor_dance` entry for manual casts reports observed order intervals, cast phase, protection, cooldown, mana change and debuffs before and after the cast. An interval of -1 means that the corresponding order was not observed. Mana change includes regeneration and other costs.
