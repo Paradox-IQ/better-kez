@@ -2,6 +2,20 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-kez/releases/latest/download/kez_pro.lua)
 
+## v1.1.8
+
+### Русский
+- Парирование (E) в комбо: в шестерёнке Парирование (E) добавлен переключатель Выход после блока в комбо (включён по умолчанию). При зажатой клавише комбо Кез быстрее выходит из собственного автопарирования после успешного блока, если не летит следующий опасный удар. Ручное парирование и явные шаги E в слотах остаются под вашим контролем.
+- Защита вне комбо и быстрая атака в комбо: новый переключатель работает отдельно от общей Мгновенной отмены парирования. Чтобы сохранять защиту при ручной игре, но сразу переходить в атаку после блока во время комбо, выключите Мгновенную отмену парирования и оставьте Выход после блока в комбо включённым.
+- Проверка дальности урона для ручной Echo Slash (Q): в шестерёнке Ручного Q катаны по курсору добавлен переключатель Проверять дальность урона (выключен по умолчанию, чтобы сохранить привычное дальнее наведение). При включении Кез проверяет достижимость точки курсора по дальности и ширине удара до доворота и перед кастом, не тратя Q на слишком далёкую точку.
+- Совместимость: обе новые настройки сохраняются в конфигах, а все прежние профили, слоты и ваши бинды остаются без изменений.
+
+### English
+- Parry exit during combo: added Exit after block in combo under the Attack Parry (E) gear (enabled by default). While holding combo, Kez exits his own auto-parry faster after a confirmed block unless another dangerous follow-up hit is incoming. Manual parries and explicit E steps in custom slots remain under your control.
+- Guard outside combo, fast attack in combo: this setting works independently from Instant Parry Cancel. To stay guarded during manual play while immediately resuming attacks after a block in combo, turn Instant Parry Cancel off and leave Exit after block in combo on.
+- Damage range check for manual Echo Slash (Q): added Check damage range under the Manual Katana Q to cursor gear (off by default to preserve distant directional aiming). When enabled, Kez checks cursor reach and slash width before turning and before casting so Q is not spent on an unreachable point.
+- Compatibility: both new options are saved in configs, while all existing profiles, custom slots and keybinds remain unchanged.
+
 ## v1.1.7
 
 ### Русский

@@ -509,6 +509,8 @@ local localization = qLocalization.new({
 		kez_gear_manual_echo = "Manual Echo Slash",
 		kez_echo_turn_ms = "Turn time limit",
 		kez_echo_angle = "Facing tolerance",
+		kez_echo_range = "Check damage range",
+		kez_echo_range_tip = "On manual Q, check the clicked point before turning and again before casting. If it is out of reach, skip Q without chasing the cursor. Off lets you aim past the end of the slash.",
 		kez_echo_angle_tip = "Maximum angle for a settled turn. Kez still checks slash width. Lower values favor precision, higher values allow earlier casts.",
 		kez_echo_turn_ms_tip = "Maximum time to aim from the key press. Q fires as soon as Kez faces the right way.\n1000 ms = 1 second. Stop or another order cancels the turn.",
 		kez_manual_echo_cursor_tip = "Use your normal Echo Slash key. Kez turns towards the point you clicked and rechecks his facing.\nStop or another order cancels the turn. Queued casts or unsafe steps keep normal aim.\nDisable the same option in the original Kez script.",
@@ -610,7 +612,9 @@ local localization = qLocalization.new({
 		kez_pm_heavy = "Dangerous + Heavy",
 		kez_pm_all = "All Hero Hits",
 		kez_parry_cancel = "Instant Parry Cancel",
-		kez_parry_cancel_tip = "Immediately cancels parry disarm right after proc or enemy fake-swing.",
+		kez_parry_combo_cancel = "Exit after block in combo",
+		kez_parry_combo_cancel_tip = "While combo is held, end Kez Pro auto-parry after a confirmed block. Protects against incoming dangerous follow-ups. For combo only, turn off Instant Parry Cancel.",
+		kez_parry_cancel_tip = "Ends auto-parry after a block or a cancelled swing, even outside combo. Disable this to hold your guard in free play.",
 		kez_parry_swap_mode = "Parry Stance Swap",
 		kez_parry_swap_mode_tip = "Whether Auto-Parry may swap from Katana into Sai.",
 		kez_ps_auto = "Auto Swap",
@@ -1096,6 +1100,8 @@ local localization = qLocalization.new({
 		kez_gear_manual_echo = "Ручная Q катаны",
 		kez_echo_turn_ms = "Лимит доворота",
 		kez_echo_angle = "Допуск угла",
+		kez_echo_range = "Проверять дальность урона",
+		kez_echo_range_tip = "Проверяет точку клика до доворота и перед ручной Q. Если удар не достаёт, Кез не тратит Q и не бежит к курсору. Выключи, чтобы задавать направление дальним кликом.",
 		kez_echo_angle_tip = "Сколько градусов может не хватать до точного наведения. Чем меньше угол, тем точнее прицел. Больший угол позволяет ударить раньше, если хватает ширины Q.",
 		kez_echo_turn_ms_tip = "Сколько времени дать Кезу на разворот после нажатия. Как только Кез наведётся, он сразу прожмёт Q.\n1000 мс = 1 секунда. Стоп или другой приказ отменяет доворот.",
 		kez_manual_echo_cursor_tip = "Обычная клавиша Echo Slash. Кез запоминает точку нажатия и проверяет доворот.\nСтоп или другой приказ отменяет доворот. С Shift или при опасном шаге Q работает как в игре.\nВыключи такую же опцию в оригинальном скрипте Кеза.",
@@ -1197,7 +1203,9 @@ local localization = qLocalization.new({
 		kez_pm_heavy = "Опасные + сильные",
 		kez_pm_all = "Все тычки",
 		kez_parry_cancel = "Мгновенная отмена парирования",
-		kez_parry_cancel_tip = "После блока или ложного замаха отменяет парирование, чтобы Кез снова мог бить. Учитывает серию ударов Бекса.",
+		kez_parry_combo_cancel = "Выход после блока в комбо",
+		kez_parry_combo_cancel_tip = "Пока зажато комбо, Кез выходит из автопарирования после подтверждённого блока. Если следом летит опасный удар, защита сохраняется. Для отмены только в комбо выключи общую мгновенную отмену.",
+		kez_parry_cancel_tip = "Отменяет автопарирование после блока или ложного замаха, в том числе вне комбо. Выключи, чтобы сохранять защиту при ручной игре.",
 		kez_parry_swap_mode = "Свап стойки под парирование",
 		kez_parry_swap_mode_tip = "Разрешать ли автопарированию менять катану на саи.",
 		kez_ps_auto = "Автосвап",
@@ -1524,29 +1532,40 @@ local K = {
 	DB_KEY = "kez_pro",
 	CFG_PREFIX = "KEZCFG1",
 	ORDER_TAG = "kez_pro",
-	TRACE_BUILD = 34,
+	TRACE_BUILD = 35,
 	ASSASSINATE_WINDOW = 1.65,
 	FINGERPRINT_KEY = "kez_group_main",
-	VERSION = "v1.1.7",
+	VERSION = "v1.1.8",
 	CHANGELOG = {
 		ru = {
-			"Бой и доворот Echo Slash (Q): ограничены повторные попытки доворота в Авто, пользовательских слотах и побеге. Если путь перекрыт или герой не может довернуться, Авто переключается на другие доступные действия, гибкий слот переходит дальше, а строгий сохраняет порядок и показывает причину ожидания.",
-			"Восстановление комбо и конструктора: улучшен выход при неподтверждённой смене стойки (D) и сорванном старте Raptor Dance (без ложной блокировки хода), а в конструкторе убраны бесконечные повторы атаки, если замах не начинается и дистанция не сокращается.",
-			"Ручная Q по курсору и настройка угла: в шестерёнке появился ползунок Допуск угла (от 2 до 12 градусов, по умолчанию 10) с учётом ширины удара. Меньшее значение даёт выше точность, большее снижает число отмен на ходу. Точные нажатия по-прежнему срабатывают сразу, спам неготовой Q больше не ставит лишнюю паузу, а в дополнительное окно допускается экстренная защита.",
-			"Выбор цели и совместимость с Dodger: в Авто с адаптивным выбором цели при долгой недоступности врага разрешена замена на доступную цель прямо под курсором (без влияния на Удержание, слоты, тайминги изгнания, ТП и возврат после R). Улучшена работа с окнами штатного Dodger и очистка устаревших состояний после смены жизни или покупок.",
-			"Управление, HUD и производительность: исправлена обработка приказов при выделении группы юнитов и владение кнопками мыши на метках инвентаря и быстрой панели, сокращены лишние проверки предметов в бою и нагрузка от боевого журнала.",
-			"Диагностика и совместимость: расширена запись причин пауз и отказов в отладочном журнале, а все ваши конфиги, профили, слоты и бинды сохраняются без изменений.",
+			"Парирование (E) в комбо: в шестерёнке Парирование (E) добавлен переключатель Выход после блока в комбо (включён по умолчанию). При зажатой клавише комбо Кез быстрее выходит из собственного автопарирования после успешного блока, если не летит следующий опасный удар. Ручное парирование и явные шаги E в слотах остаются под вашим контролем.",
+			"Защита вне комбо и быстрая атака в комбо: новый переключатель работает отдельно от общей Мгновенной отмены парирования. Чтобы сохранять защиту при ручной игре, но сразу переходить в атаку после блока во время комбо, выключите Мгновенную отмену парирования и оставьте Выход после блока в комбо включённым.",
+			"Проверка дальности урона для ручной Echo Slash (Q): в шестерёнке Ручного Q катаны по курсору добавлен переключатель Проверять дальность урона (выключен по умолчанию, чтобы сохранить привычное дальнее наведение). При включении Кез проверяет достижимость точки курсора по дальности и ширине удара до доворота и перед кастом, не тратя Q на слишком далёкую точку.",
+			"Совместимость: обе новые настройки сохраняются в конфигах, а все прежние профили, слоты и ваши бинды остаются без изменений.",
 		},
 		en = {
-			"Combat and Echo Slash (Q) turning: capped repeated turn attempts across Auto, custom slots and Tree Escape. If the path is blocked or Kez cannot finish turning, Auto moves on to other actions, flexible slots advance, and strict slots hold the step with a clear reason.",
-			"Combo and Builder recovery: improved recovery after unconfirmed stance switches (D) and failed Raptor Dance starts (clearing stale cast locks safely), and stopped custom slots from repeating blocked attack steps endlessly when no swing starts and distance stops closing.",
-			"Manual Q aiming and angle tolerance: added a Facing tolerance slider (2 to 12 degrees, default 10) with slash-width checks under Manual Q settings. Lower values favor precision, higher values reduce cancellations while moving. Accurate clicks still fire immediately, pressing Q on cooldown no longer adds extra pauses, and emergency defenses can react during the extended turn window.",
-			"Targeting and Dodger compatibility: Adaptive Auto can switch to an available enemy directly under the cursor if the current target stays untargetable for too long (keeping Hold, custom slots, banish/TP timings and post-R focus intact). Improved built-in Dodger window handling and stale-state resets across respawns and item changes.",
-			"Controls, HUD and performance: improved group-selection order handling and mouse ownership on inventory badges and the quick panel, reduced redundant item scans in combat, and trimmed combat log overhead.",
-			"Diagnostics and compatibility: expanded pause and recovery reasons in the combat trace, while preserving all existing configs, profiles, custom slots and keybinds.",
+			"Parry exit during combo: added Exit after block in combo under the Attack Parry (E) gear (enabled by default). While holding combo, Kez exits his own auto-parry faster after a confirmed block unless another dangerous follow-up hit is incoming. Manual parries and explicit E steps in custom slots remain under your control.",
+			"Guard outside combo, fast attack in combo: this setting works independently from Instant Parry Cancel. To stay guarded during manual play while immediately resuming attacks after a block in combo, turn Instant Parry Cancel off and leave Exit after block in combo on.",
+			"Damage range check for manual Echo Slash (Q): added Check damage range under the Manual Katana Q to cursor gear (off by default to preserve distant directional aiming). When enabled, Kez checks cursor reach and slash width before turning and before casting so Q is not spent on an unreachable point.",
+			"Compatibility: both new options are saved in configs, while all existing profiles, custom slots and keybinds remain unchanged.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.8",
+			ru = {
+				"Парирование (E) в комбо: в шестерёнке Парирование (E) добавлен переключатель Выход после блока в комбо (включён по умолчанию). При зажатой клавише комбо Кез быстрее выходит из собственного автопарирования после успешного блока, если не летит следующий опасный удар. Ручное парирование и явные шаги E в слотах остаются под вашим контролем.",
+				"Защита вне комбо и быстрая атака в комбо: новый переключатель работает отдельно от общей Мгновенной отмены парирования. Чтобы сохранять защиту при ручной игре, но сразу переходить в атаку после блока во время комбо, выключите Мгновенную отмену парирования и оставьте Выход после блока в комбо включённым.",
+				"Проверка дальности урона для ручной Echo Slash (Q): в шестерёнке Ручного Q катаны по курсору добавлен переключатель Проверять дальность урона (выключен по умолчанию, чтобы сохранить привычное дальнее наведение). При включении Кез проверяет достижимость точки курсора по дальности и ширине удара до доворота и перед кастом, не тратя Q на слишком далёкую точку.",
+				"Совместимость: обе новые настройки сохраняются в конфигах, а все прежние профили, слоты и ваши бинды остаются без изменений.",
+			},
+			en = {
+				"Parry exit during combo: added Exit after block in combo under the Attack Parry (E) gear (enabled by default). While holding combo, Kez exits his own auto-parry faster after a confirmed block unless another dangerous follow-up hit is incoming. Manual parries and explicit E steps in custom slots remain under your control.",
+				"Guard outside combo, fast attack in combo: this setting works independently from Instant Parry Cancel. To stay guarded during manual play while immediately resuming attacks after a block in combo, turn Instant Parry Cancel off and leave Exit after block in combo on.",
+				"Damage range check for manual Echo Slash (Q): added Check damage range under the Manual Katana Q to cursor gear (off by default to preserve distant directional aiming). When enabled, Kez checks cursor reach and slash width before turning and before casting so Q is not spent on an unreachable point.",
+				"Compatibility: both new options are saved in configs, while all existing profiles, custom slots and keybinds remain unchanged.",
+			},
+		},
 		{
 			ver = "v1.1.7",
 			ru = {
@@ -2808,6 +2827,8 @@ do
 	ui.echo_angle = g_echo:Slider("kez_echo_angle", 2, 12, 10, "%d°")
 	ui.echo_angle:Image(K.ICONS.kez_echo_slash)
 	ui.echo_angle:ToolTip("kez_echo_angle_tip")
+	ui.echo_range = g_echo:Switch("kez_echo_range", false, K.ICONS.kez_echo_slash)
+	ui.echo_range:ToolTip("kez_echo_range_tip")
 	ui.aghs_cycle = g_sk:Switch("kez_aghs_cycle", true, "panorama/images/items/ultimate_scepter_png.vtex_c")
 	ui.aghs_cycle:ToolTip("kez_aghs_cycle_tip")
 	ui.spend = g_sk:Combo("kez_spend", { "kez_spend_fast", "kez_spend_auto", "kez_spend_low" }, 1)
@@ -2917,6 +2938,8 @@ do
 	ui.parry_mode:ToolTip("kez_parry_mode_tip")
 	ui.parry_cancel = g_par:Switch("kez_parry_cancel", true, K.ICONS.kez_shodo_sai_parry_cancel)
 	ui.parry_cancel:ToolTip("kez_parry_cancel_tip")
+	ui.parry_combo_cancel = g_par:Switch("kez_parry_combo_cancel", true, K.ICONS.kez_shodo_sai_parry_cancel)
+	ui.parry_combo_cancel:ToolTip("kez_parry_combo_cancel_tip")
 	ui.parry_swap_mode = g_par:Combo("kez_parry_swap_mode", { "kez_ps_auto", "kez_ps_aghs", "kez_ps_sai" }, 0)
 	ui.parry_swap_mode:Image(K.ICONS.kez_switch_weapons)
 	ui.parry_swap_mode:ToolTip("kez_parry_swap_mode_tip")
@@ -3268,6 +3291,7 @@ function H.sync_cfg()
 	cfg.aghs_cycle = ui.aghs_cycle:Get() == true
 	cfg.manual_echo_cursor = ui.manual_echo_cursor:Get() == true
 	cfg.echo_turn_ms = ui.echo_turn_ms:Get()
+	cfg.echo_range = ui.echo_range:Get() == true
 	cfg.echo_dot = math.cos(ui.echo_angle:Get()*0.0174532925199433)
 	if (not cfg.enable or not cfg.manual_echo_cursor) and state.tick_cache.manual_echo then
 		H.drop_manual_echo(GameRules.GetGameTime(),"disabled")
@@ -3303,6 +3327,7 @@ function H.sync_cfg()
 	cfg.auto_parry = ui.auto_parry:Get() == true
 	cfg.parry_mode = ui.parry_mode:Get()
 	cfg.parry_cancel = ui.parry_cancel:Get() == true
+	cfg.parry_combo_cancel = ui.parry_combo_cancel:Get() == true
 	cfg.parry_swap_mode = ui.parry_swap_mode:Get()
 	cfg.parry_min_dmg_pct = ui.parry_min_dmg_pct:Get()
 	cfg.parry_melee = ui.parry_melee:Get() == true
@@ -3446,6 +3471,7 @@ function H.refresh_disabled()
 	ui.manual_echo_cursor:Disabled(not on)
 	ui.echo_turn_ms:Disabled(not on or not ui.manual_echo_cursor:Get())
 	ui.echo_angle:Disabled(not on or not ui.manual_echo_cursor:Get())
+	ui.echo_range:Disabled(not on or not ui.manual_echo_cursor:Get())
 	ui.aghs_cycle:Disabled(not on)
 	ui.first_stance:Disabled(not on)
 	ui.spend:Disabled(not on)
@@ -3485,6 +3511,7 @@ function H.refresh_disabled()
 	ui.auto_parry:Disabled(not on)
 	ui.parry_mode:Disabled(not parry_on)
 	ui.parry_cancel:Disabled(not parry_on)
+	ui.parry_combo_cancel:Disabled(not parry_on)
 	ui.parry_swap_mode:Disabled(not parry_on)
 	ui.parry_min_dmg_pct:Disabled(not parry_on)
 	ui.parry_melee:Disabled(not parry_on)
@@ -3588,11 +3615,11 @@ do
 		ui.bkb_smart, ui.bkb_distance, ui.satanic_hp, ui.bloodstone_hp, ui.blade_mail_hp, ui.grenade_hp,
 		ui.blink_min_dist, ui.blink_max_dist, ui.blink_behind_e, ui.silver_edge_break, ui.mom_safe, ui.team_pipe, ui.team_crimson,
 		ui.team_greaves, ui.team_bearing, ui.team_shivas, ui.distiller_ally, ui.distiller_ally_hp,
-		ui.linken_enable, ui.linken_talon_pop, ui.reflect_safe, ui.manual_echo_cursor, ui.echo_turn_ms, ui.echo_angle, ui.aghs_cycle, ui.first_stance, ui.spend, ui.falcon_katana_swap,
+		ui.linken_enable, ui.linken_talon_pop, ui.reflect_safe, ui.manual_echo_cursor, ui.echo_turn_ms, ui.echo_angle, ui.echo_range, ui.aghs_cycle, ui.first_stance, ui.spend, ui.falcon_katana_swap,
 		ui.katana_execute, ui.katana_min_stacks, ui.katana_pre_dispel, ui.katana_shard_heal_hp, ui.raptor_mode,
 		ui.raptor_min_enemies, ui.raptor_heal_hp, ui.dance_move, ui.ravens_veil_mode, ui.ravens_veil_min_enemies,
 		ui.claw_save_for_chase, ui.escape_fallback, ui.escape_boost, ui.escape_rush, ui.auto_dodge, ui.dodge_special, ui.dodge_return, ui.dodge_return_tree, ui.dodge_tornado, ui.dodge_use_raptor, ui.dodge_use_veil,
-		ui.dodge_echo, ui.dodge_use_claw_tree, ui.dodge_claw_hero, ui.dodge_tornado_side, ui.dodge_use_items, ui.auto_parry, ui.parry_mode, ui.parry_cancel,
+		ui.dodge_echo, ui.dodge_use_claw_tree, ui.dodge_claw_hero, ui.dodge_tornado_side, ui.dodge_use_items, ui.auto_parry, ui.parry_mode, ui.parry_cancel, ui.parry_combo_cancel,
 		ui.parry_swap_mode, ui.parry_min_dmg_pct, ui.parry_melee, ui.parry_ranged, ui.auto_save, ui.save_hp_pct,
 		ui.save_use_raptor, ui.save_use_veil, ui.save_use_items, ui.bm_safe,
 		ui.rupture_safe, ui.eul_timing, ui.invis_guard,
@@ -6236,6 +6263,37 @@ do
 		return true
 	end
 
+	function H.manual_echo_point(me,ab,now)
+		if state.life_hero~=me or not owns_input(me) or not Entity.IsAbility(ab)
+			or Ability.IsHidden(ab) or H.is_ab_in_phase(ab) or (Ability.GetCooldown(ab) or 0)>0.01 then return end
+		local cursor=Input.GetWorldCursorPos()
+		local x,y=H.unit_xy(me)
+		if not x or not cursor or not cursor.x or not cursor.y then return end
+		local length=H.positive_special(ab,"katana_distance",800)
+		local dist=H.dist2d_xy(x,y,cursor.x,cursor.y)
+		if not (dist<=length) then
+			local p=state.tick_cache.manual_echo
+			if p and p.dx and p.owner==me and p.ab==ab then
+				if now>=p.at and now<=p.deadline and can_turn(me,ab,now) then end_echo_step(me,p,now,"new_point_outside")
+				else H.drop_manual_echo(now,"new_point_outside") end
+			end
+			if cfg.debug_trace then echo_log(now,{owner=me,dist=dist},"SKIP","out_of_range limit="..tostring(length)) end
+			return false
+		end
+		return {x=cursor.x,y=cursor.y,length=length,radius=H.positive_special(ab,"katana_radius",200)}
+	end
+
+	function H.manual_echo_covers(me,point)
+		local x,y=H.unit_xy(me)
+		if not x then return false end
+		local dx,dy=point.x-x,point.y-y
+		local dist=math.sqrt(dx*dx+dy*dy)
+		if dist<1 then return true end
+		if not (dist<=point.length) then return false end
+		local _,dot=facing(me,dx/dist,dy/dist,false)
+		return dot and dot>=0 and dist*dist*math.max(0,1-dot*dot)<=point.radius*point.radius
+	end
+
 	local function echo_in_lane(p,dot,remaining)
 		if not dot or dot<(cfg.echo_dot or 0.984807753) or remaining<16 then return false end
 		local length=H.positive_special(p.ab,"katana_distance",800)
@@ -6303,7 +6361,7 @@ do
 		return true
 	end
 
-	function H.aim_manual_echo(me,ab,now)
+	function H.aim_manual_echo(me,ab,now,point)
 		local tc,ord=state.tick_cache,state.orders
 		local prev=tc.manual_echo
 		if state.life_hero~=me or not owns_input(me) or not Entity.IsAbility(ab) or Ability.IsHidden(ab) then
@@ -6325,7 +6383,7 @@ do
 			if cfg.debug_trace then echo_log(now,{owner=me,pt=boots_stat(me)},"PASS","cannot_turn") end
 			return false
 		end
-		local cursor=Input.GetWorldCursorPos()
+		local cursor=point or Input.GetWorldCursorPos()
 		local x,y,z=H.unit_xy(me)
 		if not x or not cursor or not cursor.x or not cursor.y then return false end
 		local dx,dy=cursor.x-x,cursor.y-y
@@ -6339,12 +6397,13 @@ do
 		end
 		if prev and prev.dx and prev.ab==ab and prev.serial==ord.serial and now>=prev.at and now<prev.deadline
 			and now-(prev.checked_at or prev.at)<=0.45
-			and (dx*prev.dx+dy*prev.dy>0.999 or H.dist2d_xy(cursor.x,cursor.y,prev.cx,prev.cy)<=8) then
+			and (point~=nil)==(prev.point~=nil)
+			and ((not point and dx*prev.dx+dy*prev.dy>0.999) or H.dist2d_xy(cursor.x,cursor.y,prev.cx,prev.cy)<=8) then
 			tc.manual_echo=prev
 			return true
 		end
 		H.cache_fountains(me,now)
-		local p={owner=me,ab=ab,serial=ord.serial,at=now,x=x,y=y,dx=dx,dy=dy,cx=cursor.x,cy=cursor.y,
+		local p={owner=me,ab=ab,serial=ord.serial,at=now,x=x,y=y,dx=dx,dy=dy,cx=cursor.x,cy=cursor.y,point=point,
 			dist=dist,dot=dot,running=NPC.IsRunning(me)==true,pt=boots_stat(me),
 			directional=Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_DIRECTION and type(Player.PrepareUnitOrders)=="function"}
 		if tc.pt_order_at and now>=tc.pt_order_at and now-tc.pt_order_at<=0.12 then p.pt_at=tc.pt_order_at end
@@ -6413,6 +6472,7 @@ do
 		local dx,dy=p.dx,p.dy
 		local rx,ry=p.cx-x,p.cy-y
 		local remaining=math.sqrt(rx*rx+ry*ry)
+		if p.point and remaining>p.point.length then return end_echo_step(me,p,now,"left_range") end
 		if p.dist>=128 and remaining>32 and rx*dx+ry*dy>0 then dx,dy=rx/remaining,ry/remaining end
 		local mana=NPC.GetMana(me) or 0
 		if not H.ab_ready(p.ab,mana,now) then
@@ -6463,6 +6523,7 @@ do
 			end
 			return true
 		end
+		if p.point and not H.manual_echo_covers(me,p.point) then return end_echo_step(me,p,now,"outside_slash") end
 		if not H.issue_cast_no_target(me,p.ab,now,false,"manual_echo") then
 			return end_echo_step(me,p,now,"order_refused")
 		end
@@ -6647,16 +6708,6 @@ function H.on_prepare_unit_orders(data)
 		and H.observe_defense_order(me,data,id,is_human,now) then return false end
 	local is_stop = (o == uo.DOTA_UNIT_ORDER_STOP or o == uo.DOTA_UNIT_ORDER_HOLD_POSITION)
 	local is_move = (o == uo.DOTA_UNIT_ORDER_MOVE_TO_POSITION or (uo.DOTA_UNIT_ORDER_MOVE_TO_TARGET and o == uo.DOTA_UNIT_ORDER_MOVE_TO_TARGET))
-	if (state.tick_cache.dance or state.tick_cache.dance_pin) and (is_cast or is_stop or is_move or H.order_takes_control(o,uo)) then
-		H.drop_dance()
-	end
-	if is_cast and not local_order and not data.queue and o == uo.DOTA_UNIT_ORDER_CAST_TARGET
-		and data.ability and Entity.IsAbility(data.ability) and data.ability == state.ab.katana
-		and Ability.GetName(data.ability) == "kez_kazurai_katana" and not H.is_ab_in_phase(data.ability)
-		and (not NPC.HasShard(me) or Ability.IsHidden(data.ability) or (Ability.GetCooldown(data.ability) or 0) > H.get_ping()+0.16) then
-		return true
-	end
-	if state.tick_cache.walk and (is_cast or is_stop or is_move or H.order_takes_control(o, uo)) then state.tick_cache.walk = nil end
 	local queued = data.queue or (is_human and H.manual_shift_held())
 	local manual_echo = is_human and not queued and o == uo.DOTA_UNIT_ORDER_CAST_NO_TARGET
 		and data.ability and data.ability == state.ab.echo
@@ -6668,6 +6719,21 @@ function H.on_prepare_unit_orders(data)
 			or (NPC.GetMana(me) or 0)<(Ability.GetManaCost(data.ability) or 0)) then
 		return true
 	end
+	local checked_point
+	if manual_echo and cfg.manual_echo_cursor and cfg.echo_range then
+		checked_point=H.manual_echo_point(me,data.ability,now)
+		if checked_point==false then return false end
+	end
+	if (state.tick_cache.dance or state.tick_cache.dance_pin) and (is_cast or is_stop or is_move or H.order_takes_control(o,uo)) then
+		H.drop_dance()
+	end
+	if is_cast and not local_order and not data.queue and o == uo.DOTA_UNIT_ORDER_CAST_TARGET
+		and data.ability and Entity.IsAbility(data.ability) and data.ability == state.ab.katana
+		and Ability.GetName(data.ability) == "kez_kazurai_katana" and not H.is_ab_in_phase(data.ability)
+		and (not NPC.HasShard(me) or Ability.IsHidden(data.ability) or (Ability.GetCooldown(data.ability) or 0) > H.get_ping()+0.16) then
+		return true
+	end
+	if state.tick_cache.walk and (is_cast or is_stop or is_move or H.order_takes_control(o, uo)) then state.tick_cache.walk = nil end
 	if queued or is_move or is_stop or is_cast or H.order_takes_control(o,uo) then
 		local tc=state.tick_cache
 		tc.pending_hook,tc.hook_measure,tc.d_sample_at=nil,nil,nil
@@ -6721,7 +6787,13 @@ function H.on_prepare_unit_orders(data)
 				end
 			end
 		end
-		if manual_echo then turning,aligned_echo = H.aim_manual_echo(me, data.ability, now) end
+		if manual_echo then
+			turning,aligned_echo=H.aim_manual_echo(me,data.ability,now,checked_point)
+			if checked_point and not turning and not H.manual_echo_covers(me,checked_point) then
+				H.defense_log(now,"SKIP","manual_Q","outside_slash")
+				return false
+			end
+		end
 		if not turning then ord.observed_cast[data.ability] = now + ttl end
 		if is_human and not state.tick_cache.manual_echo then
 			H.guard_manual_cast(me, data.ability, ab_nm, now, queued, prior, aligned_echo)
@@ -14071,12 +14143,14 @@ function H.cfg_schema()
 		{ k = "mec", w = "manual_echo_cursor", t = "b", def = true },
 		{ k = "mqt", w = "echo_turn_ms", t = "i", def = 1000, min = 450, max = 1000 },
 		{ k = "mqa", w = "echo_angle", t = "i", def = 10, min = 2, max = 12 },
+		{ k = "mqr", w = "echo_range", t = "b", def = false },
 		{ k = "qhp", w = "quick_panel", t = "b", def = true },
 		{ k = "dgt", w = "dodge_return_tree", t = "b", def = true },
 		{ k = "di", w = "dodge_use_items", t = "b", def = true },
 		{ k = "ap", w = "auto_parry", t = "b", def = true },
 		{ k = "pm", w = "parry_mode", t = "i", def = 0, min = 0, max = 2 },
 		{ k = "pc", w = "parry_cancel", t = "b", def = true },
+		{ k = "pcc", w = "parry_combo_cancel", t = "b", def = true },
 		{ k = "psm", w = "parry_swap_mode", t = "i", def = 0, min = 0, max = 2 },
 		{ k = "pmd", w = "parry_min_dmg_pct", t = "i", def = 18, min = 6, max = 35 },
 		{ k = "pml", w = "parry_melee", t = "b", def = true },
@@ -19167,6 +19241,7 @@ function H.parry_spell(me, own, thr, now, ping, stance, z, threats)
 	state.parry_started_at, state.parry_procced_at, state.parry_expected_at = now, -999, now + thr.rem
 	state.parry_src, state.parry_kind = thr.src, thr.strike and "strike" or "proj"
 	state.parry_external, state.parry_own = false, true
+	state.tick_cache.parry_block_at=nil
 	tc.hammer = thr.strike and rec.swings and rec or nil
 	if not thr.strike then
 		local expected = now + ping + (Ability.GetCastPoint(parry, true) or 0)
@@ -20180,6 +20255,7 @@ function H.on_parry_mark(me, unit, now)
 	if since < 0 or now > expected + 0.12 or (not H.is_parrying(me) and since > H.get_ping() + 0.30) then return end
 	local kind = state.parry_kind
 	if kind == "strike" then
+		state.tick_cache.parry_block_at=now
 		if not H.hammer_guard(now) then state.parry_expected_at, state.parry_procced_at = 0, now end
 		return
 	end
@@ -20199,6 +20275,7 @@ function H.on_parry_mark(me, unit, now)
 		if first and earlier_parry_hit(me, now, records[match], first) then return end
 		records[match] = nil
 	end
+	state.tick_cache.parry_block_at=now
 	if not H.parry_next_hit(me, now) then state.parry_procced_at = now end
 end
 
@@ -20331,17 +20408,24 @@ function H.tick_auto_parry(me, in_combo, now, flight)
 			state.tick_cache.parry_seen_at = state.parry_started_at
 			for _, rec in pairs(state.incoming) do rec.parry_serial = nil end
 		end
-		if cfg.parry_cancel and state.parry_own and not state.parry_external and not NPC.HasModifier(me, "modifier_bex_madness_debuff")
+		local tc=state.tick_cache
+		local hit=tc.parry_block_at
+		local combo_release=in_combo and state.active_mode=="COMBO" and cfg.parry_combo_cancel and cfg.auto_parry
+			and hit and now>=hit and hit>=(state.parry_started_at or -999)-0.02
+			and not tc.manual_cast and not tc.manual_echo and not H.defense_ui_busy() and not H.foreign_busy(me,now)
+		if (cfg.parry_cancel or combo_release) and state.parry_own and not state.parry_external and not NPC.HasModifier(me, "modifier_bex_madness_debuff")
 			and now >= (state.manual_pause_until or 0) then
-			local procced = (state.parry_procced_at or -999) >= (state.parry_started_at or -999) - 0.02 and (now - state.parry_procced_at) <= 0.40
-			local awaiting_impact = ((state.parry_expected_at or 0) > 0 and now < state.parry_expected_at + 0.06) or H.hammer_guard(now)
+			local procced = combo_release or ((state.parry_procced_at or -999) >= (state.parry_started_at or -999) - 0.02 and (now - state.parry_procced_at) <= 0.40)
+			local awaiting_impact = H.hammer_guard(now) or (not combo_release and (state.parry_expected_at or 0)>0 and now<state.parry_expected_at+0.06)
 			if not awaiting_impact and H.parry_next_hit(me, now) then
 				awaiting_impact = true
 				state.parry_procced_at = -999
 			end
-			local safe_cancel = not awaiting_impact and (procced or now - (state.parry_started_at or 0) >= 0.14)
+			local safe_cancel = not awaiting_impact and (procced or (cfg.parry_cancel and now - (state.parry_started_at or 0) >= 0.14))
 			if safe_cancel and ab.parry_cancel and H.ab_ready(ab.parry_cancel, 0, now) then
-				if H.issue_cast_no_target(me, ab.parry_cancel, now, false, procced and "parry_proc_cancel" or "parry_fake_cancel") then
+				local reason=combo_release and "parry_combo_proc" or (procced and "parry_proc_cancel" or "parry_fake_cancel")
+				if H.issue_cast_no_target(me, ab.parry_cancel, now, false, reason) then
+					tc.parry_block_at=nil
 					state.parry_own = false
 					state.parry_external = false
 					state.parry_expected_at = 0
@@ -20441,6 +20525,7 @@ function H.tick_auto_parry(me, in_combo, now, flight)
 			state.parry_kind = threat.is_ranged and "ranged" or "melee"
 			state.parry_external = false
 			state.parry_own = true
+			state.tick_cache.parry_block_at=nil
 			return true
 		end
 	end
@@ -25382,6 +25467,14 @@ end
 function script.OnModifierUpdate(unit, mod)
 	if not state.is_hero_active or not unit then return end
 	H.invalidate_unit_snapshot(unit)
+	if state.parry_own and not state.parry_external and unit==state.parry_src and mod and state.life_hero
+		and type(Modifier.GetLastAppliedTime)=="function" and Modifier.GetName(mod)=="modifier_kez_shodo_sai_mark"
+		and Modifier.GetCaster(mod)==state.life_hero then
+		local now=GameRules.GetGameTime()
+		local applied=Modifier.GetLastAppliedTime(mod)
+		if applied and applied>=(state.parry_started_at or -999) and applied>(state.tick_cache.parry_block_at or -999)
+			and now>=applied and now-applied<=0.10 then H.on_parry_mark(state.life_hero,unit,now) end
+	end
 	if unit == state.life_hero and mod and state.return_watch then
 		H.return_modifier(unit, mod, Modifier.GetName(mod), false)
 	end

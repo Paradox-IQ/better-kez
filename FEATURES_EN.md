@@ -1,8 +1,8 @@
-# Kez Pro 1.1.7 · Player guide
+# Kez Pro 1.1.8 · Player guide
 
 [Русский](FEATURES.md) · English
 
-This guide covers **v1.1.7**. Reload Lua in Umbrella after replacing the script.
+This guide covers **v1.1.8**. Reload Lua in Umbrella after replacing the script.
 
 **Upgrading from 1.1.0** removes the triple-stack bind and the experimental head-on Tornado hook. Hook Spirit Breaker and Side hook vs Tornado have independent switches. Neither inherits the old Invoker setting.
 
@@ -108,9 +108,12 @@ After the strikes, Kez resumes the original target if it is alive, visible and w
 
 The same gear includes **Facing tolerance** from 2 to 12°, with 10° as the default. Lower values favor precision. A wider angle can release Q sooner after turning if the slash is wide enough. Auto, slot and escape turns are limited to two attempts. If the turn fails, Auto can use another action. A flexible slot may skip the step while a strict slot keeps your order and shows a reason.
 
+**Check damage range** in the manual Q gear is off by default. A distant click sets the direction. Turn this on to skip Q if the clicked point is beyond the slash. Kez checks distance before turning and checks the original point against the damage area again before casting. This does not predict an enemy’s movement. Shift and automatic actions are unaffected.
+
 Check individual switches under **Dodge, Parry & Save**.
 
 - **Attack Parry (E)** checks turn time, stance change, cooldown and mana before reserving a parry against Phantom Assassin’s dagger. If the parry fails to start and the projectile is still approaching, an item may be available as a fallback. Against Stifling Dagger, Kez allows up to four ticks for confirmation when there is still time for a retry.
+- **Exit after block in combo** in the **Attack Parry (E)** gear is on by default. To keep your guard outside combo, disable **Instant Parry Cancel** and leave this option on. While combo is held, Kez Pro ends its own auto-parry after a confirmed block unless a dangerous follow-up is expected. Manual E and explicit parry steps in slots remain under your control.
 - **Auto Dodge** checks whether a sidestep, Q or Claw to a tree clears a line. To disjoint an eligible projectile it compares Flicker, Blink and Manta by cooldown, mana, turn and time to impact. Disabled inventory items stay disabled.
 - **Assassinate**. A targeting mark may disappear without a shot. Raven’s Veil cannot hide Kez from the bullet. When a dangerous shot has no cheaper answer, Kez can time Katana R for the first 0.2 s of protection. Latency and stance affect that window. Other nearby attackers may separately trigger a heal.
 - **Glimpse and X Marks the Spot** handles returns. **Claw to a tree vs Glimpse** has a separate switch. From Sai, Kez prepares Katana early for Glimpse. A tree with an open window takes priority over one that requires waiting. If a tree is about to become too close, Kez can use an available Q instead.
