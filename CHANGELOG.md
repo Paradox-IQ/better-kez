@@ -2,6 +2,20 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-kez/releases/latest/download/kez_pro.lua)
 
+## v1.1.6
+
+### Русский
+- Доработано ручное применение Echo Slash (Q) по курсору: максимальный лимит доворота увеличен до 1 секунды по умолчанию, а в шестерёнке настройки появился ползунок Лимит доворота (от 450 до 1000 мс, сохраняется в конфигах).
+- Без искусственной задержки: увеличение лимита даёт Кезу больше запаса только в сложных разворотах на бегу. Как только герой смотрит в точку клика, Q срабатывает мгновенно, а точные и почти точные нажатия не становятся медленнее.
+- Стабильнее разворот и подтверждение каста: добавлена дополнительная короткая доводка направления при заминке поворота (в рамках прежней дистанции и безопасного пути), улучшено ожидание подтверждения способности, а повторное нажатие в ту же сторону не сбивает уже идущий разворот.
+- Стоп, любой новый ручной приказ и защита сохраняют полный приоритет. Автокомбо, остальные настройки и все ваши бинды остаются без изменений.
+
+### English
+- Refined manual Echo Slash (Q) aiming toward the cursor: increased the default turn limit to 1 second and added a Turn time limit slider under its gear (450 to 1000 ms, saved in configs).
+- No artificial cast delay: the longer limit only gives Kez extra room on tough turns while moving. As soon as Kez faces the click point, Q casts immediately, so accurate and near-accurate clicks stay just as fast.
+- More reliable turns and cast confirmation: added one extra short directional correction if a turn stalls (within the same travel limit and safe path), improved cast-confirmation waiting, and prevented repeat presses in the same direction from resetting an active turn.
+- Stop, any new player order and active defenses keep full priority. Auto combos, existing settings and all your keybinds remain intact.
+
 ## v1.1.5
 
 ### Русский

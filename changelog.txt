@@ -1,11 +1,11 @@
-[v1.1.5]
+[v1.1.6]
 ru:
-- Добавлено упреждающее применение Kazurai Katana (E) до развеивания кровотечения в режиме Авто против Legion Commander (Press the Attack), Abaddon (Aphotic Shield) и Slark (Dark Pact).
-- Адаптивный порог и тайминги: когда у цели готово развеивание, в катане учитывается полный порог накопленного урона (по умолчанию 350), а во время каста W или задержки до волн Dark Pact хватает половины (минимум 100) с возможностью сменить стойку. Во время уже идущих волн Dark Pact лишняя E не тратится.
-- Учитываются готовность и мана врага, отсутствие контроля на цели, пинг, разворот, дистанция, время смены стойки и порог пассивного Borrowed Time у Abaddon.
-- В настройках умной Katana (E) появился переключатель E до развеивания (включён по умолчанию, сохраняется в конфигах). Ручные слоты, все ваши настройки и бинды остаются без изменений.
+- Доработано ручное применение Echo Slash (Q) по курсору: максимальный лимит доворота увеличен до 1 секунды по умолчанию, а в шестерёнке настройки появился ползунок Лимит доворота (от 450 до 1000 мс, сохраняется в конфигах).
+- Без искусственной задержки: увеличение лимита даёт Кезу больше запаса только в сложных разворотах на бегу. Как только герой смотрит в точку клика, Q срабатывает мгновенно, а точные и почти точные нажатия не становятся медленнее.
+- Стабильнее разворот и подтверждение каста: добавлена дополнительная короткая доводка направления при заминке поворота (в рамках прежней дистанции и безопасного пути), улучшено ожидание подтверждения способности, а повторное нажатие в ту же сторону не сбивает уже идущий разворот.
+- Стоп, любой новый ручной приказ и защита сохраняют полный приоритет. Автокомбо, остальные настройки и все ваши бинды остаются без изменений.
 en:
-- Added preemptive Kazurai Katana (E) before bleed dispels in Auto mode against Legion Commander (Press the Attack), Abaddon (Aphotic Shield) and Slark (Dark Pact).
-- Adaptive threshold and timing: when a target has a dispel ready, Katana stance uses the full bleed threshold (350 by default), while an observed cast or the delay before Dark Pact pulses uses half (minimum 100) and can swap stances. Ongoing Dark Pact pulses do not trigger extra E casts.
-- Checks the target's cooldown, mana and disables along with ping, turn time, range, stance swap delay and Abaddon's passive Borrowed Time threshold.
-- Added the E before dispel toggle under Smart Katana (E) settings (enabled by default and saved in configs). Custom slots, existing settings and all your keybinds remain intact.
+- Refined manual Echo Slash (Q) aiming toward the cursor: increased the default turn limit to 1 second and added a Turn time limit slider under its gear (450 to 1000 ms, saved in configs).
+- No artificial cast delay: the longer limit only gives Kez extra room on tough turns while moving. As soon as Kez faces the click point, Q casts immediately, so accurate and near-accurate clicks stay just as fast.
+- More reliable turns and cast confirmation: added one extra short directional correction if a turn stalls (within the same travel limit and safe path), improved cast-confirmation waiting, and prevented repeat presses in the same direction from resetting an active turn.
+- Stop, any new player order and active defenses keep full priority. Auto combos, existing settings and all your keybinds remain intact.

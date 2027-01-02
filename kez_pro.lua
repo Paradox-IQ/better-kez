@@ -506,6 +506,9 @@ local localization = qLocalization.new({
 
 		kez_combo_abilities = "Combo Abilities",
 		kez_manual_echo_cursor = "Manual Katana Q to cursor",
+		kez_gear_manual_echo = "Manual Echo Slash",
+		kez_echo_turn_ms = "Turn time limit",
+		kez_echo_turn_ms_tip = "Maximum time to aim from the key press. Q fires as soon as Kez faces the right way.\n1000 ms = 1 second. Stop or another order cancels the turn.",
 		kez_manual_echo_cursor_tip = "Use your normal Echo Slash key. Kez turns towards the point you clicked and rechecks his facing.\nStop or another order cancels the turn. Queued casts or unsafe steps keep normal aim.\nDisable the same option in the original Kez script.",
 		kez_combo_abilities_tip = "Auto permissions. Katana R also permits dodging with Raptor. To parry in Auto,\nenable Sai E and Attack Parry. Manual slots and Escape have separate controls.",
 		kez_aghs_cycle = "Aghs 3s Cycle",
@@ -1086,6 +1089,9 @@ local localization = qLocalization.new({
 
 		kez_combo_abilities = "Способности в комбо",
 		kez_manual_echo_cursor = "Ручной Q катаны по курсору",
+		kez_gear_manual_echo = "Ручная Q катаны",
+		kez_echo_turn_ms = "Лимит доворота",
+		kez_echo_turn_ms_tip = "Сколько времени дать Кезу на разворот после нажатия. Как только Кез наведётся, он сразу прожмёт Q.\n1000 мс = 1 секунда. Стоп или другой приказ отменяет доворот.",
 		kez_manual_echo_cursor_tip = "Обычная клавиша Echo Slash. Кез запоминает точку нажатия и проверяет доворот.\nСтоп или другой приказ отменяет доворот. С Shift или при опасном шаге Q работает как в игре.\nВыключи такую же опцию в оригинальном скрипте Кеза.",
 		kez_combo_abilities_tip = "Разрешения для \"Авто\". R катаны также разрешает додж ультой.\nДля E в саях включи \"Парирование\" в защите. У побега и ручных слотов свои настройки.",
 		kez_aghs_cycle = "Цикл Аганима (3с)",
@@ -1510,25 +1516,40 @@ local K = {
 	DB_KEY = "kez_pro",
 	CFG_PREFIX = "KEZCFG1",
 	ORDER_TAG = "kez_pro",
-	TRACE_BUILD = 32,
+	TRACE_BUILD = 33,
 	ASSASSINATE_WINDOW = 1.65,
 	FINGERPRINT_KEY = "kez_group_main",
-	VERSION = "v1.1.5",
+	VERSION = "v1.1.6",
 	CHANGELOG = {
 		ru = {
-			"Добавлено упреждающее применение Kazurai Katana (E) до развеивания кровотечения в режиме Авто против Legion Commander (Press the Attack), Abaddon (Aphotic Shield) и Slark (Dark Pact).",
-			"Адаптивный порог и тайминги: когда у цели готово развеивание, в катане учитывается полный порог накопленного урона (по умолчанию 350), а во время каста W или задержки до волн Dark Pact хватает половины (минимум 100) с возможностью сменить стойку. Во время уже идущих волн Dark Pact лишняя E не тратится.",
-			"Учитываются готовность и мана врага, отсутствие контроля на цели, пинг, разворот, дистанция, время смены стойки и порог пассивного Borrowed Time у Abaddon.",
-			"В настройках умной Katana (E) появился переключатель E до развеивания (включён по умолчанию, сохраняется в конфигах). Ручные слоты, все ваши настройки и бинды остаются без изменений.",
+			"Доработано ручное применение Echo Slash (Q) по курсору: максимальный лимит доворота увеличен до 1 секунды по умолчанию, а в шестерёнке настройки появился ползунок Лимит доворота (от 450 до 1000 мс, сохраняется в конфигах).",
+			"Без искусственной задержки: увеличение лимита даёт Кезу больше запаса только в сложных разворотах на бегу. Как только герой смотрит в точку клика, Q срабатывает мгновенно, а точные и почти точные нажатия не становятся медленнее.",
+			"Стабильнее разворот и подтверждение каста: добавлена дополнительная короткая доводка направления при заминке поворота (в рамках прежней дистанции и безопасного пути), улучшено ожидание подтверждения способности, а повторное нажатие в ту же сторону не сбивает уже идущий разворот.",
+			"Стоп, любой новый ручной приказ и защита сохраняют полный приоритет. Автокомбо, остальные настройки и все ваши бинды остаются без изменений.",
 		},
 		en = {
-			"Added preemptive Kazurai Katana (E) before bleed dispels in Auto mode against Legion Commander (Press the Attack), Abaddon (Aphotic Shield) and Slark (Dark Pact).",
-			"Adaptive threshold and timing: when a target has a dispel ready, Katana stance uses the full bleed threshold (350 by default), while an observed cast or the delay before Dark Pact pulses uses half (minimum 100) and can swap stances. Ongoing Dark Pact pulses do not trigger extra E casts.",
-			"Checks the target's cooldown, mana and disables along with ping, turn time, range, stance swap delay and Abaddon's passive Borrowed Time threshold.",
-			"Added the E before dispel toggle under Smart Katana (E) settings (enabled by default and saved in configs). Custom slots, existing settings and all your keybinds remain intact.",
+			"Refined manual Echo Slash (Q) aiming toward the cursor: increased the default turn limit to 1 second and added a Turn time limit slider under its gear (450 to 1000 ms, saved in configs).",
+			"No artificial cast delay: the longer limit only gives Kez extra room on tough turns while moving. As soon as Kez faces the click point, Q casts immediately, so accurate and near-accurate clicks stay just as fast.",
+			"More reliable turns and cast confirmation: added one extra short directional correction if a turn stalls (within the same travel limit and safe path), improved cast-confirmation waiting, and prevented repeat presses in the same direction from resetting an active turn.",
+			"Stop, any new player order and active defenses keep full priority. Auto combos, existing settings and all your keybinds remain intact.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.6",
+			ru = {
+				"Доработано ручное применение Echo Slash (Q) по курсору: максимальный лимит доворота увеличен до 1 секунды по умолчанию, а в шестерёнке настройки появился ползунок Лимит доворота (от 450 до 1000 мс, сохраняется в конфигах).",
+				"Без искусственной задержки: увеличение лимита даёт Кезу больше запаса только в сложных разворотах на бегу. Как только герой смотрит в точку клика, Q срабатывает мгновенно, а точные и почти точные нажатия не становятся медленнее.",
+				"Стабильнее разворот и подтверждение каста: добавлена дополнительная короткая доводка направления при заминке поворота (в рамках прежней дистанции и безопасного пути), улучшено ожидание подтверждения способности, а повторное нажатие в ту же сторону не сбивает уже идущий разворот.",
+				"Стоп, любой новый ручной приказ и защита сохраняют полный приоритет. Автокомбо, остальные настройки и все ваши бинды остаются без изменений.",
+			},
+			en = {
+				"Refined manual Echo Slash (Q) aiming toward the cursor: increased the default turn limit to 1 second and added a Turn time limit slider under its gear (450 to 1000 ms, saved in configs).",
+				"No artificial cast delay: the longer limit only gives Kez extra room on tough turns while moving. As soon as Kez faces the click point, Q casts immediately, so accurate and near-accurate clicks stay just as fast.",
+				"More reliable turns and cast confirmation: added one extra short directional correction if a turn stalls (within the same travel limit and safe path), improved cast-confirmation waiting, and prevented repeat presses in the same direction from resetting an active turn.",
+				"Stop, any new player order and active defenses keep full priority. Auto combos, existing settings and all your keybinds remain intact.",
+			},
+		},
 		{
 			ver = "v1.1.5",
 			ru = {
@@ -2749,6 +2770,10 @@ do
 	ui.combo_abilities:ToolTip("kez_combo_abilities_tip")
 	ui.manual_echo_cursor = g_sk:Switch("kez_manual_echo_cursor", true, K.ICONS.kez_echo_slash)
 	ui.manual_echo_cursor:ToolTip("kez_manual_echo_cursor_tip")
+	local g_echo = ui.manual_echo_cursor:Gear("kez_gear_manual_echo", "\u{f0c9}")
+	ui.echo_turn_ms = g_echo:Slider("kez_echo_turn_ms", 450, 1000, 1000, "%d ms")
+	ui.echo_turn_ms:Image(K.ICONS.kez_echo_slash)
+	ui.echo_turn_ms:ToolTip("kez_echo_turn_ms_tip")
 	ui.aghs_cycle = g_sk:Switch("kez_aghs_cycle", true, "panorama/images/items/ultimate_scepter_png.vtex_c")
 	ui.aghs_cycle:ToolTip("kez_aghs_cycle_tip")
 	ui.spend = g_sk:Combo("kez_spend", { "kez_spend_fast", "kez_spend_auto", "kez_spend_low" }, 1)
@@ -3208,7 +3233,10 @@ function H.sync_cfg()
 
 	cfg.aghs_cycle = ui.aghs_cycle:Get() == true
 	cfg.manual_echo_cursor = ui.manual_echo_cursor:Get() == true
-	if not cfg.enable or not cfg.manual_echo_cursor then state.tick_cache.manual_echo = nil end
+	cfg.echo_turn_ms = ui.echo_turn_ms:Get()
+	if (not cfg.enable or not cfg.manual_echo_cursor) and state.tick_cache.manual_echo then
+		H.drop_manual_echo(GameRules.GetGameTime(),"disabled")
+	end
 	cfg.first_stance = ui.first_stance:Get()
 	cfg.spend = ui.spend:Get()
 	cfg.falcon_katana_swap = ui.falcon_katana_swap:Get() == true
@@ -3381,6 +3409,7 @@ function H.refresh_disabled()
 
 	ui.combo_abilities:Disabled(not on)
 	ui.manual_echo_cursor:Disabled(not on)
+	ui.echo_turn_ms:Disabled(not on or not ui.manual_echo_cursor:Get())
 	ui.aghs_cycle:Disabled(not on)
 	ui.first_stance:Disabled(not on)
 	ui.spend:Disabled(not on)
@@ -3523,7 +3552,7 @@ do
 		ui.bkb_smart, ui.bkb_distance, ui.satanic_hp, ui.bloodstone_hp, ui.blade_mail_hp, ui.grenade_hp,
 		ui.blink_min_dist, ui.blink_max_dist, ui.blink_behind_e, ui.silver_edge_break, ui.mom_safe, ui.team_pipe, ui.team_crimson,
 		ui.team_greaves, ui.team_bearing, ui.team_shivas, ui.distiller_ally, ui.distiller_ally_hp,
-		ui.linken_enable, ui.linken_talon_pop, ui.reflect_safe, ui.manual_echo_cursor, ui.aghs_cycle, ui.first_stance, ui.spend, ui.falcon_katana_swap,
+		ui.linken_enable, ui.linken_talon_pop, ui.reflect_safe, ui.manual_echo_cursor, ui.echo_turn_ms, ui.aghs_cycle, ui.first_stance, ui.spend, ui.falcon_katana_swap,
 		ui.katana_execute, ui.katana_min_stacks, ui.katana_pre_dispel, ui.katana_shard_heal_hp, ui.raptor_mode,
 		ui.raptor_min_enemies, ui.raptor_heal_hp, ui.dance_move, ui.ravens_veil_mode, ui.ravens_veil_min_enemies,
 		ui.claw_save_for_chase, ui.escape_fallback, ui.escape_boost, ui.escape_rush, ui.auto_dodge, ui.dodge_special, ui.dodge_return, ui.dodge_return_tree, ui.dodge_tornado, ui.dodge_use_raptor, ui.dodge_use_veil,
@@ -5992,7 +6021,7 @@ do
 		local p=tc.manual_echo
 		if not p then return end
 		tc.manual_echo=nil
-		if tc.manual_guard==p.deadline then tc.manual_guard=nil end
+		if tc.manual_guard==(p.precise_until or p.deadline) then tc.manual_guard=nil end
 		if p.dx then echo_log(now,p,"CANCEL",why) end
 	end
 
@@ -6020,7 +6049,11 @@ do
 		local origin=Vector(x,y,z)
 		local travel=p.running and 120 or 48
 		if p.directional then travel=p.running and 172 or 112 end
-		if retry then travel=math.min(travel,64) end
+		if retry then
+			local left=(p.running and 192 or 128)-H.dist2d_xy(x,y,p.x,p.y)
+			if left<18 then return end
+			travel=math.min(travel,64,left)
+		end
 		local limit=math.max(18,math.min(p.dist,travel))
 		local bx,by=x,y
 		if p.directional and p.dist>=300 and NPC.IsRunning(me) then
@@ -6066,7 +6099,7 @@ do
 		if tc==state.tick_cache and tc.manual_echo==p then
 			p.serial=state.orders.serial
 			tc.walk=nil
-			echo_log(now,p,p.corrected and "CORRECT" or "TURN",p.directional and "direction" or "step")
+			echo_log(now,p,p.final_turn and "REALIGN" or (p.corrected and "CORRECT" or "TURN"),p.directional and "direction" or "step")
 		end
 		return true
 	end
@@ -6103,10 +6136,11 @@ do
 		local aligned,dot=facing(me,dx,dy,dist>=600)
 		if aligned~=false then
 			if cfg.debug_trace then echo_log(now,{owner=me,dist=dist,dot=dot,pt=boots_stat(me)},"PASS","native_facing") end
-			return false
+			return false,aligned==true
 		end
 		if prev and prev.dx and prev.ab==ab and prev.serial==ord.serial and now>=prev.at and now<prev.deadline
-			and dx*prev.dx+dy*prev.dy>0.999 then
+			and now-(prev.checked_at or prev.at)<=0.45
+			and (dx*prev.dx+dy*prev.dy>0.999 or H.dist2d_xy(cursor.x,cursor.y,prev.cx,prev.cy)<=8) then
 			tc.manual_echo=prev
 			return true
 		end
@@ -6119,9 +6153,11 @@ do
 		if not pos then echo_log(now,p,"PASS","unsafe_or_blocked") return false end
 		local turn=type(NPC.GetTimeToFacePosition)=="function" and NPC.GetTimeToFacePosition(me,pos) or 0
 		local ping=H.get_ping()
-		if not (turn>=0 and turn+ping<0.65) then return false end
+		local window=H.clamp(cfg.echo_turn_ms or 1000,450,1000)*0.001
+		if not (turn>=0 and turn+ping<window) then return false end
 		local tick=H.defense_tick()
-		p.deadline=now+H.clamp((turn+ping+0.125+tick)*1.25,0.45,0.65)
+		p.deadline=now+window
+		p.precise_until=math.min(p.deadline,now+H.clamp((turn+ping+0.125+tick)*1.25,0.45,0.65))
 		p.adjust_at=now+math.max(4*tick,ping+0.06)
 		return send_turn(me,p,pos,now)
 	end
@@ -6144,6 +6180,11 @@ do
 		if not p.dx then
 			if phase and not p.saw_phase then
 				p.saw_phase=true
+				local finish=now+(Ability.GetCastPoint(p.ab,true) or 0)+2*H.defense_tick()
+				if finish>p.deadline then
+					if tc.manual_guard==p.deadline then tc.manual_guard=finish end
+					p.deadline=finish
+				end
 				echo_log(now,p,"ACK","phase")
 			end
 			if paid and not phase or now>p.deadline then
@@ -6153,12 +6194,14 @@ do
 			end
 			return true
 		end
-		if now>p.deadline+0.067 then H.drop_manual_echo(now,"turn_timeout") return false end
+		if now-(p.checked_at or p.at)>0.45 then H.drop_manual_echo(now,"stale_turn") return false end
+		p.checked_at=now
 		if phase or paid then H.drop_manual_echo(now,"already_cast") return false end
 		if not cfg.manual_echo_cursor or not owns_input(me) or not can_turn(me,p.ab,now) then
 			H.drop_manual_echo(now,"control_or_defense")
 			return false
 		end
+		if now>p.deadline then return end_echo_step(me,p,now,"turn_timeout") end
 		local x,y,z=H.unit_xy(me)
 		local moved=x and H.dist2d_xy(x,y,p.x,p.y)
 		local budget=p.running and 192 or 128
@@ -6170,37 +6213,51 @@ do
 		local rx,ry=p.cx-x,p.cy-y
 		local remaining=math.sqrt(rx*rx+ry*ry)
 		if p.dist>=128 and remaining>32 and rx*dx+ry*dy>0 then dx,dy=rx/remaining,ry/remaining end
-		if not H.ab_ready(p.ab,NPC.GetMana(me),now) then
+		local mana=NPC.GetMana(me) or 0
+		if not H.ab_ready(p.ab,mana,now) then
 			if not p.ready_until then
 				local pt=p.pt_at~=nil
 				p.ready_until=math.min(p.deadline,now+(pt and math.min(0.16,H.get_ping()+0.08) or 2*H.defense_tick()))
 				echo_log(now,p,"WAIT",pt and "treads" or "not_ready")
 			end
+			if now<p.deadline and NPC.IsTurning and NPC.IsTurning(me) and mana>=(Ability.GetManaCost(p.ab) or 0) then
+				p.ready_until=math.min(p.deadline,math.max(p.ready_until,now+2*H.defense_tick()))
+			end
 			if now<p.ready_until then return true end
 			return end_echo_step(me,p,now,"not_ready")
 		end
+		p.ready_until=nil
 		local tick=H.defense_tick()
 		local aligned,dot=facing(me,dx,dy,p.dist>=600)
 		p.dot=dot
 		local stopped=not aligned and (not NPC.IsTurning or not NPC.IsTurning(me))
 		local settled=not aligned and dot and dot>=0.996194698
-			and (now+tick>=p.deadline or (stopped and now>=(p.settle_at or p.adjust_at)))
-		local in_lane=not aligned and not settled and now+tick>=p.deadline and p.settle_at and now>=p.settle_at
+			and (now+tick>=p.precise_until or (stopped and now>=(p.settle_at or p.adjust_at)))
+		local in_lane=not aligned and not settled and now+tick>=p.precise_until and p.settle_at and now>=p.settle_at
 			and rx*p.dx+ry*p.dy>0 and echo_in_lane(p,dot,remaining)
 		if not aligned and not settled and not in_lane then
 			if now>=p.deadline then return end_echo_step(me,p,now,"turn_timeout") end
-			if not p.corrected and stopped and now>=p.adjust_at and p.deadline-now>=H.get_ping()+tick then
-				p.corrected=true
+			if now>=p.precise_until and not p.extended then
+				p.extended=true
+				echo_log(now,p,"WAIT","extra_turn")
+			end
+			local late=p.corrected and p.extended and not p.final_turn and p.settle_at and now>=p.settle_at
+			if stopped and now>=p.adjust_at and (not p.corrected or late)
+				and p.deadline-now>=H.get_ping()+2*tick and (not late or (remaining>64 and rx*p.dx+ry*p.dy>0)) then
 				local pos=echo_waypoint(me,p,now,x,y,z,dx,dy,true)
-				if pos then
-					p.settle_at=now+H.get_ping()+3*tick
-					local limit=math.min(p.at+0.65,p.settle_at+2*tick)
-					if limit>p.deadline then
-						if tc.manual_guard==p.deadline then tc.manual_guard=limit end
-						p.deadline=limit
-					end
-					return send_turn(me,p,pos,now)
+				p.corrected=true
+				if late then p.final_turn=true end
+				if not pos then
+					echo_log(now,p,"WAIT","no_safe_step")
+					return true
 				end
+				p.settle_at=now+H.get_ping()+3*tick
+				local limit=math.min(p.deadline,p.at+0.65,p.settle_at+2*tick)
+				if not p.extended and limit>p.precise_until then
+					if tc.manual_guard==p.precise_until then tc.manual_guard=limit end
+					p.precise_until=limit
+				end
+				return send_turn(me,p,pos,now)
 			end
 			return true
 		end
@@ -6208,7 +6265,7 @@ do
 			return end_echo_step(me,p,now,"order_refused")
 		end
 		echo_log(now,p,"ORDER",aligned and "aligned" or (in_lane and "in_lane" or "settled"))
-		p.dx,p.dy,p.serial=nil,nil,state.orders.serial
+		p.dx,p.dy,p.serial,p.precise_until=nil,nil,state.orders.serial,nil
 		p.deadline=now+(Ability.GetCastPoint(p.ab,true) or 0)+H.get_ping()+0.10
 		tc.manual_echo,tc.manual_guard=p,p.deadline
 		return true
@@ -6272,10 +6329,11 @@ function H.manual_shift_held()
 		or (bc.KEY_RSHIFT ~= nil and Input.IsKeyDown(bc.KEY_RSHIFT, true) == true)
 end
 
-function H.guard_manual_cast(me, ab, nm, now, queued, prior)
+function H.guard_manual_cast(me, ab, nm, now, queued, prior, aligned_echo)
 	local tick = GlobalVars and type(GlobalVars.GetIntervalPerTick) == "function" and GlobalVars.GetIntervalPerTick()
 	if not tick or tick <= 0 or tick > 0.1 then tick = 1/30 end
 	local grace = math.min(0.35, H.get_ping() + (queued and 2 or 1) * tick)
+	if aligned_echo then grace=math.max(grace,math.min(0.45,(Ability.GetCastPoint(ab,true) or 0)+H.get_ping()+2*tick)) end
 	local tc = state.tick_cache
 	tc.manual_guard = now + grace
 	tc.manual_cast = {
@@ -6386,7 +6444,7 @@ function H.on_prepare_unit_orders(data)
 	local queued = data.queue or (is_human and H.manual_shift_held())
 	local manual_echo = is_human and not queued and o == uo.DOTA_UNIT_ORDER_CAST_NO_TARGET
 		and data.ability and data.ability == state.ab.echo
-	local turning = false
+	local turning,aligned_echo = false,false
 	local prior
 	if state.tick_cache.manual_cast and (is_cast or is_stop or (not queued and (is_move or H.order_takes_control(o, uo)))) then
 		if is_cast and queued then prior = state.tick_cache.manual_cast.ab end
@@ -6434,10 +6492,10 @@ function H.on_prepare_unit_orders(data)
 				end
 			end
 		end
-		if manual_echo then turning = H.aim_manual_echo(me, data.ability, now) end
+		if manual_echo then turning,aligned_echo = H.aim_manual_echo(me, data.ability, now) end
 		if not turning then ord.observed_cast[data.ability] = now + ttl end
 		if is_human and not state.tick_cache.manual_echo then
-			H.guard_manual_cast(me, data.ability, ab_nm, now, queued, prior)
+			H.guard_manual_cast(me, data.ability, ab_nm, now, queued, prior, aligned_echo)
 		end
 		if o == uo.DOTA_UNIT_ORDER_CAST_TARGET and data.target and Entity.IsEntity(data.target) and Entity.IsNPC(data.target)
 			and not NPC.IsLinkensProtected(data.target) then
@@ -6484,7 +6542,7 @@ function H.on_prepare_unit_orders(data)
 		if is_cast or is_stop then
 			tc.manual_move = nil
 			if is_stop then tc.manual_guard = now + pause_s
-			elseif not tc.manual_cast then tc.manual_guard = tc.manual_echo and tc.manual_echo.deadline or now + H.get_ping() + 0.1 end
+			elseif not tc.manual_cast then tc.manual_guard = tc.manual_echo and (tc.manual_echo.precise_until or tc.manual_echo.deadline) or now + H.get_ping() + 0.1 end
 		elseif is_move then
 			local p = (o == uo.DOTA_UNIT_ORDER_MOVE_TO_POSITION and not queued) and data.position
 			tc.manual_move = p and p.x and p.y and { x=p.x, y=p.y, at=now } or nil
@@ -13683,6 +13741,7 @@ function H.cfg_schema()
 		{ k = "dtn", w = "dodge_tornado", t = "b", def = true },
 		{ k = "dts", w = "dodge_tornado_side", t = "b", def = true },
 		{ k = "mec", w = "manual_echo_cursor", t = "b", def = true },
+		{ k = "mqt", w = "echo_turn_ms", t = "i", def = 1000, min = 450, max = 1000 },
 		{ k = "qhp", w = "quick_panel", t = "b", def = true },
 		{ k = "dgt", w = "dodge_return_tree", t = "b", def = true },
 		{ k = "di", w = "dodge_use_items", t = "b", def = true },
