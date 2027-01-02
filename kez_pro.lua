@@ -1506,25 +1506,40 @@ local K = {
 	DB_KEY = "kez_pro",
 	CFG_PREFIX = "KEZCFG1",
 	ORDER_TAG = "kez_pro",
-	TRACE_BUILD = 30,
+	TRACE_BUILD = 31,
 	ASSASSINATE_WINDOW = 1.65,
 	FINGERPRINT_KEY = "kez_group_main",
-	VERSION = "v1.1.3",
+	VERSION = "v1.1.4",
 	CHANGELOG = {
 		ru = {
-			"Улучшено ручное наведение Echo Slash (Q) по курсору: для разворота используется направленный шаг без лишних обходов препятствий, а точка клика фиксируется в момент нажатия и не уезжает за мышью.",
-			"Повышена точность на больших дистанциях и на бегу: Кез учитывает собственное движение и задержку при развороте, точнее выравнивает направление на дальний клик и при необходимости делает короткую доводку.",
-			"Исправлено продолжение бега вместо применения Q: если разворот не успел завершиться или стал небезопасен, скрипт аккуратно останавливает свой шаг, не перебивая ваши команды и защитные действия.",
-			"Улучшена проверка готовности и подтверждения каста, расширена диагностика ручной Q в отладочном журнале, а все ваши настройки, конфиги и бинды сохраняются без изменений.",
+			"Улучшена экономия Raptor Dance в Авто: в Адаптивном и Экономном режимах Кез реже тратит ульту на одиночную цель, если безопасно добивает её за 1-2 обычные атаки с учётом щитов, лечения и угроз. Сейв, массовая ульта, агрессивный режим и ручные слоты работают без изменений.",
+			"Улучшено определение Aghanim's Scepter: добавлены резервные проверки активного предмета в инвентаре и поглощённого Аганима для комбо, подсказок, смены стойки и парирования.",
+			"Доработано ручное наведение Echo Slash (Q) по курсору: снижен риск лишней отмены при небольшом недовороте и добавлена проверка попадания по ширине удара в конце разворота.",
+			"Все сохранённые конфиги, настройки и ваши бинды сохраняются без изменений.",
 		},
 		en = {
-			"Reworked manual Echo Slash (Q) aiming toward the cursor: Kez now uses directional turning to avoid detours around obstacles, locking onto the exact click point instead of chasing mouse drift.",
-			"Improved accuracy at long range and while moving: Kez accounts for his movement speed and latency during turns, tightens aim for distant clicks, and can apply a brief follow-up correction if the turn stalls.",
-			"Fixed continuing to walk instead of casting Q: if a turn times out, becomes unsafe, or the cast cannot start, the script brakes only its own turn step while giving priority to your orders and defenses.",
-			"Refined cast confirmation and readiness checks, expanded manual Q diagnostics in the combat trace, and preserved all existing configs, settings and keybinds.",
+			"Improved Raptor Dance spending in Auto: in Adaptive and Economy modes, Kez avoids spending the ultimate on a single target that he can safely finish in 1-2 basic attacks while accounting for shields, regen and threats. Saves, AoE casts, Aggressive mode and custom slots remain unchanged.",
+			"Improved Aghanim's Scepter detection: added fallback checks for an active inventory item and consumed Scepter blessing across combos, hints, stance switches and parries.",
+			"Refined manual Echo Slash (Q) aiming toward the cursor: reduced unnecessary cancellations on minor under-turns and added a slash-width check near the end of the turn window.",
+			"All existing configs, settings and keybinds remain unchanged.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.4",
+			ru = {
+				"Улучшена экономия Raptor Dance в Авто: в Адаптивном и Экономном режимах Кез реже тратит ульту на одиночную цель, если безопасно добивает её за 1-2 обычные атаки с учётом щитов, лечения и угроз. Сейв, массовая ульта, агрессивный режим и ручные слоты работают без изменений.",
+				"Улучшено определение Aghanim's Scepter: добавлены резервные проверки активного предмета в инвентаре и поглощённого Аганима для комбо, подсказок, смены стойки и парирования.",
+				"Доработано ручное наведение Echo Slash (Q) по курсору: снижен риск лишней отмены при небольшом недовороте и добавлена проверка попадания по ширине удара в конце разворота.",
+				"Все сохранённые конфиги, настройки и ваши бинды сохраняются без изменений.",
+			},
+			en = {
+				"Improved Raptor Dance spending in Auto: in Adaptive and Economy modes, Kez avoids spending the ultimate on a single target that he can safely finish in 1-2 basic attacks while accounting for shields, regen and threats. Saves, AoE casts, Aggressive mode and custom slots remain unchanged.",
+				"Improved Aghanim's Scepter detection: added fallback checks for an active inventory item and consumed Scepter blessing across combos, hints, stance switches and parries.",
+				"Refined manual Echo Slash (Q) aiming toward the cursor: reduced unnecessary cancellations on minor under-turns and added a slash-width check near the end of the turn window.",
+				"All existing configs, settings and keybinds remain unchanged.",
+			},
+		},
 		{
 			ver = "v1.1.3",
 			ru = {
@@ -3819,6 +3834,22 @@ function H.katana_e_range(me)
 	return 215
 end
 
+function H.owns_scepter(me,now)
+	local tc=state.tick_cache
+	if tc.scepter_me==me and tc.scepter_at==now then return tc.scepter_source~="none" end
+	local source="none"
+	if NPC.HasScepter(me) then
+		source="api"
+	elseif NPC.HasModifier(me,"modifier_item_ultimate_scepter_consumed") then
+		source="consumed"
+	else
+		local item=NPC.GetItem(me,"item_ultimate_scepter",true)
+		if item and Entity.IsAbility(item) and type(Item.IsItemEnabled)=="function" and Item.IsItemEnabled(item) then source="equipped" end
+	end
+	tc.scepter_me,tc.scepter_at,tc.scepter_source=me,now,source
+	return source~="none"
+end
+
 function H.has_aghs_window(me, now)
 	local tc = state.tick_cache
 	if tc and tc.window_at == now and tc.window_me == me then return tc.window, tc.window_rem end
@@ -3839,6 +3870,13 @@ function H.update_weapon_state(me, now)
 	local tc = state.tick_cache
 	local win, rem = H.has_aghs_window(me, now)
 	tc.window_at, tc.window_me, tc.window, tc.window_rem = now, me, win, rem
+	if cfg.debug_trace and state.active_mode=="COMBO" then
+		local have=H.owns_scepter(me,now)
+		if tc.scepter_press~=state.press_seq or tc.logged_scepter~=tc.scepter_source or tc.logged_window~=win then
+			tc.scepter_press,tc.logged_scepter,tc.logged_window=state.press_seq,tc.scepter_source,win
+			H.defense_log(now,"CHECK","scepter",string.format("owned=%d via=%s cycle=%d window=%.2f",have and 1 or 0,tc.scepter_source,cfg.aghs_cycle and 1 or 0,rem))
+		end
+	end
 	local swap = state.swap_probe
 	local setup = state.custom_pair_wait
 	if setup and not setup.seen then
@@ -3861,7 +3899,7 @@ function H.update_weapon_state(me, now)
 	local p = state.reset_probe
 	if not p then return end
 	if p.sw ~= state.ab.switch or not Entity.IsAbility(p.sw) or not Entity.IsAbility(p.ab)
-		or now > p.deadline or not NPC.HasScepter(me) then
+		or now > p.deadline or not H.owns_scepter(me,now) then
 		state.reset_probe = nil
 		return
 	end
@@ -4499,7 +4537,7 @@ function H.inspect_self(me, now)
 		is_revealed = H.is_revealed_invis(me),
 		debuff_immune = NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DEBUFF_IMMUNE) == true,
 		bkb_rem = 0,
-		has_scepter = NPC.HasScepter(me) == true,
+		has_scepter = H.owns_scepter(me,now),
 		has_shard = NPC.HasShard(me) == true,
 		silver_edge_ready = false,
 		ruptured = false,
@@ -4996,7 +5034,7 @@ function H.confirmed_step(me, now)
 	local nm = orders.last_action
 	if nm == "kez_switch_weapons" then
 		return tc.fast_stance and state.stance_observed == tc.fast_stance and not state.expected_stance
-			and (not NPC.HasScepter(me) or (tc.window_at == now and tc.window_me == me and tc.window))
+			and (not H.owns_scepter(me,now) or (tc.window_at == now and tc.window_me == me and tc.window))
 	end
 	local mod = nm == "kez_falcon_rush" and "modifier_kez_falcon_rush"
 		or nm == "item_black_king_bar" and "modifier_black_king_bar_immune"
@@ -5947,6 +5985,13 @@ do
 		return true
 	end
 
+	local function echo_in_lane(p,dot,remaining)
+		if not dot or dot<0.984807753 or p.dist<300 or remaining<128 then return false end
+		local length=H.positive_special(p.ab,"katana_distance",800)
+		local margin=H.positive_special(p.ab,"katana_radius",200)*0.70
+		return length*length*math.max(0,1-dot*dot)<=margin*margin
+	end
+
 	local function echo_waypoint(me,p,now,x,y,z,dx,dy,retry)
 		if not GridNav or not GridNav.IsTraversable or not GridNav.IsTraversableFromTo then return end
 		local origin=Vector(x,y,z)
@@ -6114,12 +6159,14 @@ do
 		local tick=H.defense_tick()
 		local aligned,dot=facing(me,dx,dy,p.dist>=600)
 		p.dot=dot
+		local stopped=not aligned and (not NPC.IsTurning or not NPC.IsTurning(me))
 		local settled=not aligned and dot and dot>=0.996194698
-			and (now+tick>=p.deadline or (p.settle_at and now>=p.settle_at and (not NPC.IsTurning or not NPC.IsTurning(me))))
-		if not aligned and not settled then
+			and (now+tick>=p.deadline or (stopped and now>=(p.settle_at or p.adjust_at)))
+		local in_lane=not aligned and not settled and now+tick>=p.deadline and p.settle_at and now>=p.settle_at
+			and rx*p.dx+ry*p.dy>0 and echo_in_lane(p,dot,remaining)
+		if not aligned and not settled and not in_lane then
 			if now>=p.deadline then return end_echo_step(me,p,now,"turn_timeout") end
-			if not p.corrected and now>=p.adjust_at and p.deadline-now>=H.get_ping()+tick
-				and (not NPC.IsTurning or not NPC.IsTurning(me)) then
+			if not p.corrected and stopped and now>=p.adjust_at and p.deadline-now>=H.get_ping()+tick then
 				p.corrected=true
 				local pos=echo_waypoint(me,p,now,x,y,z,dx,dy,true)
 				if pos then
@@ -6137,7 +6184,7 @@ do
 		if not H.issue_cast_no_target(me,p.ab,now,false,"manual_echo") then
 			return end_echo_step(me,p,now,"order_refused")
 		end
-		echo_log(now,p,"ORDER",aligned and "aligned" or "settled")
+		echo_log(now,p,"ORDER",aligned and "aligned" or (in_lane and "in_lane" or "settled"))
 		p.dx,p.dy,p.serial=nil,nil,state.orders.serial
 		p.deadline=now+(Ability.GetCastPoint(p.ab,true) or 0)+H.get_ping()+0.10
 		tc.manual_echo,tc.manual_guard=p,p.deadline
@@ -9861,7 +9908,7 @@ function H.force_intervention(me, enemy, own, now)
 end
 
 function H.would_waste_link(me, ab_name, enemy, enemy_info, self_info, dist, mana, now)
-	if not cfg.aghs_cycle or not NPC.HasScepter(me) then
+	if not cfg.aghs_cycle or not H.owns_scepter(me,now) then
 		return false
 	end
 	local ab = state.ab
@@ -11092,7 +11139,21 @@ do
 		return damage >= health_at(r,enemy,eta,true,false)+barrier
 	end
 
-	function H.spare_r_for_attacks(me,enemy,info,own,dist,now,deadline,mult,barrier,react,stop,damage,compare)
+	local function close_dance_limit(me,enemy,info,own,val,dist,mode,standing,deadline,t,period)
+		if mode==0 or (cfg.raptor_mode or 0)~=0 or (val.fighting_count or val.real_count or 0)>1
+			or own.hp_pct<=math.max(55,cfg.raptor_heal_hp or 45) or info.blade_mail or info.borrowed
+			or info.is_channeling or info.is_tp or info.stun_unknown or info.no_damage
+			or t==INF or dist>H.ordinary_reach(me,own,enemy) then return deadline end
+		local limit=math.min(mode==2 and 1.60 or 1.40,deadline+(mode==2 and 0.45 or 0.30))
+		local at=period>0 and t+period<=limit and t+period or t
+		if at<=deadline or at>limit or (not standing and (info.immobile_rem or 0)<at+0.07)
+			or next(state.incoming) or next(state.dodge_projs) or next(state.dodge_linear)
+			or next(state.dodge_casts) or next(state.dodge_pending)
+			or (NPC.IsAttacking(enemy) and H.estimate_attack_dmg(enemy,me)>=own.hp*0.12) then return deadline end
+		return at
+	end
+
+	function H.spare_r_for_attacks(me,enemy,info,own,dist,now,deadline,mult,barrier,react,stop,damage,compare,dance)
 		if not cfg.orbwalk or own.disarmed or info.invuln or info.untargetable or info.ethereal
 			or info.out_of_game or not H.safe_attack_route(me,enemy,now) then return false end
 		local t,_,reach = H.hit_eta(me,enemy,own,dist,now,H.get_ping(),true)
@@ -11104,6 +11165,11 @@ do
 		if own.hp_pct > 55 and rush > deadline and steady and grace > 0 then
 			deadline = math.max(deadline,math.min(2.05,rush-0.05,deadline+grace))
 		end
+		local period = NPC.GetAttackTime(me) or 0
+		local original = deadline
+		if dance and not compare then
+			deadline = close_dance_limit(me,enemy,info,own,dance,dist,mode,standing,deadline,t,period)
+		end
 		if t > deadline then return false end
 		damage = damage or H.basic_hit_floor(me,enemy,mult)
 		if damage <= 0 then return false end
@@ -11113,13 +11179,15 @@ do
 			local echo = H.positive_special(state.ab.falcon,"base_echo_damage",25+level*5)
 			extra_hit = H.basic_hit_floor(me,enemy,mult,math.min(1,echo*0.01),0)
 		end
-		local period = NPC.GetAttackTime(me) or 0
 		local cap = period > 0 and math.min(14,1+math.floor((deadline-t+0.001)/period)) or 1
+		if deadline>original then cap=math.min(2,cap) end
 		if not compare and damage*cap + extra_hit*(cap-1) < (Entity.GetHealth(enemy) or 0)+barrier then return false end
-		if not react or react.horizon < deadline+0.04 then
+		if not react or react.horizon < deadline+0.04 or deadline>original then
 			react = response(enemy,info,deadline+0.04,own,dist)
+			react.check_pressure=deadline>original
 			local outside,_,interrupt = support_window(me,enemy,own,deadline+0.04,now,react)
-			stop = math.min(react.hit,outside,interrupt)
+			stop = math.min(react.hit,outside,interrupt,deadline>original and stop or INF)
+			if deadline>original and react.pressure then deadline=original end
 		end
 		local mx,my = H.unit_xy(me)
 		local x,y = H.unit_xy(enemy)
@@ -11325,8 +11393,8 @@ do
 		local direct = dealt+follow >= hp
 		local mode = H.spend_mode(enemy)
 		if not direct and (mode == 2 or not can_hit or val.tgt_hits < 3 or dealt < hp*0.50) then return false end
-		local spare,_,count,raw,first_damage = H.spare_r_for_attacks(me,enemy,info,own,dist,now,after,mult,val.tgt_barrier,react,until_t,hit,not direct)
-		if spare then return false,"faster_attacks" end
+		local spare,hit_at,count,raw,first_damage = H.spare_r_for_attacks(me,enemy,info,own,dist,now,after,mult,val.tgt_barrier,react,until_t,hit,not direct,val)
+		if spare then return false,hit_at>after and "close_attacks" or "faster_attacks" end
 		if direct then return true,"burst" end
 		if not count or count == 0 then return false end
 		local first = H.hit_eta(me,enemy,own,dist,now,H.get_ping(),true)
@@ -11424,8 +11492,9 @@ do
 			local at = first+(i-1)*val.tgt_interval
 			if at+0.035 >= until_t then return false,"save_before_hit" end
 			if val.tgt_per*i-val.tgt_barrier >= health_at(react,enemy,at,true,i>1,first_damage) then
-				local spare = H.spare_r_for_attacks(me,enemy,info,own,dist,now,at,mult,val.tgt_barrier,react,until_t)
-				return not spare,spare and "faster_attacks" or "finish"
+				local spare,hit_at = H.spare_r_for_attacks(me,enemy,info,own,dist,now,at,mult,val.tgt_barrier,react,until_t,nil,nil,val)
+				if spare then return false,hit_at>at and "close_attacks" or "faster_attacks" end
+				return true,"finish"
 			end
 		end
 		if follow then
@@ -12737,7 +12806,8 @@ function H.update_pair_hint(me, now)
 	if not at then R.pair_hint = nil; return end
 	local first, second = acts[at], acts[at + 1]
 	local win, rem = H.has_aghs_window(me, now)
-	if old and old.me == me and old.slot == sl and old.pos == at and old.first == first and old.second == second
+	local have = H.owns_scepter(me,now)
+	if old and old.have == have and old.me == me and old.slot == sl and old.pos == at and old.first == first and old.second == second
 		and old.strict == sl.strict and old.swap == sl.auto_swap and old.cycle == cfg.aghs_cycle and old.stance == state.stance
 		and old.win == win and now >= old.at and now < old.at + 0.15 then return end
 	local token = (first == "kez_echo_slash" or first == "kez_falcon_rush") and "Q+Q"
@@ -12748,7 +12818,7 @@ function H.update_pair_hint(me, now)
 	if not a or not b or not Entity.IsAbility(a) or not Entity.IsAbility(b)
 		or (Ability.GetLevel(a) or 0) <= 0 or (Ability.GetLevel(b) or 0) <= 0 then
 		key = "kez_bld_pair_learn"
-	elseif not NPC.HasScepter(me) then
+	elseif not have then
 		key = "kez_bld_pair_cd"
 	elseif not H.ab_off_cd(a) then
 		key = "kez_bld_first_cd"
@@ -12771,7 +12841,7 @@ function H.update_pair_hint(me, now)
 			key, x = "kez_bld_pair_flex", at + 1
 		end
 	end
-	R.pair_hint = { slot = sl, me = me, at = now, pos = at, first = first, second = second, strict = sl.strict, swap = sl.auto_swap,
+	R.pair_hint = { slot = sl, me = me, have = have, at = now, pos = at, first = first, second = second, strict = sl.strict, swap = sl.auto_swap,
 		cycle = cfg.aghs_cycle, stance = state.stance, win = win, warn = warn, token = token, key = key, x = x, y = y, z = z }
 end
 
@@ -19841,7 +19911,7 @@ function H.tick_auto_parry(me, in_combo, now, flight)
 	local swap_mode = cfg.parry_swap_mode or 0
 	if stance ~= "sai" then
 		if swap_mode == 2 then return false end
-		if swap_mode == 1 and not NPC.HasScepter(me) then return false end
+		if swap_mode == 1 and not H.owns_scepter(me,now) then return false end
 		local st = H.want_stance(me, "sai", now)
 		if st == "swapped" or st == "wait" then
 			if st=="swapped" and threat.is_ranged then threat.parry_swap = now end
@@ -24497,7 +24567,7 @@ function script.OnUpdate()
 	end
 	H.update_weapon_state(me, now)
 	if cfg.draw_enable and cfg.quick_panel and (cfg.combo_slot_active or 0) > 0 then
-		state.quick_has_aghs = NPC.HasScepter(me) == true
+		state.quick_has_aghs = H.owns_scepter(me,now)
 	else
 		state.quick_has_aghs = nil
 	end

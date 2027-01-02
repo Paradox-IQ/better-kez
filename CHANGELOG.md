@@ -2,6 +2,20 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-kez/releases/latest/download/kez_pro.lua)
 
+## v1.1.4
+
+### Русский
+- Улучшена экономия Raptor Dance в Авто: в Адаптивном и Экономном режимах Кез реже тратит ульту на одиночную цель, если безопасно добивает её за 1-2 обычные атаки с учётом щитов, лечения и угроз. Сейв, массовая ульта, агрессивный режим и ручные слоты работают без изменений.
+- Улучшено определение Aghanim's Scepter: добавлены резервные проверки активного предмета в инвентаре и поглощённого Аганима для комбо, подсказок, смены стойки и парирования.
+- Доработано ручное наведение Echo Slash (Q) по курсору: снижен риск лишней отмены при небольшом недовороте и добавлена проверка попадания по ширине удара в конце разворота.
+- Все сохранённые конфиги, настройки и ваши бинды сохраняются без изменений.
+
+### English
+- Improved Raptor Dance spending in Auto: in Adaptive and Economy modes, Kez avoids spending the ultimate on a single target that he can safely finish in 1-2 basic attacks while accounting for shields, regen and threats. Saves, AoE casts, Aggressive mode and custom slots remain unchanged.
+- Improved Aghanim's Scepter detection: added fallback checks for an active inventory item and consumed Scepter blessing across combos, hints, stance switches and parries.
+- Refined manual Echo Slash (Q) aiming toward the cursor: reduced unnecessary cancellations on minor under-turns and added a slash-width check near the end of the turn window.
+- All existing configs, settings and keybinds remain unchanged.
+
 ## v1.1.3
 
 ### Русский
