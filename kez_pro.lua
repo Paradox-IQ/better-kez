@@ -506,7 +506,7 @@ local localization = qLocalization.new({
 
 		kez_combo_abilities = "Combo Abilities",
 		kez_manual_echo_cursor = "Manual Katana Q to cursor",
-		kez_manual_echo_cursor_tip = "Use your normal Echo Slash key. Kez turns towards the cursor with a short step.\nStop or another order cancels the turn. Queued casts or unsafe steps keep normal aim.\nDisable the same option in the original Kez script.",
+		kez_manual_echo_cursor_tip = "Use your normal Echo Slash key. Kez turns towards the point you clicked and rechecks his facing.\nStop or another order cancels the turn. Queued casts or unsafe steps keep normal aim.\nDisable the same option in the original Kez script.",
 		kez_combo_abilities_tip = "Auto permissions. Katana R also permits dodging with Raptor. To parry in Auto,\nenable Sai E and Attack Parry. Manual slots and Escape have separate controls.",
 		kez_aghs_cycle = "Aghs 3s Cycle",
 		kez_aghs_cycle_tip = "After switching weapons, checks the Scepter window before spending a paired cooldown.\nStrict slots keep their step order.",
@@ -1084,7 +1084,7 @@ local localization = qLocalization.new({
 
 		kez_combo_abilities = "Способности в комбо",
 		kez_manual_echo_cursor = "Ручной Q катаны по курсору",
-		kez_manual_echo_cursor_tip = "Обычная клавиша Echo Slash. Кез делает короткий шаг к курсору в момент нажатия.\nСтоп или другой приказ отменяет доворот. С Shift или при опасном шаге Q работает как в игре.\nВыключи такую же опцию в оригинальном скрипте Кеза.",
+		kez_manual_echo_cursor_tip = "Обычная клавиша Echo Slash. Кез запоминает точку нажатия и проверяет доворот.\nСтоп или другой приказ отменяет доворот. С Shift или при опасном шаге Q работает как в игре.\nВыключи такую же опцию в оригинальном скрипте Кеза.",
 		kez_combo_abilities_tip = "Разрешения для \"Авто\". R катаны также разрешает додж ультой.\nДля E в саях включи \"Парирование\" в защите. У побега и ручных слотов свои настройки.",
 		kez_aghs_cycle = "Цикл Аганима (3с)",
 		kez_aghs_cycle_tip = "После смены стойки проверяет, можно ли нажать скилл без общего КД.\nВ строгом слоте порядок сохраняется, даже если придётся подождать.",
@@ -1506,25 +1506,40 @@ local K = {
 	DB_KEY = "kez_pro",
 	CFG_PREFIX = "KEZCFG1",
 	ORDER_TAG = "kez_pro",
-	TRACE_BUILD = 28,
+	TRACE_BUILD = 30,
 	ASSASSINATE_WINDOW = 1.65,
 	FINGERPRINT_KEY = "kez_group_main",
-	VERSION = "v1.1.2",
+	VERSION = "v1.1.3",
 	CHANGELOG = {
 		ru = {
-			"Умное позиционирование во время Raptor Dance: в настройках ульты катаны добавлен параметр Движение под R с 4 режимами (Адаптивный по умолчанию, Фокус цели, Максимум AoE и Выкл.).",
-			"Выбор позиции перед R и между ударами: при удержании комбо Кез может сделать короткий выгодный шаг перед ультой (не задерживая срочный отхил, а в Адаптивном и Фокусе - и добивание), стоит во время подготовки и смещается между ударами с учётом движения врагов, окончания контроля и отхила.",
-			"Безопасность маршрута и приоритет управления: при смещении учитываются опасные зоны, Blade Mail, Spiked Carapace, Rupture и Dream Coil. Любой ручной приказ, отпускание клавиши или побег сразу возвращают контроль, а ручная R, доджер и автосейв движение не запускают.",
-			"Сохранение цели и совместимость: после серии ударов Кез продолжает комбо по исходной цели (в Авто и в пользовательских слотах). Старые конфиги, настройки и все ваши бинды сохраняются без изменений.",
+			"Улучшено ручное наведение Echo Slash (Q) по курсору: для разворота используется направленный шаг без лишних обходов препятствий, а точка клика фиксируется в момент нажатия и не уезжает за мышью.",
+			"Повышена точность на больших дистанциях и на бегу: Кез учитывает собственное движение и задержку при развороте, точнее выравнивает направление на дальний клик и при необходимости делает короткую доводку.",
+			"Исправлено продолжение бега вместо применения Q: если разворот не успел завершиться или стал небезопасен, скрипт аккуратно останавливает свой шаг, не перебивая ваши команды и защитные действия.",
+			"Улучшена проверка готовности и подтверждения каста, расширена диагностика ручной Q в отладочном журнале, а все ваши настройки, конфиги и бинды сохраняются без изменений.",
 		},
 		en = {
-			"Smart positioning during Raptor Dance: added Movement during R in Raptor Settings with 4 modes (Adaptive by default, Focus target, Maximize AoE and Off).",
-			"Positioning before R and between strikes: while holding combo, Kez can take a short step before casting (without delaying urgent healing, or kills in Adaptive and Focus modes), holds still during windup, and repositions between strikes based on enemy movement, expiring disables and healing.",
-			"Path safety and manual priority: repositioning checks danger zones, Blade Mail, Spiked Carapace, Rupture and Dream Coil. Any manual order, key release or escape immediately hands control back, and manual R, Auto-Dodge or Auto-Save never start movement.",
-			"Target continuity and compatibility: after the strikes finish, Kez resumes the original target in both Auto and custom slots. Existing configs, settings and all your keybinds remain intact.",
+			"Reworked manual Echo Slash (Q) aiming toward the cursor: Kez now uses directional turning to avoid detours around obstacles, locking onto the exact click point instead of chasing mouse drift.",
+			"Improved accuracy at long range and while moving: Kez accounts for his movement speed and latency during turns, tightens aim for distant clicks, and can apply a brief follow-up correction if the turn stalls.",
+			"Fixed continuing to walk instead of casting Q: if a turn times out, becomes unsafe, or the cast cannot start, the script brakes only its own turn step while giving priority to your orders and defenses.",
+			"Refined cast confirmation and readiness checks, expanded manual Q diagnostics in the combat trace, and preserved all existing configs, settings and keybinds.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.3",
+			ru = {
+				"Улучшено ручное наведение Echo Slash (Q) по курсору: для разворота используется направленный шаг без лишних обходов препятствий, а точка клика фиксируется в момент нажатия и не уезжает за мышью.",
+				"Повышена точность на больших дистанциях и на бегу: Кез учитывает собственное движение и задержку при развороте, точнее выравнивает направление на дальний клик и при необходимости делает короткую доводку.",
+				"Исправлено продолжение бега вместо применения Q: если разворот не успел завершиться или стал небезопасен, скрипт аккуратно останавливает свой шаг, не перебивая ваши команды и защитные действия.",
+				"Улучшена проверка готовности и подтверждения каста, расширена диагностика ручной Q в отладочном журнале, а все ваши настройки, конфиги и бинды сохраняются без изменений.",
+			},
+			en = {
+				"Reworked manual Echo Slash (Q) aiming toward the cursor: Kez now uses directional turning to avoid detours around obstacles, locking onto the exact click point instead of chasing mouse drift.",
+				"Improved accuracy at long range and while moving: Kez accounts for his movement speed and latency during turns, tightens aim for distant clicks, and can apply a brief follow-up correction if the turn stalls.",
+				"Fixed continuing to walk instead of casting Q: if a turn times out, becomes unsafe, or the cast cannot start, the script brakes only its own turn step while giving priority to your orders and defenses.",
+				"Refined cast confirmation and readiness checks, expanded manual Q diagnostics in the combat trace, and preserved all existing configs, settings and keybinds.",
+			},
+		},
 		{
 			ver = "v1.1.2",
 			ru = {
@@ -5290,7 +5305,7 @@ function H.keep_flying_toss(now)
 	end
 end
 
-function H.issue_move(me, pos, now, why)
+function H.issue_move(me, pos, now, why, directional)
 	if not me or not pos then return false end
 	local tc, ord, mode = state.tick_cache, state.orders, state.active_mode
 	local chase = why == "orb_move" or why == "banish_pos"
@@ -5300,8 +5315,15 @@ function H.issue_move(me, pos, now, why)
 		and H.dist2d_xy(pos.x, pos.y, path.x, path.y) <= 16 and now - path.sent < (NPC.IsRunning(me) and 0.21 or 0.12) then
 		return true
 	end
+	local player=directional and Players.GetLocal()
+	if directional and not player then return false end
 	state.orders.internal = true
-	NPC.MoveTo(me, pos, false, false, false, true, K.ORDER_TAG, false)
+	if directional then
+		Player.PrepareUnitOrders(player,Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_DIRECTION,nil,pos,nil,
+			Enum.PlayerOrderIssuer.DOTA_ORDER_ISSUER_PASSED_UNIT_ONLY,me,false,false,false,true,K.ORDER_TAG,false)
+	else
+		NPC.MoveTo(me, pos, false, false, false, true, K.ORDER_TAG, false)
+	end
 	state.orders.internal = false
 	state.orders.next_order_at = math.max(state.orders.next_order_at, now + 0.055)
 	state.orders.serial = state.orders.serial + 1
@@ -5568,13 +5590,14 @@ local INVIS_CAST_NAMES = {
 }
 
 do
-	local function facing(me, dx, dy)
+	local function facing(me, dx, dy, precise)
 		local rotation = Entity.GetRotation(me)
 		local f = rotation and rotation:GetForward()
 		if not f then return nil end
 		local len = math.sqrt(f.x*f.x + f.y*f.y)
 		if not (len > 0 and len < math.huge) then return nil end
-		return f.x*dx + f.y*dy >= 0.980 * len
+		local dot = (f.x*dx + f.y*dy) / len
+		return dot >= (precise and 0.999048222 or 0.996194698), dot
 	end
 
 	local function owns_input(me)
@@ -5888,102 +5911,237 @@ do
 		return not busy or tag == "passive_move"
 	end
 
-	local function guard_cast(me, ab, now)
-		local until_at = now + (Ability.GetCastPoint(ab, true) or 0) + H.get_ping() + 0.08
-		state.tick_cache.manual_echo = { owner=me, ab=ab, serial=state.orders.serial, at=now, deadline=until_at }
-		state.tick_cache.manual_guard = until_at
+	local function boots_stat(me)
+		if not PowerTreads or type(PowerTreads.GetStats)~="function" then return nil end
+		local item=NPC.GetItem(me,"item_power_treads",true)
+		if item and Entity.IsAbility(item) then return PowerTreads.GetStats(item) end
 	end
 
-	function H.aim_manual_echo(me, ab, now)
-		local tc, ord = state.tick_cache, state.orders
-		local prev = tc.manual_echo
-		tc.manual_echo = nil
-		if state.life_hero ~= me or not owns_input(me) or not Entity.IsAbility(ab) or Ability.IsHidden(ab) then return false end
-		if not H.ab_ready(ab, NPC.GetMana(me), now) then
-			if prev and not prev.dx then tc.manual_echo = prev end
-			return false
-		end
-		if not cfg.manual_echo_cursor or H.detect_stance(me) ~= "katana" or not can_turn(me, ab, now) then return false end
-		local cursor = Input.GetWorldCursorPos()
-		local x,y,z = H.unit_xy(me)
-		if not x or not cursor or not cursor.x or not cursor.y then return false end
-		local dx, dy = cursor.x-x, cursor.y-y
-		local d = math.sqrt(dx*dx + dy*dy)
-		if not (d >= 16 and d < math.huge) then return false end
-		dx, dy = dx/d, dy/d
-		if facing(me, dx, dy) ~= false then return false end
-		if prev and prev.dx and prev.ab == ab and prev.serial == ord.serial and now >= prev.at and now < prev.deadline
-			and dx*prev.dx + dy*prev.dy > 0.999 then
-			tc.manual_echo = prev
-			return true
-		end
-		H.cache_fountains(me, now)
-		if not GridNav or not GridNav.IsTraversable or not GridNav.IsTraversableFromTo then return false end
-		local origin = Vector(x, y, z)
-		local running = NPC.IsRunning(me) == true
-		local vx, vy = 0, 0
-		if running then
-			vx, vy = H.predicted_velocity(me, now)
-		end
-		local lat = running and math.min(0.16, H.get_ping() + 0.034) or 0
-		local bx, by = x + vx * lat, y + vy * lat
-		local steps = running and { math.min(math.max(d, 96), 120), math.min(d, 48), 28 } or { math.min(d, 48), 28, 18 }
-		local pos
-		for i = 1, #steps do
-			local st = steps[i]
-			local cand = Vector(bx + dx * st, by + dy * st, z)
-			if GridNav.IsTraversable(cand) and GridNav.IsTraversableFromTo(origin, cand, false) then
-				if H.is_segment_in_danger_zone(me, x, y, cand.x, cand.y, now, 24) then
-					if i == 1 then return false end
-				else
-					pos = cand
-					break
-				end
-			end
-		end
-		if not pos then return false end
-		local turn = type(NPC.GetTimeToFacePosition) == "function" and NPC.GetTimeToFacePosition(me, pos) or 0
-		local eta = turn + H.get_ping()
-		if not (turn >= 0 and eta < 0.65) then return false end
-		local p = { owner=me, ab=ab, serial=ord.serial, at=now, deadline=now + H.clamp(eta + 0.14, 0.30, 0.65),
-			dx=dx, dy=dy, x=x, y=y, tx=pos.x, ty=pos.y, running=running }
-		tc.manual_echo = p
-		if not H.issue_move(me, pos, now, "manual_echo_turn") then
-			if tc.manual_echo == p then tc.manual_echo = nil end
-			return false
-		end
-		if tc ~= state.tick_cache or tc.manual_echo ~= p then return true end
-		tc.walk = nil
-		p.serial = ord.serial
+	local function echo_log(now,p,event,reason)
+		if not cfg.debug_trace then return end
+		local current=p.owner and Entity.IsEntity(p.owner) and boots_stat(p.owner)
+		local age=now-(p.at or now)
+		local angle=p.dot and math.acos and math.deg and string.format(" err=%.1f",math.deg(math.acos(H.clamp(p.dot,-1,1)))) or ""
+		H.defense_log(now,event,"manual_Q",string.format("%s dist=%.0f dt=%.3f pt=%s/%s switch=%d%s",
+			reason,p.dist or 0,age,tostring(p.pt or "-"),tostring(current or "-"),(p.pt_at or p.pt~=nil and current and p.pt~=current) and 1 or 0,angle))
+	end
+
+	function H.drop_manual_echo(now,why)
+		local tc=state.tick_cache
+		local p=tc.manual_echo
+		if not p then return end
+		tc.manual_echo=nil
+		if tc.manual_guard==p.deadline then tc.manual_guard=nil end
+		if p.dx then echo_log(now,p,"CANCEL",why) end
+	end
+
+	local function end_echo_step(me,p,now,why)
+		local tc,ord=state.tick_cache,state.orders
+		if tc.manual_echo~=p then return false end
+		H.drop_manual_echo(now,why)
+		if p.owner~=me or not p.dx or ord.serial~=p.serial or ord.last_action~="move"
+			or now>p.deadline+0.067 or not NPC.IsRunning(me) or H.foreign_busy(me,now) then return false end
+		if not H.hold_owned(me,now,nil,"manual_echo_turn") then return false end
+		ord.next_order_at=math.max(ord.next_order_at,now+0.055)
+		echo_log(now,p,"BRAKE",why)
 		return true
 	end
 
-	function H.tick_manual_echo(me, now)
-		local tc = state.tick_cache
-		local p = tc.manual_echo
+	local function echo_waypoint(me,p,now,x,y,z,dx,dy,retry)
+		if not GridNav or not GridNav.IsTraversable or not GridNav.IsTraversableFromTo then return end
+		local origin=Vector(x,y,z)
+		local travel=p.running and 120 or 48
+		if p.directional then travel=p.running and 172 or 112 end
+		if retry then travel=math.min(travel,64) end
+		local limit=math.max(18,math.min(p.dist,travel))
+		local bx,by=x,y
+		if p.directional and p.dist>=300 and NPC.IsRunning(me) then
+			local vx,vy=H.predicted_velocity(me,now)
+			local lat=math.min(0.10,H.get_ping()+H.defense_tick())
+			local drift=math.sqrt(vx*vx+vy*vy)*lat
+			if drift>0 and drift<limit-18 then
+				local ax,ay=x+vx*lat,y+vy*lat
+				local rx,ry=p.cx-ax,p.cy-ay
+				local len=math.sqrt(rx*rx+ry*ry)
+				if len>limit and rx*dx+ry*dy>0 then
+					bx,by,dx,dy,limit=ax,ay,rx/len,ry/len,limit-drift
+				end
+			end
+		elseif p.running and not retry and not p.directional then
+			local vx,vy=H.predicted_velocity(me,now)
+			local lat=math.min(0.16,H.get_ping()+0.034)
+			bx,by=x+vx*lat,y+vy*lat
+		end
+		local last
+		for i=1,4 do
+			local length=math.min(limit,i==1 and limit or i==2 and 48 or i==3 and 28 or 18)
+			if length~=last then
+				last=length
+				local tx,ty=bx+dx*length,by+dy*length
+				local cand=Vector(tx,ty,z)
+				if GridNav.IsTraversable(cand) and GridNav.IsTraversableFromTo(origin,cand,false) then
+					if H.is_segment_in_danger_zone(me,x,y,tx,ty,now,24) then return end
+					return cand
+				end
+			end
+		end
+	end
+
+	local function send_turn(me,p,pos,now)
+		local tc=state.tick_cache
+		p.tx,p.ty=pos.x,pos.y
+		tc.manual_echo=p
+		if not H.issue_move(me,pos,now,"manual_echo_turn",p.directional) then
+			if tc.manual_echo==p then H.drop_manual_echo(now,"turn_refused") end
+			return false
+		end
+		if tc==state.tick_cache and tc.manual_echo==p then
+			p.serial=state.orders.serial
+			tc.walk=nil
+			echo_log(now,p,p.corrected and "CORRECT" or "TURN",p.directional and "direction" or "step")
+		end
+		return true
+	end
+
+	function H.aim_manual_echo(me,ab,now)
+		local tc,ord=state.tick_cache,state.orders
+		local prev=tc.manual_echo
+		if state.life_hero~=me or not owns_input(me) or not Entity.IsAbility(ab) or Ability.IsHidden(ab) then
+			H.drop_manual_echo(now,"selection")
+			return false
+		end
+		if not H.ab_ready(ab,NPC.GetMana(me),now) then
+			if prev and prev.dx and prev.ab==ab and prev.serial==ord.serial and now<=prev.deadline
+				and not H.is_ab_in_phase(ab) and (Ability.GetCooldown(ab) or 0)<=0.01 then
+				return true
+			end
+			if prev and prev.dx then H.drop_manual_echo(now,"unavailable")
+			elseif cfg.manual_echo_cursor and cfg.debug_trace then echo_log(now,{owner=me,pt=boots_stat(me)},"PASS","not_ready") end
+			return false
+		end
+		tc.manual_echo=nil
+		if not cfg.manual_echo_cursor then return false end
+		if H.detect_stance(me)~="katana" or not can_turn(me,ab,now) then
+			if cfg.debug_trace then echo_log(now,{owner=me,pt=boots_stat(me)},"PASS","cannot_turn") end
+			return false
+		end
+		local cursor=Input.GetWorldCursorPos()
+		local x,y,z=H.unit_xy(me)
+		if not x or not cursor or not cursor.x or not cursor.y then return false end
+		local dx,dy=cursor.x-x,cursor.y-y
+		local dist=math.sqrt(dx*dx+dy*dy)
+		if not (dist>=16 and dist<math.huge) then return false end
+		dx,dy=dx/dist,dy/dist
+		local aligned,dot=facing(me,dx,dy,dist>=600)
+		if aligned~=false then
+			if cfg.debug_trace then echo_log(now,{owner=me,dist=dist,dot=dot,pt=boots_stat(me)},"PASS","native_facing") end
+			return false
+		end
+		if prev and prev.dx and prev.ab==ab and prev.serial==ord.serial and now>=prev.at and now<prev.deadline
+			and dx*prev.dx+dy*prev.dy>0.999 then
+			tc.manual_echo=prev
+			return true
+		end
+		H.cache_fountains(me,now)
+		local p={owner=me,ab=ab,serial=ord.serial,at=now,x=x,y=y,dx=dx,dy=dy,cx=cursor.x,cy=cursor.y,
+			dist=dist,dot=dot,running=NPC.IsRunning(me)==true,pt=boots_stat(me),
+			directional=Enum.UnitOrder.DOTA_UNIT_ORDER_MOVE_TO_DIRECTION and type(Player.PrepareUnitOrders)=="function"}
+		if tc.pt_order_at and now>=tc.pt_order_at and now-tc.pt_order_at<=0.12 then p.pt_at=tc.pt_order_at end
+		local pos=echo_waypoint(me,p,now,x,y,z,dx,dy,false)
+		if not pos then echo_log(now,p,"PASS","unsafe_or_blocked") return false end
+		local turn=type(NPC.GetTimeToFacePosition)=="function" and NPC.GetTimeToFacePosition(me,pos) or 0
+		local ping=H.get_ping()
+		if not (turn>=0 and turn+ping<0.65) then return false end
+		local tick=H.defense_tick()
+		p.deadline=now+H.clamp((turn+ping+0.125+tick)*1.25,0.45,0.65)
+		p.adjust_at=now+math.max(4*tick,ping+0.06)
+		return send_turn(me,p,pos,now)
+	end
+
+	function H.tick_manual_echo(me,now)
+		local tc=state.tick_cache
+		local p=tc.manual_echo
 		if not p then return false end
-		tc.manual_echo = nil
-		if p.owner ~= me or p.serial ~= state.orders.serial or now < p.at or now > p.deadline
-			or not Entity.IsAbility(p.ab) or p.ab ~= state.ab.echo or Ability.IsHidden(p.ab) then return false end
+		if p.owner~=me or p.serial~=state.orders.serial or now<p.at or not Entity.IsAbility(p.ab)
+			or p.ab~=state.ab.echo or Ability.IsHidden(p.ab) then
+			H.drop_manual_echo(now,"state_changed")
+			return false
+		end
+		if p.pt~=nil and not p.pt_at then
+			local stat=boots_stat(me)
+			if stat~=nil and stat~=p.pt then p.pt_at=now end
+		end
+		local phase=H.is_ab_in_phase(p.ab)
+		local paid=(Ability.GetCooldown(p.ab) or 0)>0.01
 		if not p.dx then
-			if not H.is_ab_in_phase(p.ab) and (Ability.GetCooldown(p.ab) or 0) > 0 then return false end
-			tc.manual_echo = p
+			if phase and not p.saw_phase then
+				p.saw_phase=true
+				echo_log(now,p,"ACK","phase")
+			end
+			if paid and not phase or now>p.deadline then
+				echo_log(now,p,"CHECK",paid and "cooldown" or p.saw_phase and "phase_only" or "unconfirmed")
+				H.drop_manual_echo(now,"done")
+				return false
+			end
 			return true
 		end
-		if not cfg.manual_echo_cursor or not owns_input(me) or not can_turn(me, p.ab, now)
-			or not H.ab_ready(p.ab, NPC.GetMana(me), now) then return false end
-		local x, y = H.unit_xy(me)
-		local max_disp = p.running and 140 or 80
-		if not x or H.dist2d_xy(x, y, p.x, p.y) > max_disp or H.is_segment_in_danger_zone(me,x,y,p.tx,p.ty,now,24) then return false end
-		if not facing(me, p.dx, p.dy) then
-			tc.manual_echo = p
+		if now>p.deadline+0.067 then H.drop_manual_echo(now,"turn_timeout") return false end
+		if phase or paid then H.drop_manual_echo(now,"already_cast") return false end
+		if not cfg.manual_echo_cursor or not owns_input(me) or not can_turn(me,p.ab,now) then
+			H.drop_manual_echo(now,"control_or_defense")
+			return false
+		end
+		local x,y,z=H.unit_xy(me)
+		local moved=x and H.dist2d_xy(x,y,p.x,p.y)
+		local budget=p.running and 192 or 128
+		if not moved or moved>budget+48 then H.drop_manual_echo(now,"displaced") return false end
+		if moved>budget or H.is_segment_in_danger_zone(me,x,y,p.tx,p.ty,now,24) then
+			return end_echo_step(me,p,now,"moved_or_unsafe")
+		end
+		local dx,dy=p.dx,p.dy
+		local rx,ry=p.cx-x,p.cy-y
+		local remaining=math.sqrt(rx*rx+ry*ry)
+		if p.dist>=128 and remaining>32 and rx*dx+ry*dy>0 then dx,dy=rx/remaining,ry/remaining end
+		if not H.ab_ready(p.ab,NPC.GetMana(me),now) then
+			if not p.ready_until then
+				local pt=p.pt_at~=nil
+				p.ready_until=math.min(p.deadline,now+(pt and math.min(0.16,H.get_ping()+0.08) or 2*H.defense_tick()))
+				echo_log(now,p,"WAIT",pt and "treads" or "not_ready")
+			end
+			if now<p.ready_until then return true end
+			return end_echo_step(me,p,now,"not_ready")
+		end
+		local tick=H.defense_tick()
+		local aligned,dot=facing(me,dx,dy,p.dist>=600)
+		p.dot=dot
+		local settled=not aligned and dot and dot>=0.996194698
+			and (now+tick>=p.deadline or (p.settle_at and now>=p.settle_at and (not NPC.IsTurning or not NPC.IsTurning(me))))
+		if not aligned and not settled then
+			if now>=p.deadline then return end_echo_step(me,p,now,"turn_timeout") end
+			if not p.corrected and now>=p.adjust_at and p.deadline-now>=H.get_ping()+tick
+				and (not NPC.IsTurning or not NPC.IsTurning(me)) then
+				p.corrected=true
+				local pos=echo_waypoint(me,p,now,x,y,z,dx,dy,true)
+				if pos then
+					p.settle_at=now+H.get_ping()+3*tick
+					local limit=math.min(p.at+0.65,p.settle_at+2*tick)
+					if limit>p.deadline then
+						if tc.manual_guard==p.deadline then tc.manual_guard=limit end
+						p.deadline=limit
+					end
+					return send_turn(me,p,pos,now)
+				end
+			end
 			return true
 		end
-		if H.issue_cast_no_target(me, p.ab, now, false, "manual_echo") then
-			guard_cast(me, p.ab, now)
-			return true
+		if not H.issue_cast_no_target(me,p.ab,now,false,"manual_echo") then
+			return end_echo_step(me,p,now,"order_refused")
 		end
-		return false
+		echo_log(now,p,"ORDER",aligned and "aligned" or "settled")
+		p.dx,p.dy,p.serial=nil,nil,state.orders.serial
+		p.deadline=now+(Ability.GetCastPoint(p.ab,true) or 0)+H.get_ping()+0.10
+		tc.manual_echo,tc.manual_guard=p,p.deadline
+		return true
 	end
 
 	function H.check_pending_hook(me,now)
@@ -6133,6 +6291,9 @@ function H.on_prepare_unit_orders(data)
 	local is_human = local_order and age >= 0 and age <= 0.30
 	state.tick_cache.pending_hook,state.tick_cache.hook_measure,state.tick_cache.d_sample_at=nil,nil,nil
 	if data.ability and Entity.IsAbility(data.ability) and Ability.GetName(data.ability) == "item_power_treads" then
+		state.tick_cache.pt_order_at=now
+		local aim=state.tick_cache.manual_echo
+		if aim then aim.pt_at=now end
 		if is_human and data.queue then state.tick_cache.parry_cancel_at = now end
 		return true
 	end
@@ -6164,7 +6325,7 @@ function H.on_prepare_unit_orders(data)
 	end
 	if is_human and (is_cast or is_stop or queued) then state.tick_cache.parry_cancel_at = now end
 	if state.tick_cache.manual_echo and not manual_echo and (queued or is_cast or is_stop or is_move or H.order_takes_control(o, uo)) then
-		state.tick_cache.manual_echo = nil
+		H.drop_manual_echo(now,is_stop and "stop" or is_move and "move" or is_cast and "cast" or "new_order")
 		if local_order and not (is_cast and is_human and data.ability and Entity.IsAbility(data.ability)) then
 			local pause = is_stop and (cfg.manual_pause_ms or 280) / 1000 or 0.18
 			state.manual_pause_until = math.max(state.manual_pause_until, now + pause)
@@ -24200,7 +24361,7 @@ function script.OnUpdate()
 	end
 	if GameRules.IsPaused() then
 		H.drop_dance()
-		state.tick_cache.manual_echo = nil
+		if state.tick_cache.manual_echo then H.drop_manual_echo(GameRules.GetGameTime(),"paused") end
 		if state.tick_cache.manual_cast then H.clear_manual_cast() end
 		H.suspend_ui()
 		return
@@ -24238,7 +24399,7 @@ function script.OnUpdate()
 
 	local captured = Input.IsInputCaptured() or menu_open or (type(Input.IsPopupOpen) == "function" and Input.IsPopupOpen())
 	local can_act = not captured and not R.vis_press
-	if not can_act then state.tick_cache.manual_echo = nil end
+	if not can_act and state.tick_cache.manual_echo then H.drop_manual_echo(now,"input") end
 	local phys_combo_down = H.combat_bind_down(ui.combo_key)
 	local phys_escape_down = H.combat_bind_down(ui.escape_key)
 
@@ -24260,7 +24421,7 @@ function script.OnUpdate()
 	end
 	if escape_pressed and can_act then
 		state.invis_guard_escape_repress = true
-		if state.tick_cache.manual_echo and state.tick_cache.manual_echo.dx then state.tick_cache.manual_echo = nil end
+		if state.tick_cache.manual_echo and state.tick_cache.manual_echo.dx then H.drop_manual_echo(now,"escape") end
 	end
 	if not phys_combo_down and state.was_in_combo then
 		H.end_sequence()
@@ -24356,7 +24517,7 @@ function script.OnUpdate()
 	if state.tick_cache.dance and not state.tick_cache.dance.pre and H.tick_dance(me,now) then return end
 	if state.builder_open and cfg.draw_enable then H.update_pair_hint(me, now) else R.pair_hint = nil end
 	if H.is_self_channeling_or_tp(me) then
-		state.tick_cache.manual_echo = nil
+		if state.tick_cache.manual_echo then H.drop_manual_echo(now,"channel") end
 		if state.tick_cache.manual_cast then H.clear_manual_cast() end
 		return
 	end
@@ -24370,7 +24531,7 @@ function script.OnUpdate()
 	end
 	if H.hook_busy(me,now) then return end
 	if mode == "ESCAPE" then
-		state.tick_cache.manual_echo = nil
+		if state.tick_cache.manual_echo then H.drop_manual_echo(now,"escape") end
 		local prior = state.orders.serial
 		H.tick_tree_escape(me, now)
 		if prior == state.orders.serial and cfg.auto_save and cfg.escape_fallback
@@ -24388,7 +24549,7 @@ function script.OnUpdate()
 
 	local before = state.orders.serial
 	if H.tick_auto_dodge(me, now) or H.tick_auto_parry(me, mode == "COMBO", now) or H.tick_auto_save(me, now) then
-		state.tick_cache.manual_echo = nil
+		if state.tick_cache.manual_echo and state.orders.serial~=before then H.drop_manual_echo(now,"defense_order") end
 		if mode == "COMBO" then H.capture_defense_step(me, now, before) end
 		return
 	end

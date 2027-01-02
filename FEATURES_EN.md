@@ -1,8 +1,8 @@
-# Kez Pro 1.1.2 · Player guide
+# Kez Pro 1.1.3 · Player guide
 
 [Русский](FEATURES.md) · English
 
-This guide covers **v1.1.2**. Reload Lua in Umbrella after replacing the script.
+This guide covers **v1.1.3**. Reload Lua in Umbrella after replacing the script.
 
 **Upgrading from 1.1.0** removes the triple-stack bind and the experimental head-on Tornado hook. Hook Spirit Breaker and Side hook vs Tornado have independent switches. Neither inherits the old Invoker setting.
 
@@ -101,7 +101,7 @@ After the strikes, Kez resumes the original target if it is alive, visible and w
 
 ## Manual control and defense
 
-**Combo Settings -> Kez Abilities -> Manual Katana Q to cursor** is on for fresh installs. Turning handles movement and walls (short steps down to 48/28/18), ignores stale post-Blink/W casts, and never blocks dodge, parry or saves even when the option is disabled. Stop or another order cancels the turn.
+**Combo Settings -> Kez Abilities -> Manual Katana Q to cursor** is on by default. Kez locks onto the click point, uses directional turning to avoid obstacle detours, and compensates for movement at long range. If the turn stalls, he can apply one brief correction, and if a turn times out or becomes unsafe, he brakes only his own turn step. Stop, new player orders and active defenses take priority. Shift queues stay under game control. Keep the equivalent built-in Kez setting off. Look for `manual_Q` in the combat trace to diagnose missed casts.
 
 Check individual switches under **Dodge, Parry & Save**.
 
