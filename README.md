@@ -4,7 +4,7 @@ Better Kez (Kez Pro, патч 7.42) для Umbrella (Dota 2): адаптивно
 
 Better Kez (Kez Pro, Patch 7.42) for Umbrella Dota 2: adaptive silence-resilient combo with lethal/save economy, Scepter 3s discipline and Shard Blink behind, smart Raptor Dance (with strike repositioning) and Raven's Veil, 4-slot Combo Builder and full config profiles, per-draft defenses (with Rubick and Morphling support), Attack Parry and Auto-Dodge (including Spirit Breaker, Grimstroke, Techies, Earthshaker, Viper, Huskar, Gyro, Glimpse, X, Tornado, Supernova and Wheel) with built-in Dodger controls, Tree Escape, 18 active neutrals, inventory badges, and 6-source auto-updater. Early open beta: expect bugs in live matches.
 
-Latest Version: **v1.1.4** (`1139466` bytes, SHA-256 `474F99BC204B`)
+Latest Version: **v1.1.5** (`1147846` bytes, SHA-256 `012119E1DD79`)
 
 ---
 
@@ -28,16 +28,16 @@ Latest Version: **v1.1.4** (`1139466` bytes, SHA-256 `474F99BC204B`)
 
 ---
 
-## What's New in v1.1.4 / Что нового в v1.1.4
+## What's New in v1.1.5 / Что нового в v1.1.5
 
 ### Русский
-- Улучшена экономия Raptor Dance в Авто: в Адаптивном и Экономном режимах Кез реже тратит ульту на одиночную цель, если безопасно добивает её за 1-2 обычные атаки с учётом щитов, лечения и угроз. Сейв, массовая ульта, агрессивный режим и ручные слоты работают без изменений.
-- Улучшено определение Aghanim's Scepter: добавлены резервные проверки активного предмета в инвентаре и поглощённого Аганима для комбо, подсказок, смены стойки и парирования.
-- Доработано ручное наведение Echo Slash (Q) по курсору: снижен риск лишней отмены при небольшом недовороте и добавлена проверка попадания по ширине удара в конце разворота.
-- Все сохранённые конфиги, настройки и ваши бинды сохраняются без изменений.
+- Добавлено упреждающее применение Kazurai Katana (E) до развеивания кровотечения в режиме Авто против Legion Commander (Press the Attack), Abaddon (Aphotic Shield) и Slark (Dark Pact).
+- Адаптивный порог и тайминги: когда у цели готово развеивание, в катане учитывается полный порог накопленного урона (по умолчанию 350), а во время каста W или задержки до волн Dark Pact хватает половины (минимум 100) с возможностью сменить стойку. Во время уже идущих волн Dark Pact лишняя E не тратится.
+- Учитываются готовность и мана врага, отсутствие контроля на цели, пинг, разворот, дистанция, время смены стойки и порог пассивного Borrowed Time у Abaddon.
+- В настройках умной Katana (E) появился переключатель E до развеивания (включён по умолчанию, сохраняется в конфигах). Ручные слоты, все ваши настройки и бинды остаются без изменений.
 
 ### English
-- Improved Raptor Dance spending in Auto: in Adaptive and Economy modes, Kez avoids spending the ultimate on a single target that he can safely finish in 1-2 basic attacks while accounting for shields, regen and threats. Saves, AoE casts, Aggressive mode and custom slots remain unchanged.
-- Improved Aghanim's Scepter detection: added fallback checks for an active inventory item and consumed Scepter blessing across combos, hints, stance switches and parries.
-- Refined manual Echo Slash (Q) aiming toward the cursor: reduced unnecessary cancellations on minor under-turns and added a slash-width check near the end of the turn window.
-- All existing configs, settings and keybinds remain unchanged.
+- Added preemptive Kazurai Katana (E) before bleed dispels in Auto mode against Legion Commander (Press the Attack), Abaddon (Aphotic Shield) and Slark (Dark Pact).
+- Adaptive threshold and timing: when a target has a dispel ready, Katana stance uses the full bleed threshold (350 by default), while an observed cast or the delay before Dark Pact pulses uses half (minimum 100) and can swap stances. Ongoing Dark Pact pulses do not trigger extra E casts.
+- Checks the target's cooldown, mana and disables along with ping, turn time, range, stance swap delay and Abaddon's passive Borrowed Time threshold.
+- Added the E before dispel toggle under Smart Katana (E) settings (enabled by default and saved in configs). Custom slots, existing settings and all your keybinds remain intact.

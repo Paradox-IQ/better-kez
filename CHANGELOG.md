@@ -2,6 +2,20 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-kez/releases/latest/download/kez_pro.lua)
 
+## v1.1.5
+
+### Русский
+- Добавлено упреждающее применение Kazurai Katana (E) до развеивания кровотечения в режиме Авто против Legion Commander (Press the Attack), Abaddon (Aphotic Shield) и Slark (Dark Pact).
+- Адаптивный порог и тайминги: когда у цели готово развеивание, в катане учитывается полный порог накопленного урона (по умолчанию 350), а во время каста W или задержки до волн Dark Pact хватает половины (минимум 100) с возможностью сменить стойку. Во время уже идущих волн Dark Pact лишняя E не тратится.
+- Учитываются готовность и мана врага, отсутствие контроля на цели, пинг, разворот, дистанция, время смены стойки и порог пассивного Borrowed Time у Abaddon.
+- В настройках умной Katana (E) появился переключатель E до развеивания (включён по умолчанию, сохраняется в конфигах). Ручные слоты, все ваши настройки и бинды остаются без изменений.
+
+### English
+- Added preemptive Kazurai Katana (E) before bleed dispels in Auto mode against Legion Commander (Press the Attack), Abaddon (Aphotic Shield) and Slark (Dark Pact).
+- Adaptive threshold and timing: when a target has a dispel ready, Katana stance uses the full bleed threshold (350 by default), while an observed cast or the delay before Dark Pact pulses uses half (minimum 100) and can swap stances. Ongoing Dark Pact pulses do not trigger extra E casts.
+- Checks the target's cooldown, mana and disables along with ping, turn time, range, stance swap delay and Abaddon's passive Borrowed Time threshold.
+- Added the E before dispel toggle under Smart Katana (E) settings (enabled by default and saved in configs). Custom slots, existing settings and all your keybinds remain intact.
+
 ## v1.1.4
 
 ### Русский

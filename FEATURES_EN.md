@@ -1,8 +1,8 @@
-# Kez Pro 1.1.4 · Player guide
+# Kez Pro 1.1.5 · Player guide
 
 [Русский](FEATURES.md) · English
 
-This guide covers **v1.1.4**. Reload Lua in Umbrella after replacing the script.
+This guide covers **v1.1.5**. Reload Lua in Umbrella after replacing the script.
 
 **Upgrading from 1.1.0** removes the triple-stack bind and the experimental head-on Tornado hook. Hook Spirit Breaker and Side hook vs Tornado have independent switches. Neither inherits the old Invoker setting.
 
@@ -80,6 +80,7 @@ Katana offers a line attack, a gap closer and a way to cash in accumulated bleed
 - **First Move Stance** considers distance, time to the first hit, attack speed, mana, control and known escapes. An early silence can help against a mobile target. Falcon Rush into Katana can be useful for extended attacks. You can set a preferred stance. Emergency saves, kills and interrupts can take priority.
 - **Auto combo spending** sets how far to look for cheaper options. Adaptive checks one or two attacks, Talon Toss, Toss plus an attack and Echo Slash. Economy also considers a third hit on a held enemy. Aggressive moves sooner into the usual opener. Use the priority list to bypass ordinary economy checks on specific enemies.
 - **Raptor Dance** evaluates individual strikes, movement, armor, barriers and saves. In Adaptive and Economy Auto modes, Kez can also spare R on a single target when 1-2 safe basic attacks can finish it in time. When healing is the only reason to use Dance, Shard Katana E may take priority against one disabled enemy if the bleed alone secures the kill and heals enough. Extra enemies, incoming threats and damage reflection can change the decision.
+- **E before dispel** is on by default in **Auto**. Open the **Smart Katana (E)** gear. In Katana stance, Kez can spend the full bleed threshold if the target has Press the Attack or Aphotic Shield ready. During their cast or the delay before Dark Pact pulses, half the threshold is enough (minimum 100). The defaults are 350 and 175. Kez checks whether E can land in time. Custom slots are unaffected.
 - **Raven's Veil** weighs whether Kez can use the mark. Group Veil against 3+ unmarked enemies is not blocked by primary-target flags. Spiked Carapace and easy 2-hit finishes during a long stun are respected.
 - **Blink behind -> Katana E** with Shard swaps to Katana before blinking when possible, falls back to normal Blink within E range if the rear spot is blocked, and avoids deadlocking in strict mode if the enemy turns around.
 - **Silence before an escape**. During Falcon Rush without Scepter, swapping to Katana may cost Kez a chance to silence. If a learned escape is about to come off cooldown and Talon Toss can land first, Kez can use Sai W before swapping. Custom slots and explicit opening preferences still apply.

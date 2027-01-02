@@ -535,7 +535,9 @@ local localization = qLocalization.new({
 		kez_falcon_katana_swap = "Falcon -> Katana",
 		kez_falcon_katana_swap_tip = "Swaps to Katana after Falcon Rush to keep rush speed with bleed and 225u reach.",
 		kez_katana_execute = "Smart Katana (E)",
-		kez_katana_execute_tip = "Casts Katana E for lethal bleed burst, Shard backstab TP cancel, or expiring stacks.",
+		kez_katana_execute_tip = "Uses E to finish a target, interrupt TP from behind with Shard, or cash in bleed before it expires or gets dispelled.",
+		kez_katana_pre_dispel = "E before dispel",
+		kez_katana_pre_dispel_tip = "Auto only. At the bleed threshold, use E against a ready Press the Attack or Aphotic Shield.\nDuring their cast or a delayed Dark Pact, use half the threshold (minimum 100) if E can land in time.",
 		kez_gear_katana = "Katana Settings",
 		kez_katana_min_stacks = "Katana: Min Bleed",
 		kez_katana_min_stacks_tip = "Minimum stored bleed damage to spend Katana E before the bleed expires. Lethal hits use their own check.",
@@ -1113,7 +1115,9 @@ local localization = qLocalization.new({
 		kez_falcon_katana_swap = "Falcon -> Катана",
 		kez_falcon_katana_swap_tip = "После Falcon Rush переключает на катану ради скорости раша, дальности 225 и кровотечения.",
 		kez_katana_execute = "Умная Katana (E)",
-		kez_katana_execute_tip = "Жмёт E для добивания стаками, сбития ТП с Шардом в спину или перед спадением стаков.",
+		kez_katana_execute_tip = "Добивает за счёт кровотечения, с Шардом сбивает ТП ударом в спину. Может прожать E до конца кровотечения или его развеивания.",
+		kez_katana_pre_dispel = "E до развеивания",
+		kez_katana_pre_dispel_tip = "Только в Авто. Если у цели готова W Легионки или щит Абаддона, жмёт E при достижении порога урона.\nЕсли каст уже начался или Сларк нажал Dark Pact, достаточно половины порога (минимум 100). Учитывает время до развеивания.",
 		kez_gear_katana = "Настройки Katana E",
 		kez_katana_min_stacks = "E катаны · мин. урон",
 		kez_katana_min_stacks_tip = "Сколько урона должно накопиться в кровотечении, чтобы нажать E перед его окончанием.\nДля добивания действует отдельный расчёт.",
@@ -1506,25 +1510,40 @@ local K = {
 	DB_KEY = "kez_pro",
 	CFG_PREFIX = "KEZCFG1",
 	ORDER_TAG = "kez_pro",
-	TRACE_BUILD = 31,
+	TRACE_BUILD = 32,
 	ASSASSINATE_WINDOW = 1.65,
 	FINGERPRINT_KEY = "kez_group_main",
-	VERSION = "v1.1.4",
+	VERSION = "v1.1.5",
 	CHANGELOG = {
 		ru = {
-			"Улучшена экономия Raptor Dance в Авто: в Адаптивном и Экономном режимах Кез реже тратит ульту на одиночную цель, если безопасно добивает её за 1-2 обычные атаки с учётом щитов, лечения и угроз. Сейв, массовая ульта, агрессивный режим и ручные слоты работают без изменений.",
-			"Улучшено определение Aghanim's Scepter: добавлены резервные проверки активного предмета в инвентаре и поглощённого Аганима для комбо, подсказок, смены стойки и парирования.",
-			"Доработано ручное наведение Echo Slash (Q) по курсору: снижен риск лишней отмены при небольшом недовороте и добавлена проверка попадания по ширине удара в конце разворота.",
-			"Все сохранённые конфиги, настройки и ваши бинды сохраняются без изменений.",
+			"Добавлено упреждающее применение Kazurai Katana (E) до развеивания кровотечения в режиме Авто против Legion Commander (Press the Attack), Abaddon (Aphotic Shield) и Slark (Dark Pact).",
+			"Адаптивный порог и тайминги: когда у цели готово развеивание, в катане учитывается полный порог накопленного урона (по умолчанию 350), а во время каста W или задержки до волн Dark Pact хватает половины (минимум 100) с возможностью сменить стойку. Во время уже идущих волн Dark Pact лишняя E не тратится.",
+			"Учитываются готовность и мана врага, отсутствие контроля на цели, пинг, разворот, дистанция, время смены стойки и порог пассивного Borrowed Time у Abaddon.",
+			"В настройках умной Katana (E) появился переключатель E до развеивания (включён по умолчанию, сохраняется в конфигах). Ручные слоты, все ваши настройки и бинды остаются без изменений.",
 		},
 		en = {
-			"Improved Raptor Dance spending in Auto: in Adaptive and Economy modes, Kez avoids spending the ultimate on a single target that he can safely finish in 1-2 basic attacks while accounting for shields, regen and threats. Saves, AoE casts, Aggressive mode and custom slots remain unchanged.",
-			"Improved Aghanim's Scepter detection: added fallback checks for an active inventory item and consumed Scepter blessing across combos, hints, stance switches and parries.",
-			"Refined manual Echo Slash (Q) aiming toward the cursor: reduced unnecessary cancellations on minor under-turns and added a slash-width check near the end of the turn window.",
-			"All existing configs, settings and keybinds remain unchanged.",
+			"Added preemptive Kazurai Katana (E) before bleed dispels in Auto mode against Legion Commander (Press the Attack), Abaddon (Aphotic Shield) and Slark (Dark Pact).",
+			"Adaptive threshold and timing: when a target has a dispel ready, Katana stance uses the full bleed threshold (350 by default), while an observed cast or the delay before Dark Pact pulses uses half (minimum 100) and can swap stances. Ongoing Dark Pact pulses do not trigger extra E casts.",
+			"Checks the target's cooldown, mana and disables along with ping, turn time, range, stance swap delay and Abaddon's passive Borrowed Time threshold.",
+			"Added the E before dispel toggle under Smart Katana (E) settings (enabled by default and saved in configs). Custom slots, existing settings and all your keybinds remain intact.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.5",
+			ru = {
+				"Добавлено упреждающее применение Kazurai Katana (E) до развеивания кровотечения в режиме Авто против Legion Commander (Press the Attack), Abaddon (Aphotic Shield) и Slark (Dark Pact).",
+				"Адаптивный порог и тайминги: когда у цели готово развеивание, в катане учитывается полный порог накопленного урона (по умолчанию 350), а во время каста W или задержки до волн Dark Pact хватает половины (минимум 100) с возможностью сменить стойку. Во время уже идущих волн Dark Pact лишняя E не тратится.",
+				"Учитываются готовность и мана врага, отсутствие контроля на цели, пинг, разворот, дистанция, время смены стойки и порог пассивного Borrowed Time у Abaddon.",
+				"В настройках умной Katana (E) появился переключатель E до развеивания (включён по умолчанию, сохраняется в конфигах). Ручные слоты, все ваши настройки и бинды остаются без изменений.",
+			},
+			en = {
+				"Added preemptive Kazurai Katana (E) before bleed dispels in Auto mode against Legion Commander (Press the Attack), Abaddon (Aphotic Shield) and Slark (Dark Pact).",
+				"Adaptive threshold and timing: when a target has a dispel ready, Katana stance uses the full bleed threshold (350 by default), while an observed cast or the delay before Dark Pact pulses uses half (minimum 100) and can swap stances. Ongoing Dark Pact pulses do not trigger extra E casts.",
+				"Checks the target's cooldown, mana and disables along with ping, turn time, range, stance swap delay and Abaddon's passive Borrowed Time threshold.",
+				"Added the E before dispel toggle under Smart Katana (E) settings (enabled by default and saved in configs). Custom slots, existing settings and all your keybinds remain intact.",
+			},
+		},
 		{
 			ver = "v1.1.4",
 			ru = {
@@ -2750,6 +2769,8 @@ do
 	ui.katana_min_stacks = g_kat:Slider("kez_katana_min_stacks", 100, 1500, 350, "%d")
 	ui.katana_min_stacks:Image(K.ICONS.kez_kazurai_katana)
 	ui.katana_min_stacks:ToolTip("kez_katana_min_stacks_tip")
+	ui.katana_pre_dispel = g_kat:Switch("kez_katana_pre_dispel", true, K.ICONS.kez_kazurai_katana)
+	ui.katana_pre_dispel:ToolTip("kez_katana_pre_dispel_tip")
 	ui.katana_shard_heal_hp = g_kat:Slider("kez_katana_shard_heal_hp", 15, 75, 40, "%d%%")
 	ui.katana_shard_heal_hp:Image("panorama/images/items/aghanims_shard_png.vtex_c")
 	ui.katana_shard_heal_hp:ToolTip("kez_katana_shard_heal_hp_tip")
@@ -3193,6 +3214,7 @@ function H.sync_cfg()
 	cfg.falcon_katana_swap = ui.falcon_katana_swap:Get() == true
 	cfg.katana_execute = ui.katana_execute:Get() == true
 	cfg.katana_min_stacks = ui.katana_min_stacks:Get()
+	cfg.katana_pre_dispel = ui.katana_pre_dispel:Get() == true
 	cfg.katana_shard_heal_hp = ui.katana_shard_heal_hp:Get()
 	cfg.raptor_mode = ui.raptor_mode:Get()
 	cfg.dance_move = ui.dance_move:Get()
@@ -3366,6 +3388,7 @@ function H.refresh_disabled()
 	ui.falcon_katana_swap:Disabled(not on)
 	ui.katana_execute:Disabled(not on)
 	ui.katana_min_stacks:Disabled(not on)
+	ui.katana_pre_dispel:Disabled(not on or not ui.katana_execute:Get())
 	ui.katana_shard_heal_hp:Disabled(not on)
 	ui.raptor_mode:Disabled(not on)
 	ui.dance_move:Disabled(not on)
@@ -3501,7 +3524,7 @@ do
 		ui.blink_min_dist, ui.blink_max_dist, ui.blink_behind_e, ui.silver_edge_break, ui.mom_safe, ui.team_pipe, ui.team_crimson,
 		ui.team_greaves, ui.team_bearing, ui.team_shivas, ui.distiller_ally, ui.distiller_ally_hp,
 		ui.linken_enable, ui.linken_talon_pop, ui.reflect_safe, ui.manual_echo_cursor, ui.aghs_cycle, ui.first_stance, ui.spend, ui.falcon_katana_swap,
-		ui.katana_execute, ui.katana_min_stacks, ui.katana_shard_heal_hp, ui.raptor_mode,
+		ui.katana_execute, ui.katana_min_stacks, ui.katana_pre_dispel, ui.katana_shard_heal_hp, ui.raptor_mode,
 		ui.raptor_min_enemies, ui.raptor_heal_hp, ui.dance_move, ui.ravens_veil_mode, ui.ravens_veil_min_enemies,
 		ui.claw_save_for_chase, ui.escape_fallback, ui.escape_boost, ui.escape_rush, ui.auto_dodge, ui.dodge_special, ui.dodge_return, ui.dodge_return_tree, ui.dodge_tornado, ui.dodge_use_raptor, ui.dodge_use_veil,
 		ui.dodge_echo, ui.dodge_use_claw_tree, ui.dodge_claw_hero, ui.dodge_tornado_side, ui.dodge_use_items, ui.auto_parry, ui.parry_mode, ui.parry_cancel,
@@ -6635,7 +6658,7 @@ function H.katana_e_eta(me, enemy, kat)
 end
 
 function H.calc_katana_execute(me, enemy, enemy_info, extra_delay)
-	local res = { raw = 0, burst_raw = 0, net = 0, burst_net = 0, lethal = false, pct_hp = 0, stacks = 0, burst_pct = 0 }
+	local res = { raw = 0, burst_raw = 0, net = 0, burst_net = 0, bleed_net = 0, lethal = false, pct_hp = 0, stacks = 0, burst_pct = 0 }
 	if not enemy_info or (enemy_info.katana_stacks or 0) <= 0 then
 		return res
 	end
@@ -6677,9 +6700,11 @@ function H.calc_katana_execute(me, enemy, enemy_info, extra_delay)
 	local max_hp = math.max(1, Entity.GetMaxHealth(enemy) or 1)
 	res.raw = raw
 	res.net = net
-	if has_shard and not may_avoid_damage(enemy) then
+	local avoid = may_avoid_damage(enemy)
+	if not avoid then
 		local portion = burst_dmg * mult
-		res.burst_net = math.max(0, portion - math.min(limit, portion * ratio) - shield)
+		res.bleed_net = math.max(0, portion - math.min(limit, portion * ratio) - shield)
+		if has_shard then res.burst_net = res.bleed_net end
 	end
 	res.stacks = stacks
 	res.burst_pct = raw_pct
@@ -6687,7 +6712,7 @@ function H.calc_katana_execute(me, enemy, enemy_info, extra_delay)
 	res.lethal = (not enemy_info.no_damage) and (not enemy_info.ethereal) and (not enemy_info.invuln)
 		and (not enemy_info.out_of_game) and (not enemy_info.untargetable)
 		and (not enemy_info.linken) and (not (cfg.reflect_safe and enemy_info.lotus)) and ((enemy_info.banish_rem or 0) <= 0)
-		and (not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DISARMED)) and (net >= hp) and not may_avoid_damage(enemy)
+		and (not NPC.HasState(me, Enum.ModifierState.MODIFIER_STATE_DISARMED)) and (net >= hp) and not avoid
 	return res
 end
 
@@ -12268,6 +12293,92 @@ function H.falcon_opener(me, enemy, own, info, dist, mana, now)
 	return true
 end
 
+do
+	local function learned(u,name)
+		local a=NPC.GetAbility(u,name)
+		if a and Entity.IsAbility(a) and (Ability.GetLevel(a) or 0)>0 then return a end
+	end
+
+	local function pact_delay(enemy,now)
+		local mod=NPC.GetModifier(enemy,"modifier_slark_dark_pact")
+		if mod then
+			local left=(Modifier.GetDieTime(mod) or 0)-now
+			if left>0 then return left end
+		end
+		local pact=learned(enemy,"slark_dark_pact")
+		if not pact or not Ability.SecondsSinceLastUse or (Ability.GetCooldown(pact) or 0)<=0 then return end
+		local age=Ability.SecondsSinceLastUse(pact)
+		local delay=H.positive_special(pact,"delay",1.5)
+		if age and age>=0 and age<delay then return delay-age end
+	end
+
+	local function self_cleanse(enemy,info,name,now,ready)
+		local a=learned(enemy,name)
+		if not a or Ability.IsHidden(a) or (Ability.IsActivated and not Ability.IsActivated(a)) then return end
+		local cast=math.max(0,Ability.GetCastPoint(a,true) or 0)
+		if Ability.IsInAbilityPhase(a) then
+			local due=Ability.GetCastStartTime and Ability.GetCastStartTime(a)
+			if due and due>now and due<=now+cast+0.07 then return due-now,true end
+			return
+		end
+		if not ready or (Ability.GetCooldown(a) or 0)>0 or info.stun_unknown or info.silence_unknown
+			or info.stun_rem>0 or info.silence_rem>0 or info.hex_rem>0 then return end
+		local s=Enum.ModifierState
+		if NPC.HasState(enemy,s.MODIFIER_STATE_STUNNED) or NPC.HasState(enemy,s.MODIFIER_STATE_SILENCED)
+			or NPC.HasState(enemy,s.MODIFIER_STATE_HEXED)
+			or (s.MODIFIER_STATE_COMMAND_RESTRICTED and NPC.HasState(enemy,s.MODIFIER_STATE_COMMAND_RESTRICTED)) then return end
+		local mana=NPC.GetMana(enemy) or 0
+		if mana>=(Ability.GetManaCost(a) or 0) and Ability.IsCastable(a,mana) then return cast,false end
+	end
+
+	function H.try_pre_dispel_e(me,enemy,info,own,exec,dist,now)
+		if not cfg.katana_pre_dispel or not cfg.katana_execute or state.locked_slot or state.blink_intent
+			or exec.lethal or (exec.bleed_net or 0)<=0 or own.silenced or own.disarmed
+			or info.no_damage or info.borrowed or info.blade_mail or info.linken or info.lotus or info.ethereal
+			or info.invuln or info.untargetable or info.out_of_game or info.is_channeling or info.is_tp
+			or state.expected_stance or (state.stance~="katana" and state.stance~="sai")
+			or (not state.first_move_done and cfg.first_stance==2) then return false end
+		local threshold=cfg.katana_min_stacks or 350
+		if exec.stacks<math.max(100,math.ceil(threshold*0.5)) or not H.ab_enabled_in_ui("kez_kazurai_katana") then return false end
+		local kat=state.ab.katana
+		local swap=state.stance=="sai"
+		if not H.ab_off_cd(kat,own.mana) or (not swap and not H.ab_ready(kat,own.mana,now))
+			or (swap and (H.switch_pending(now) or not H.ab_ready(state.ab.switch,0,now))) then return false end
+		if NPC.HasModifier(enemy,"modifier_slark_dark_pact_pulses") then return false end
+		local due=pact_delay(enemy,now)
+		local name,casting="slark_dark_pact",true
+		if not due then
+			local ready=exec.stacks>=threshold and not swap and not H.waiting_for_window(now)
+			name="legion_commander_press_the_attack"
+			due,casting=self_cleanse(enemy,info,name,now,ready)
+			if not due then
+				name="abaddon_aphotic_shield"
+				due,casting=self_cleanse(enemy,info,name,now,ready)
+			end
+		end
+		if not due then return false end
+		local eta=H.katana_e_eta(me,enemy,kat)
+		local guard=eta+H.defense_tick()
+		if guard>=due or guard>=info.katana_bleed_rem then return false end
+		local borrowed=learned(enemy,"abaddon_borrowed_time")
+		if borrowed and (Ability.GetCooldown(borrowed) or 0)<=guard and (info.break_rem or 0)<=guard
+			and (Entity.GetHealth(enemy) or 0)-exec.net<=H.positive_special(borrowed,"hp_threshold",400) then return false end
+		local range=H.eff_cast_range(me,kat)
+		if range<180 then range=200 end
+		if dist>range or NPC.HasState(enemy,Enum.ModifierState.MODIFIER_STATE_ATTACK_IMMUNE) then return false end
+		local x,y=H.unit_xy(me)
+		local pos=H.predict_pos(enemy,eta,now)
+		if not x or not pos or H.dist2d_xy(x,y,pos.x,pos.y)>range then return false end
+		local serial=state.orders.serial
+		if not H.try_cast_katana_e(me,enemy,info,own,exec,own.mana,now,"before_dispel") then return false end
+		if cfg.debug_trace and state.orders.serial~=serial then
+			H.defense_log(now,swap and "SWAP" or "ORDER","katana_E",string.format("before_dispel source=%s state=%s stored=%d net=%.0f window=%.3f",
+				name,casting and "casting" or "ready",exec.stacks,exec.bleed_net,due),eta)
+		end
+		return true
+	end
+end
+
 function H.tick_combo(me, now)
 	if now < (state.manual_pause_until or 0) then
 		return
@@ -12370,6 +12481,7 @@ function H.tick_combo(me, now)
 		if H.try_cast_raptor_dance(me, enemy, enemy_info, self_info, mana, now, false) then return end
 		return
 	end
+	if dist<=kat_e_rng and exec_info.stacks>0 and H.try_pre_dispel_e(me,enemy,enemy_info,self_info,exec_info,dist,now) then return end
 	if enemy_info.linken and H.try_break_linken(me, enemy, enemy_info, mana, now) then
 		return
 	end
@@ -13547,6 +13659,7 @@ function H.cfg_schema()
 		{ k = "sp", w = "spend", t = "i", def = 1, min = 0, max = 2 },
 		{ k = "fks", w = "falcon_katana_swap", t = "b", def = true },
 		{ k = "ke", w = "katana_execute", t = "b", def = true },
+		{ k = "ked", w = "katana_pre_dispel", t = "b", def = true },
 		{ k = "kms", w = "katana_min_stacks", t = "i", def = 350, min = 100, max = 1500 },
 		{ k = "ksh", w = "katana_shard_heal_hp", t = "i", def = 40, min = 15, max = 75 },
 		{ k = "rm", w = "raptor_mode", t = "i", def = 0, min = 0, max = 2 },
