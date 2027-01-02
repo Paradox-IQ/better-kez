@@ -2,6 +2,22 @@
 
 Русский | English - [README](README.md) | [Гайд (RU)](FEATURES.md) | [Feature Guide (EN)](FEATURES_EN.md) | [Direct Download](https://github.com/Paradox-IQ/better-kez/releases/latest/download/kez_pro.lua)
 
+## v1.1.9
+
+### Русский
+- Новая связка через Raven's Veil и Echo Slash (Q): в режиме Авто с адаптивным расходом и умной ультой саев Кез может начинать комбо с Raven's Veil, переключения стойки и удара Echo Slash по метке.
+- Добивание с критом и игра по нескольким целям: на одиночную цель связка включается, когда усиленный меткой первый удар Q позволяет добить врага там, где обычной Q не хватает. В драке Кез подбирает линию через основную цель и хотя бы ещё одного героя, чтобы реализовать несколько меток с возможностью оглушения.
+- Точный расчёт и подготовка: перед запуском учитываются мана, перезарядки, броня, барьеры, регенерация, вражеские сейвы, отражение урона, опасные зоны, приоритет лечения и доступность смены стойки (с Аганимом и без него). Перед применением Q скрипт дожидается фактического наложения своей метки, а при включённом орбволке может сделать короткий шаг в невидимости для сближения.
+- Новая настройка и приоритеты: в Настройках комбо -> Способности Кеза -> Raven's Veil -> шестерёнка добавлен переключатель Q катаны по меткам (включён по умолчанию). Экстренная защита, срочный контроль, ручная Q, пользовательские слоты и ручные приказы игрока сохраняют приоритет, а отключение опции оставляет обычную логику Raven's Veil.
+- Совместимость: обновлены русская и английская инструкции, новая настройка сохраняется в конфигах, а все ваши профили, слоты и бинды остаются без изменений.
+
+### English
+- New Raven's Veil into Echo Slash (Q) opener: in Auto mode with Adaptive spending and Smart Raven's Veil, Kez can open with Raven's Veil, switch stance and follow up with a marked Echo Slash.
+- Marked crit finishes and multi-target lines: against a single target, Kez uses the opener when the marked first slash can secure a kill that an unmarked Q would miss. In group fights, he looks for a line through the selected target and at least one more hero to trigger multiple marks for potential multi-target stuns.
+- Careful checks and setup: evaluates mana, cooldowns, armor, barriers, regeneration, enemy saves, damage reflection, danger zones, healing priority and stance-switch availability (with or without Scepter). Kez waits for his own mark to appear before casting Q, and with Orbwalk enabled can take a short invisible step to close into range.
+- New toggle and priority rules: added Katana Q on Veil marks under Combo Settings -> Kez Abilities -> Raven's Veil -> gear (enabled by default). Emergency defenses, urgent disables, manual Q, custom slots and manual player orders keep priority, and turning the option off preserves regular Raven's Veil behavior.
+- Compatibility: updated Russian and English guides, saved the new toggle in configs, and kept all existing profiles, custom slots and keybinds unchanged.
+
 ## v1.1.8
 
 ### Русский

@@ -1,8 +1,8 @@
-# Kez Pro 1.1.8 · Player guide
+# Kez Pro 1.1.9 · Player guide
 
 [Русский](FEATURES.md) · English
 
-This guide covers **v1.1.8**. Reload Lua in Umbrella after replacing the script.
+This guide covers **v1.1.9**. Reload Lua in Umbrella after replacing the script.
 
 **Upgrading from 1.1.0** removes the triple-stack bind and the experimental head-on Tornado hook. Hook Spirit Breaker and Side hook vs Tornado have independent switches. Neither inherits the old Invoker setting.
 
@@ -84,6 +84,10 @@ Katana offers a line attack, a gap closer and a way to cash in accumulated bleed
 - **Raptor Dance** evaluates individual strikes, movement, armor, barriers and saves. In Adaptive and Economy Auto modes, Kez can also spare R on a single target when 1-2 safe basic attacks can finish it in time. When healing is the only reason to use Dance, Shard Katana E may take priority against one disabled enemy if the bleed alone secures the kill and heals enough. Extra enemies, incoming threats and damage reflection can change the decision.
 - **E before dispel** is on by default in **Auto**. Open the **Smart Katana (E)** gear. In Katana stance, Kez can spend the full bleed threshold if the target has Press the Attack or Aphotic Shield ready. During their cast or the delay before Dark Pact pulses, half the threshold is enough (minimum 100). The defaults are 350 and 175. Kez checks whether E can land in time. Custom slots are unaffected.
 - **Raven's Veil** weighs whether Kez can use the mark. Group Veil against 3+ unmarked enemies is not blocked by primary-target flags. Spiked Carapace and easy 2-hit finishes during a long stun are respected.
+- **Katana Q on Veil marks**. Open **Combo Settings -> Kez Abilities -> Raven's Veil -> gear**. This option is on by default. Select **Auto**, **Adaptive** spending and **Smart** Veil. Enable Sai R and Katana Q. Choose **Auto** or **Sai** as your opening stance.
+  - Kez can open with Veil when the first marked slash can finish the target and an unmarked slash would fall short. In a fight, Kez looks for a line through the selected target and at least one other enemy hero. He waits for his own mark and checks the direction again before casting Q.
+  - Orbwalking allows a short approach under Veil if the target is just beyond Q range. Low health, an urgent silence or a long wait for Switch Discipline keeps the regular combo in control. Without Scepter, start in Sai with D ready for the easiest setup. The two ultimates share cooldowns, so Kez prioritizes healing at low health.
+  - Releasing combo, changing targets or issuing a manual order clears the sequence. Manual Q and custom slots keep their usual behavior. Turning the option off leaves normal Veil logic in place.
 - **Blink behind -> Katana E** with Shard swaps to Katana before blinking when possible, falls back to normal Blink within E range if the rear spot is blocked, and avoids deadlocking in strict mode if the enemy turns around.
 - **Silence before an escape**. During Falcon Rush without Scepter, swapping to Katana may cost Kez a chance to silence. If a learned escape is about to come off cooldown and Talon Toss can land first, Kez can use Sai W before swapping. Custom slots and explicit opening preferences still apply.
 

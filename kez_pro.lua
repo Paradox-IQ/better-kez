@@ -569,6 +569,8 @@ local localization = qLocalization.new({
 		kez_ravens_veil_mode = "Raven's Veil",
 		kez_ravens_veil_mode_tip = "Smart weighs a mark against quick attacks, available mana,\nenemy responses and nearby fighters. A passive bystander does not justify R.",
 		kez_gear_veil = "Veil Settings",
+		kez_veil_echo = "Katana Q on Veil marks",
+		kez_veil_echo_tip = "Adaptive Auto with Smart Veil. Open with Sai R if a marked first slash can finish the target\nor hit multiple marked heroes. Wait for the mark and keep the selected target in the slash.\nA short approach in invisibility requires orbwalking.",
 		kez_vm_smart = "Smart",
 		kez_vm_always = "Always in Combo",
 		kez_vm_save = "Save Only",
@@ -1160,6 +1162,8 @@ local localization = qLocalization.new({
 		kez_ravens_veil_mode = "Raven's Veil",
 		kez_ravens_veil_mode_tip = "Проверяет добивание с руки, ману, сейвы и участие других врагов в драке.\nПротив БКБ нужен доступный удар по метке. Сайленс не подойдёт.",
 		kez_gear_veil = "Настройки Raven's Veil",
+		kez_veil_echo = "Q катаны по меткам",
+		kez_veil_echo_tip = "Авто, адаптивный расход и умная ульта саев. Кез начинает с R, если первая Q с критом\nдобьёт цель или заденет нескольких врагов с метками. Ждёт метку и держит цель в полосе Q.\nКороткое сближение в инвизе требует орбволка.",
 		kez_vm_smart = "Умный",
 		kez_vm_always = "Всегда в комбо",
 		kez_vm_save = "Только сейв",
@@ -1532,25 +1536,44 @@ local K = {
 	DB_KEY = "kez_pro",
 	CFG_PREFIX = "KEZCFG1",
 	ORDER_TAG = "kez_pro",
-	TRACE_BUILD = 35,
+	TRACE_BUILD = 36,
 	ASSASSINATE_WINDOW = 1.65,
 	FINGERPRINT_KEY = "kez_group_main",
-	VERSION = "v1.1.8",
+	VERSION = "v1.1.9",
 	CHANGELOG = {
 		ru = {
-			"Парирование (E) в комбо: в шестерёнке Парирование (E) добавлен переключатель Выход после блока в комбо (включён по умолчанию). При зажатой клавише комбо Кез быстрее выходит из собственного автопарирования после успешного блока, если не летит следующий опасный удар. Ручное парирование и явные шаги E в слотах остаются под вашим контролем.",
-			"Защита вне комбо и быстрая атака в комбо: новый переключатель работает отдельно от общей Мгновенной отмены парирования. Чтобы сохранять защиту при ручной игре, но сразу переходить в атаку после блока во время комбо, выключите Мгновенную отмену парирования и оставьте Выход после блока в комбо включённым.",
-			"Проверка дальности урона для ручной Echo Slash (Q): в шестерёнке Ручного Q катаны по курсору добавлен переключатель Проверять дальность урона (выключен по умолчанию, чтобы сохранить привычное дальнее наведение). При включении Кез проверяет достижимость точки курсора по дальности и ширине удара до доворота и перед кастом, не тратя Q на слишком далёкую точку.",
-			"Совместимость: обе новые настройки сохраняются в конфигах, а все прежние профили, слоты и ваши бинды остаются без изменений.",
+			"Новая связка через Raven's Veil и Echo Slash (Q): в режиме Авто с адаптивным расходом и умной ультой саев Кез может начинать комбо с Raven's Veil, переключения стойки и удара Echo Slash по метке.",
+			"Добивание с критом и игра по нескольким целям: на одиночную цель связка включается, когда усиленный меткой первый удар Q позволяет добить врага там, где обычной Q не хватает. В драке Кез подбирает линию через основную цель и хотя бы ещё одного героя, чтобы реализовать несколько меток с возможностью оглушения.",
+			"Точный расчёт и подготовка: перед запуском учитываются мана, перезарядки, броня, барьеры, регенерация, вражеские сейвы, отражение урона, опасные зоны, приоритет лечения и доступность смены стойки (с Аганимом и без него). Перед применением Q скрипт дожидается фактического наложения своей метки, а при включённом орбволке может сделать короткий шаг в невидимости для сближения.",
+			"Новая настройка и приоритеты: в Настройках комбо -> Способности Кеза -> Raven's Veil -> шестерёнка добавлен переключатель Q катаны по меткам (включён по умолчанию). Экстренная защита, срочный контроль, ручная Q, пользовательские слоты и ручные приказы игрока сохраняют приоритет, а отключение опции оставляет обычную логику Raven's Veil.",
+			"Совместимость: обновлены русская и английская инструкции, новая настройка сохраняется в конфигах, а все ваши профили, слоты и бинды остаются без изменений.",
 		},
 		en = {
-			"Parry exit during combo: added Exit after block in combo under the Attack Parry (E) gear (enabled by default). While holding combo, Kez exits his own auto-parry faster after a confirmed block unless another dangerous follow-up hit is incoming. Manual parries and explicit E steps in custom slots remain under your control.",
-			"Guard outside combo, fast attack in combo: this setting works independently from Instant Parry Cancel. To stay guarded during manual play while immediately resuming attacks after a block in combo, turn Instant Parry Cancel off and leave Exit after block in combo on.",
-			"Damage range check for manual Echo Slash (Q): added Check damage range under the Manual Katana Q to cursor gear (off by default to preserve distant directional aiming). When enabled, Kez checks cursor reach and slash width before turning and before casting so Q is not spent on an unreachable point.",
-			"Compatibility: both new options are saved in configs, while all existing profiles, custom slots and keybinds remain unchanged.",
+			"New Raven's Veil into Echo Slash (Q) opener: in Auto mode with Adaptive spending and Smart Raven's Veil, Kez can open with Raven's Veil, switch stance and follow up with a marked Echo Slash.",
+			"Marked crit finishes and multi-target lines: against a single target, Kez uses the opener when the marked first slash can secure a kill that an unmarked Q would miss. In group fights, he looks for a line through the selected target and at least one more hero to trigger multiple marks for potential multi-target stuns.",
+			"Careful checks and setup: evaluates mana, cooldowns, armor, barriers, regeneration, enemy saves, damage reflection, danger zones, healing priority and stance-switch availability (with or without Scepter). Kez waits for his own mark to appear before casting Q, and with Orbwalk enabled can take a short invisible step to close into range.",
+			"New toggle and priority rules: added Katana Q on Veil marks under Combo Settings -> Kez Abilities -> Raven's Veil -> gear (enabled by default). Emergency defenses, urgent disables, manual Q, custom slots and manual player orders keep priority, and turning the option off preserves regular Raven's Veil behavior.",
+			"Compatibility: updated Russian and English guides, saved the new toggle in configs, and kept all existing profiles, custom slots and keybinds unchanged.",
 		},
 	},
 	CHANGELOG_HISTORY = {
+		{
+			ver = "v1.1.9",
+			ru = {
+				"Новая связка через Raven's Veil и Echo Slash (Q): в режиме Авто с адаптивным расходом и умной ультой саев Кез может начинать комбо с Raven's Veil, переключения стойки и удара Echo Slash по метке.",
+				"Добивание с критом и игра по нескольким целям: на одиночную цель связка включается, когда усиленный меткой первый удар Q позволяет добить врага там, где обычной Q не хватает. В драке Кез подбирает линию через основную цель и хотя бы ещё одного героя, чтобы реализовать несколько меток с возможностью оглушения.",
+				"Точный расчёт и подготовка: перед запуском учитываются мана, перезарядки, броня, барьеры, регенерация, вражеские сейвы, отражение урона, опасные зоны, приоритет лечения и доступность смены стойки (с Аганимом и без него). Перед применением Q скрипт дожидается фактического наложения своей метки, а при включённом орбволке может сделать короткий шаг в невидимости для сближения.",
+				"Новая настройка и приоритеты: в Настройках комбо -> Способности Кеза -> Raven's Veil -> шестерёнка добавлен переключатель Q катаны по меткам (включён по умолчанию). Экстренная защита, срочный контроль, ручная Q, пользовательские слоты и ручные приказы игрока сохраняют приоритет, а отключение опции оставляет обычную логику Raven's Veil.",
+				"Совместимость: обновлены русская и английская инструкции, новая настройка сохраняется в конфигах, а все ваши профили, слоты и бинды остаются без изменений.",
+			},
+			en = {
+				"New Raven's Veil into Echo Slash (Q) opener: in Auto mode with Adaptive spending and Smart Raven's Veil, Kez can open with Raven's Veil, switch stance and follow up with a marked Echo Slash.",
+				"Marked crit finishes and multi-target lines: against a single target, Kez uses the opener when the marked first slash can secure a kill that an unmarked Q would miss. In group fights, he looks for a line through the selected target and at least one more hero to trigger multiple marks for potential multi-target stuns.",
+				"Careful checks and setup: evaluates mana, cooldowns, armor, barriers, regeneration, enemy saves, damage reflection, danger zones, healing priority and stance-switch availability (with or without Scepter). Kez waits for his own mark to appear before casting Q, and with Orbwalk enabled can take a short invisible step to close into range.",
+				"New toggle and priority rules: added Katana Q on Veil marks under Combo Settings -> Kez Abilities -> Raven's Veil -> gear (enabled by default). Emergency defenses, urgent disables, manual Q, custom slots and manual player orders keep priority, and turning the option off preserves regular Raven's Veil behavior.",
+				"Compatibility: updated Russian and English guides, saved the new toggle in configs, and kept all existing profiles, custom slots and keybinds unchanged.",
+			},
+		},
 		{
 			ver = "v1.1.8",
 			ru = {
@@ -2874,6 +2897,8 @@ do
 	ui.ravens_veil_min_enemies = g_veil:Slider("kez_ravens_veil_min_enemies", 1, 5, 1, "%d")
 	ui.ravens_veil_min_enemies:Image(K.ICONS.kez_ravens_veil)
 	ui.ravens_veil_min_enemies:ToolTip("kez_ravens_veil_min_enemies_tip")
+	ui.veil_echo = g_veil:Switch("kez_veil_echo", true, K.ICONS.kez_echo_slash)
+	ui.veil_echo:ToolTip("kez_veil_echo_tip")
 	ui.claw_save_for_chase = g_sk:Switch("kez_claw_save_for_chase", true, K.ICONS.kez_grappling_claw)
 	ui.claw_save_for_chase:ToolTip("kez_claw_save_for_chase_tip")
 	ui.escape_fallback = g_sk:Switch("kez_escape_fallback", true, "panorama/images/items/blink_png.vtex_c")
@@ -3309,6 +3334,7 @@ function H.sync_cfg()
 	cfg.raptor_heal_hp = ui.raptor_heal_hp:Get()
 	cfg.ravens_veil_mode = ui.ravens_veil_mode:Get()
 	cfg.ravens_veil_min_enemies = ui.ravens_veil_min_enemies:Get()
+	cfg.veil_echo = ui.veil_echo:Get() == true
 	cfg.claw_save_for_chase = ui.claw_save_for_chase:Get() == true
 
 	cfg.auto_dodge = ui.auto_dodge:Get() == true
@@ -3487,6 +3513,7 @@ function H.refresh_disabled()
 	ui.raptor_heal_hp:Disabled(not on)
 	ui.ravens_veil_mode:Disabled(not on)
 	ui.ravens_veil_min_enemies:Disabled(not on)
+	ui.veil_echo:Disabled(not on or cfg.spend ~= 1 or cfg.ravens_veil_mode ~= 0)
 	ui.claw_save_for_chase:Disabled(not on)
 	ui.escape_fallback:Disabled(not on)
 	ui.escape_boost:Disabled(not on or not cfg.escape_fallback)
@@ -3617,7 +3644,7 @@ do
 		ui.team_greaves, ui.team_bearing, ui.team_shivas, ui.distiller_ally, ui.distiller_ally_hp,
 		ui.linken_enable, ui.linken_talon_pop, ui.reflect_safe, ui.manual_echo_cursor, ui.echo_turn_ms, ui.echo_angle, ui.echo_range, ui.aghs_cycle, ui.first_stance, ui.spend, ui.falcon_katana_swap,
 		ui.katana_execute, ui.katana_min_stacks, ui.katana_pre_dispel, ui.katana_shard_heal_hp, ui.raptor_mode,
-		ui.raptor_min_enemies, ui.raptor_heal_hp, ui.dance_move, ui.ravens_veil_mode, ui.ravens_veil_min_enemies,
+		ui.raptor_min_enemies, ui.raptor_heal_hp, ui.dance_move, ui.ravens_veil_mode, ui.ravens_veil_min_enemies, ui.veil_echo,
 		ui.claw_save_for_chase, ui.escape_fallback, ui.escape_boost, ui.escape_rush, ui.auto_dodge, ui.dodge_special, ui.dodge_return, ui.dodge_return_tree, ui.dodge_tornado, ui.dodge_use_raptor, ui.dodge_use_veil,
 		ui.dodge_echo, ui.dodge_use_claw_tree, ui.dodge_claw_hero, ui.dodge_tornado_side, ui.dodge_use_items, ui.auto_parry, ui.parry_mode, ui.parry_cancel, ui.parry_combo_cancel,
 		ui.parry_swap_mode, ui.parry_min_dmg_pct, ui.parry_melee, ui.parry_ranged, ui.auto_save, ui.save_hp_pct,
@@ -4741,6 +4768,7 @@ end
 function H.reset_sequence(retarget)
 	H.drop_dance()
 	state.tick_cache.combo_echo, state.tick_cache.combo_swap = nil, nil
+	state.tick_cache.veil_echo, state.tick_cache.veil_retry = nil, nil
 	state.tick_cache.target_blocked = nil
 	state.tick_cache.slot_hit = nil
 	H.clear_step()
@@ -5202,6 +5230,9 @@ function H.recheck_combo_cast(me, now)
 	if now < p.check or H.is_any_kez_cast_phase(me) or H.is_self_channeling_or_tp(me)
 		or H.hook_busy(me, now) or H.foreign_busy(me, now) or H.save_order_blocked(me) then return end
 	if state.cast_lock_until == p.deadline then state.cast_lock_until = p.prior end
+	if tc.veil_echo and tc.veil_echo.v==p.ab and tc.veil_echo.serial==p.serial then
+		tc.veil_echo,tc.veil_retry=nil,now+0.45
+	end
 	if not p.interrupted then
 		local d=tc.dance
 		if d and not d.pre and not d.confirmed and d.ab==p.ab and d.at==p.at then tc.dance=nil end
@@ -5551,7 +5582,7 @@ function H.issue_move(me, pos, now, why, directional)
 	if H.native_attack_only(now) then return false end
 	if not me or not pos then return false end
 	local tc, ord, mode = state.tick_cache, state.orders, state.active_mode
-	local chase = why == "orb_move" or why == "banish_pos"
+	local chase = why == "orb_move" or why == "banish_pos" or why == "veil_approach"
 	local path = tc.walk
 	if chase and path and not next(state.dodge_linear) and path.tag == why and path.owner == me and path.serial == ord.serial and path.mode == mode
 		and path.press == state.press_seq and path.focus == state.target and now >= path.sent
@@ -6737,6 +6768,7 @@ function H.on_prepare_unit_orders(data)
 	if queued or is_move or is_stop or is_cast or H.order_takes_control(o,uo) then
 		local tc=state.tick_cache
 		tc.pending_hook,tc.hook_measure,tc.d_sample_at=nil,nil,nil
+		tc.veil_echo=nil
 		if tc.combo_echo and not tc.combo_echo.cool then tc.combo_echo.cool=now+0.25 end
 		if tc.combo_swap and not tc.combo_swap.cool then tc.combo_swap=nil end
 	end
@@ -12018,6 +12050,7 @@ do
 		end
 		if veil and H.count_unmarked_in_radius(me,H.positive_special(state.ab.veil,"blast_radius",1500)-48,3,enemy,now) >= 3
 			and not needs_bkb(me,enemy,own,info,dist,now) then
+			if H.start_veil_echo(me,enemy,own,info,dist,now,true) then return true end
 			return H.try_cast_ravens_veil(me,enemy,info,own,mana,now,false)
 		end
 		return false
@@ -12610,6 +12643,314 @@ do
 		if cfg.debug_trace then H.trace("finish", enemy, "SKIP", outside <= horizon and "ally_save" or (r.name or "no_window"), now) end
 		return false
 	end
+
+	local function veil_target(u, info)
+		return not (info.invuln or info.untargetable or info.no_damage or info.ethereal or info.out_of_game
+			or info.aeon or info.borrowed or info.blade_mail or info.debuff_immune
+			or NPC.HasState(u, Enum.ModifierState.MODIFIER_STATE_ATTACK_IMMUNE))
+	end
+
+	local function veil_allowed(me, enemy, own, info, now)
+		local ab, tc = state.ab, state.tick_cache
+		local broken = Enum.ModifierState.MODIFIER_STATE_PASSIVES_DISABLED
+		return cfg.veil_echo and cfg.ravens_veil_mode == 0 and state.active_mode == "COMBO"
+			and not state.locked_slot and H.spend_mode(enemy) == 1
+			and not (state.blink_intent or state.tp_contact or tc.dance or tc.manual_echo or tc.manual_cast
+				or own.silenced or own.disarmed or own.rooted or own.coiled or own.ruptured or own.silver_edge_ready
+				or info.is_channeling or info.is_tp or (broken and NPC.HasState(me, broken)))
+			and own.hp_pct > math.max(cfg.raptor_heal_hp or 45, cfg.save_hp_pct or 28)
+			and now >= (state.attack_swing_until or 0) and now >= (state.pending_atk_until or 0)
+			and now >= (state.save_active_until or 0) and now >= (state.dodge_save_grace_until or 0)
+			and ab.parry and Entity.IsAbility(ab.parry) and (Ability.GetLevel(ab.parry) or 0) > 0
+			and ab.switch and Entity.IsAbility(ab.switch) and H.ab_enabled_in_ui("kez_ravens_veil")
+			and H.ab_enabled_in_ui("kez_echo_slash") and H.ab_off_cd(ab.echo, own.mana)
+			and veil_target(enemy, info)
+	end
+
+	local function veil_step(me, own, now, mx, my, z, dx, dy, len, limit)
+		local dist = math.sqrt(dx*dx + dy*dy)
+		if dist <= len - 30 then return 0 end
+		local gap = dist - len + 65
+		if gap > limit or not cfg.orbwalk or own.is_revealed or not GridNav or not GridNav.IsTraversable
+			or not GridNav.IsTraversableFromTo then return end
+		local goal = Vector(mx + dx * gap/dist, my + dy * gap/dist, z)
+		if GridNav.IsTraversable(goal) and GridNav.IsTraversableFromTo(Vector(mx,my,z),goal,false)
+			and not H.is_segment_in_danger_zone(me, mx, my, goal.x, goal.y, now, 24) then
+			return gap, goal
+		end
+	end
+
+	local function veil_line(me, enemy, own, now, x, y, z, focus, delay, plan)
+		local planning = not plan
+		local q = state.ab.echo
+		local reach = H.positive_special(q,"katana_distance",800) - 30
+		local width = H.positive_special(q,"katana_radius",200) - 22
+		local dx, dy = focus.x-x, focus.y-y
+		local dist = math.sqrt(dx*dx+dy*dy)
+		if dist < 1 or dist > reach or width <= 0 then return end
+		local pool = { {x=dx, y=dy} }
+		local team = Entity.GetTeamNum(me)
+		local units = Heroes.InRadius(Vector(x,y,z),reach+350,team,Enum.TeamType.TEAM_ENEMY,true,true)
+		local meepo = {}
+		if NPC.GetUnitName(enemy) == "npc_dota_hero_meepo" then meepo[Hero.GetPlayerID(enemy) or -1] = true end
+		for i=1,units and #units or 0 do
+			local u = units[i]
+			if u ~= enemy and H.is_valid_enemy_hero(u,team,false) then
+				local id = NPC.GetUnitName(u)=="npc_dota_hero_meepo" and (Hero.GetPlayerID(u) or -1)
+				local pos = not meepo[id] and H.predict_pos(u,delay,now)
+				if pos and H.dist2d_xy(x,y,pos.x,pos.y) <= reach then
+					local other = H.inspect_enemy(me,u,now)
+					if veil_target(u,other) then
+						local pending = false
+						if not planning and not other.has_mark and plan.group and plan.group[u] then
+							pending = now < H.toss_contact(plan.x,plan.y,u,now,plan.launch,plan.speed,other.immobile_rem or 0)+0.075
+						end
+						if (planning and not other.has_mark) or pending or (not planning and (other.own_mark_rem or 0)>delay+0.04) then
+							if id then meepo[id] = true end
+							pool[#pool+1] = {x=pos.x-x, y=pos.y-y, unit=u, pending=pending}
+						end
+					end
+				end
+			end
+		end
+		local best, hits, margin, aligned, incoming = nil, 0, -1, false, false
+		local function score(ax,ay,current)
+			local norm = math.sqrt(ax*ax+ay*ay)
+			if not (norm>0.01 and norm<math.huge) then return end
+			ax,ay = ax/norm,ay/norm
+			if dx*ax+dy*ay < dist*0.70 then return end
+			local count, slack = 0, width
+			for i=1,#pool do
+				local p = pool[i]
+				local edge = width-math.abs(p.y*ax-p.x*ay)
+				if edge >= 0 and p.x*ax+p.y*ay >= 0 then
+					if p.pending then incoming=true
+					else count,slack = count+1,math.min(slack,edge) end
+				elseif i==1 then return end
+			end
+			if count>hits or (count==hits and not aligned and slack>margin) then
+				best,hits,margin,aligned = {x=ax,y=ay},count,slack,current
+			end
+		end
+		local rot = Entity.GetRotation(me)
+		local fwd = rot and rot:GetForward()
+		if fwd then score(fwd.x,fwd.y,true) end
+		score(dx,dy,false)
+		for i=1,#pool-1 do
+			for j=i+1,#pool do
+				score(pool[i].x+pool[j].x,pool[i].y+pool[j].y,false)
+			end
+		end
+		if not best then return end
+		if planning and not aligned then
+			if not GridNav or not GridNav.IsTraversable or not GridNav.IsTraversableFromTo then return end
+			local tip = Vector(x+best.x*18,y+best.y*18,z)
+			if not GridNav.IsTraversable(tip) or not GridNav.IsTraversableFromTo(Vector(x,y,z),tip,false) then return end
+		end
+		local dash = H.positive_special(q,"travel_distance",250)
+		if H.is_segment_in_danger_zone(me,x,y,x+best.x*dash,y+best.y*dash,now,24,"echo")
+			or (cfg.bm_safe and H.echo_line_blocked(me,own,q,now,x,y,best.x,best.y,delay)) then return end
+		local chk = {safe=true,in_range=true,aligned=aligned,turn_pos=Vector(x+best.x*90,y+best.y*90,z)}
+		if not H.combo_echo_viable(enemy,own,chk,now) then return end
+		local group
+		if planning and hits>1 then
+			group = {}
+			for i=2,#pool do
+				local p = pool[i]
+				if p.x*best.x+p.y*best.y>=0 and math.abs(p.y*best.x-p.x*best.y)<=width then group[p.unit]=true end
+			end
+		end
+		return chk,hits,group,incoming
+	end
+
+	local function veil_finishes(me, enemy, own, info, dist, now, eta)
+		if type(NPC.IsKillable)=="function" and not NPC.IsKillable(enemy) then return false end
+		local q, toss = state.ab.echo, state.ab.toss
+		local mult, barrier = H.physical_floor_mult(enemy), H.physical_barrier(enemy)
+		local hp = H.finish_hp(enemy,eta)+barrier
+		local slash = H.echo_hit_floor(me,enemy,q,mult)
+		if hp <= slash or slash <= 0 then return false end
+		local level = math.min(4,math.max(1,Ability.GetLevel(q) or 1))
+		local base = H.positive_special(q,"echo_base_damage",10+30*level)
+		local marked = slash + math.max(0,slash-base*mult)*(H.mark_crit_factor(me)-1)
+		if hp > marked then return false end
+		if toss_available(me,enemy,info,own,dist,now) and H.toss_damage(toss)*mult >= hp then return false end
+		local horizon = eta+0.07
+		local r = response(enemy,info,horizon,own,dist)
+		local rescue,_,interrupt = support_window(me,enemy,own,horizon,now,r)
+		local stop = math.min(r.hit,rescue,interrupt)
+		if stop <= eta+0.05 or marked < health_at(r,enemy,eta,true)+barrier then return false end
+		return not H.spare_r_for_attacks(me,enemy,info,own,dist,now,eta,mult,barrier,r,stop)
+	end
+
+	local function veil_plan(me, enemy, own, info, dist, now, group_only)
+		local ab, ping = state.ab, H.get_ping()
+		local v, q, sw = ab.veil, ab.echo, ab.switch
+		if own.invis or info.has_mark or not H.ab_off_cd(v,own.mana)
+			or not H.ab_off_cd(q,own.mana-(Ability.GetManaCost(v) or 0))
+			or now < (state.orders.sent[v] or 0) or now < (state.orders.sent[q] or 0)
+			or state.expected_stance or not state.stance_observed then return end
+		local from_kat = state.stance_observed=="katana"
+		local cp = math.max(0.01,Ability.GetCastPoint(v,true) or 0.30)
+		local speed = H.positive_special(v,"blast_speed",1500)
+		local range = H.positive_special(v,"blast_radius",1500)-48
+		local len = H.positive_special(q,"katana_distance",800)
+		local limit = math.min(210, math.max(0,NPC.GetMoveSpeed(me) or 0)*0.60)
+		if dist>math.min(range,len+limit) or state.reset_probe then return end
+		local mx,my,z = H.unit_xy(me)
+		if not mx then return end
+		local setup = from_kat and (ping+0.06) or 0
+		local launch = now+setup+ping+cp
+		local flight = H.toss_contact(mx,my,enemy,now,launch,speed,info.immobile_rem or 0)-launch
+		if flight*speed>range then return end
+		local reset = own.has_scepter and cfg.aghs_cycle and (from_kat or H.pair_window(v,own.aghs_win,own.aghs_win_rem))
+		local cooldown = Ability.GetCooldown(sw) or 0
+		if from_kat then
+			if H.switch_pending(now) or not H.ab_ready(sw,0,now) or not H.ab_ready(q,own.mana,now) then return end
+			cooldown = type(Ability.GetCooldownLength)=="function" and Ability.GetCooldownLength(sw) or 0
+			if not reset and cooldown<=0 then return end
+		elseif not H.ab_ready(v,own.mana,now) then return end
+		local wave = ping+cp+flight
+		if not reset and cooldown>wave+0.08 then return end
+		if H.silence_before_escape(me,enemy,info,dist) or needs_bkb(me,enemy,own,info,dist,now)
+			or (cfg.raptor_mode==1 and dist<=H.raptor_radius(me) and H.ab_enabled_in_ui("kez_raptor_dance")
+			and H.ab_off_cd(ab.raptor,own.mana)) then return end
+		local change = ping + (H.reaction_time("to_katana") or 0.065)
+		local ready = math.max(wave+0.04,math.max(ping+cp+0.05,reset and 0 or cooldown)+change)
+		local eta = setup+ready+ping+H.face_time(me,enemy)+(Ability.GetCastPoint(q,true) or 0.20)+0.10
+		local focus = H.predict_pos(enemy,eta,now)
+		if not focus then return end
+		local gap,goal = veil_step(me,own,now,mx,my,z,focus.x-mx,focus.y-my,len,limit)
+		if not gap then return end
+		if goal then
+			local walk = gap/math.max(1,NPC.GetMoveSpeed(me) or 0)
+			eta = eta+math.max(0,walk-flight+ping)
+			focus = H.predict_pos(enemy,eta,now)
+			if not focus then return end
+			mx,my = goal.x,goal.y
+		end
+		local chk,n,group = veil_line(me,enemy,own,now,mx,my,z,focus,eta)
+		if not chk then return end
+		local need = cfg.ravens_veil_min_enemies or 1
+		if n < need and H.count_unmarked_in_radius(me,range,need,enemy,now)<need then return end
+		if n<2 and (group_only or not veil_finishes(me,enemy,own,info,dist,now,eta)) then return end
+		return {owner=me, target=enemy, press=state.press_seq, v=v, q=q, sw=sw, count=n, group=group,
+			limit=limit, wave=wave, cp=cp, start=now, deadline=now+eta+0.52}
+	end
+
+	local function veil_send(me, enemy, p, now)
+		local x,y = H.unit_xy(me)
+		if not x or not H.issue_cast_no_target(me,p.v,now,false,"veil_echo") then return false end
+		local ping = H.get_ping()
+		p.x,p.y,p.serial = x,y,state.orders.serial
+		p.confirm_by = now+p.cp+ping+0.20
+		p.mark_by = now+p.wave+0.20
+		p.launch,p.speed = now+p.cp+ping,H.positive_special(p.v,"blast_speed",1500)
+		state.tick_cache.veil_echo = p
+		if cfg.debug_trace then H.trace("veil_echo",enemy,"PLAN",p.count>1 and "group_"..p.count or "first_crit",now) end
+		return true
+	end
+
+	function H.start_veil_echo(me,enemy,own,info,dist,now,group_only)
+		local tc = state.tick_cache
+		if not cfg.veil_echo or tc.veil_echo or (not group_only and state.first_move_done)
+			or (not state.first_move_done and cfg.first_stance==1)
+			or (tc.veil_retry and now<tc.veil_retry) or not H.ab_off_cd(state.ab.veil,own.mana)
+			or not veil_allowed(me,enemy,own,info,now) then return false end
+		tc.veil_retry = now+0.12
+		local p = veil_plan(me,enemy,own,info,dist,now,group_only)
+		if not p then return false end
+		if state.stance_observed=="sai" then return veil_send(me,enemy,p,now) end
+		if H.combat_stance(me,"sai",now)~="swapped" then return false end
+		p.serial,p.group_only,p.deadline = state.orders.serial,group_only,now+H.get_ping()+0.26
+		tc.veil_echo = p
+		return true
+	end
+
+	local function veil_drop(p, now, reason)
+		local tc = state.tick_cache
+		tc.veil_echo,tc.veil_retry = nil,now+0.45
+		if cfg.debug_trace then H.defense_log(now,"YIELD","veil_echo",reason,now-p.start) end
+		return false
+	end
+
+	function H.tick_veil_echo(me,enemy,own,info,dist,now)
+		local tc,ab,ord = state.tick_cache,state.ab,state.orders
+		local p = tc.veil_echo
+		if not p then return false end
+		if p.target~=enemy or p.press~=state.press_seq or p.owner~=me or p.serial~=ord.serial
+			or p.q~=ab.echo or p.v~=ab.veil or p.sw~=ab.switch or now<p.start or now>=p.deadline
+			or not Entity.IsAbility(p.v) or not veil_allowed(me,enemy,own,info,now) then
+			return veil_drop(p,now,"interrupted")
+		end
+		if not p.confirm_by then
+			if state.expected_stance or H.waiting_for_window(now) then return true end
+			if state.stance_observed=="sai" then
+				local next_plan = veil_plan(me,enemy,own,info,dist,now,p.group_only)
+				if next_plan and veil_send(me,enemy,next_plan,now) then return true end
+			end
+			return veil_drop(p,now,"setup_changed")
+		end
+		local rem = info.own_mark_rem or 0
+		local hidden = NPC.HasModifier(me,"modifier_kez_ravens_veil_invis")
+		if not p.confirmed then
+			if (Ability.GetCooldown(p.v) or 0)<=0.05 and not hidden and rem<=0 then
+				if now<p.confirm_by then return true end
+				return veil_drop(p,now,"no_cast")
+			end
+			p.confirmed=true
+		end
+		if rem>0 then p.marked=true
+		elseif p.marked or now>=p.mark_by then return veil_drop(p,now,p.marked and "lost_mark" or "no_mark") end
+		local ping = H.get_ping()
+		if p.sent_d and state.stance_observed~="katana" then
+			if now<p.sent_d+ping+0.18 then return true end
+			return veil_drop(p,now,"no_katana")
+		end
+		if state.stance_observed=="sai" and H.ab_ready(p.sw,0,now) and not H.switch_pending(now) then
+			if H.combat_stance(me,"katana",now)~="swapped" then return veil_drop(p,now,"switch_blocked") end
+			p.serial,p.sent_d=ord.serial,now
+			return true
+		end
+		local x,y,z = H.unit_xy(me)
+		if not x or dist>H.positive_special(p.q,"katana_distance",800)+p.limit then return veil_drop(p,now,"out_of_reach") end
+		local delay = ping+(Ability.GetCastPoint(p.q,true) or 0.20)+0.10
+		local focus = H.predict_pos(enemy,delay,now)
+		if not focus or (rem>0 and rem<=delay+0.04) then return veil_drop(p,now,"late") end
+		local len = H.positive_special(p.q,"katana_distance",800)
+		local left = p.limit-H.dist2d_xy(p.x,p.y,x,y)
+		local step,goal = veil_step(me,own,now,x,y,z,focus.x-x,focus.y-y,len,left)
+		if not step then return veil_drop(p,now,"out_of_reach") end
+		if goal then
+			if not hidden or own.is_revealed then return veil_drop(p,now,"no_cover") end
+			if p.walk_at then
+				if now-p.walk_at < 0.15 then return true end
+				if NPC.IsRunning(me) and H.dist2d_xy(goal.x,goal.y,p.walk_x,p.walk_y)<40 then return true end
+				if p.retried_walk then return veil_drop(p,now,"walk_stalled") end
+				p.retried_walk = true
+			end
+			if not H.issue_move(me,goal,now,"veil_approach") then return veil_drop(p,now,"walk_failed") end
+			p.serial,p.walk_at,p.walk_x,p.walk_y=ord.serial,now,goal.x,goal.y
+			return true
+		end
+		if state.stance_observed~="katana" or state.expected_stance then
+			if now<p.mark_by and (state.reset_probe or H.switch_pending(now) or (Ability.GetCooldown(p.sw) or 0)<=p.mark_by-now) then return true end
+			return veil_drop(p,now,"switch_cd")
+		end
+		if not p.marked then return true end
+		if H.waiting_for_window(now) and own.has_scepter and cfg.aghs_cycle then return true end
+		if not H.ab_ready(p.q,own.mana,now) then return veil_drop(p,now,"no_q") end
+		local chk,n,_,incoming = veil_line(me,enemy,own,now,x,y,z,focus,delay,p)
+		if not chk then return veil_drop(p,now,"no_line") end
+		if n<2 and incoming and rem>delay+0.15 and now+delay<p.deadline then return true end
+		if not chk.aligned then
+			if not H.turn_combo_echo(me,enemy,own,chk,now) then return veil_drop(p,now,"turn_failed") end
+			p.serial=ord.serial
+			return true
+		end
+		tc.combo_echo,tc.veil_echo=nil,nil
+		return H.issue_cast_no_target(me,p.q,now,false,n>1 and "veil_echo_group_"..n or "veil_echo_focus")
+	end
 end
 
 function H.try_silver_break(me, enemy, own, info, now, dist, custom)
@@ -12810,10 +13151,8 @@ function H.tick_combo(me, now)
 		return
 	end
 	local enemy = H.acquire_target(me, now)
-	if not enemy then
-		return
-	end
-	if H.no_vision(enemy) then
+	if not enemy or H.no_vision(enemy) then
+		state.tick_cache.veil_echo=nil
 		return
 	end
 	local enemy_info = H.inspect_enemy(me, enemy, now)
@@ -12829,6 +13168,7 @@ function H.tick_combo(me, now)
 		return
 	end
 	if state.tick_cache.contact_at==now then
+		state.tick_cache.veil_echo=nil
 		if cfg.orbwalk and not self_info.disarmed and not enemy_info.invuln and not enemy_info.untargetable
 			and not enemy_info.out_of_game and not enemy_info.ethereal and not enemy_info.borrowed and not enemy_info.blade_mail
 			and now>=(state.attack_ready_at or 0) and now>=(state.attack_swing_until or 0) and now>=(state.pending_atk_until or 0)
@@ -12839,11 +13179,14 @@ function H.tick_combo(me, now)
 		return
 	end
 	if H.native_attack_only(now) then
+		state.tick_cache.veil_echo=nil
 		if not enemy_info.borrowed and not enemy_info.no_damage and not enemy_info.invuln
 			and not enemy_info.out_of_game and not enemy_info.untargetable and not enemy_info.ethereal
 			and dist<=H.ordinary_reach(me,self_info,enemy) then H.tick_orbwalk(me,enemy,self_info,now) end
 		return
 	end
+	if state.tick_cache.veil_echo and (enemy_info.invuln or enemy_info.out_of_game or enemy_info.untargetable
+		or enemy_info.is_channeling or enemy_info.is_tp or enemy_info.banish_rem>0) then state.tick_cache.veil_echo=nil end
 	if H.try_silver_break(me, enemy, self_info, enemy_info, now, dist) then return end
 
 	if enemy_info.banish_rem > 0 and not enemy_info.moving_banish and cfg.eul_timing then
@@ -12864,6 +13207,7 @@ function H.tick_combo(me, now)
 
 	local exec_info = H.calc_katana_execute(me, enemy, enemy_info)
 	if state.tp_contact and H.tp_pending(me, enemy, enemy_info, now) then return end
+	if state.tick_cache.veil_echo and H.tick_veil_echo(me,enemy,self_info,enemy_info,dist,now) then return end
 	if H.try_priority_r(me, enemy, enemy_info, self_info, dist, mana, now, "urgent", exec_info) then return end
 	if H.try_finish(me, enemy, enemy_info, self_info, exec_info, dist, now) then return end
 	if cfg.katana_execute and exec_info.lethal and dist <= kat_e_rng then
@@ -12886,6 +13230,7 @@ function H.tick_combo(me, now)
 		return
 	end
 	if dist<=kat_e_rng and exec_info.stacks>0 and H.try_pre_dispel_e(me,enemy,enemy_info,self_info,exec_info,dist,now) then return end
+	if H.start_veil_echo(me,enemy,self_info,enemy_info,dist,now,false) then return end
 	if enemy_info.linken and H.try_break_linken(me, enemy, enemy_info, mana, now) then
 		return
 	end
@@ -14126,6 +14471,7 @@ function H.cfg_schema()
 		{ k = "rdm", w = "dance_move", t = "i", def = 0, min = 0, max = 3 },
 		{ k = "vm", w = "ravens_veil_mode", t = "i", def = 0, min = 0, max = 2 },
 		{ k = "vme", w = "ravens_veil_min_enemies", t = "i", def = 1, min = 1, max = 5 },
+		{ k = "veq", w = "veil_echo", t = "b", def = true },
 		{ k = "csc", w = "claw_save_for_chase", t = "b", def = true },
 		{ k = "ef", w = "escape_fallback", t = "b", def = true },
 		{ k = "eb", w = "escape_boost", t = "b", def = true },
@@ -25029,6 +25375,8 @@ function H.log_combo_wait(me,now)
 	elseif tc.target_blocked then reason="target_unavailable"
 	elseif state.expected_stance or state.stance=="unknown" then reason="swap"
 	elseif tc.combo_echo and not tc.combo_echo.cool and now<=tc.combo_echo.deadline then reason="combo_Q_turn"
+	elseif tc.veil_echo and now<tc.veil_echo.deadline then
+		reason=not tc.veil_echo.confirm_by and "veil_setup" or not tc.veil_echo.marked and "veil_wave" or "veil_line"
 	elseif tc.combo_swap and tc.combo_swap.cool and now<tc.combo_swap.cool then reason="swap_recovery"
 	elseif now<(state.attack_swing_until or 0) or now<(state.pending_atk_until or 0) then reason="attack_swing"
 	elseif now<(state.attack_ready_at or 0) then reason="attack_recovery"
@@ -25182,6 +25530,7 @@ function script.OnUpdate()
 	end
 	if state.active_mode~=mode then
 		state.tick_cache.combo_echo,state.tick_cache.combo_swap,state.tick_cache.target_blocked=nil,nil,nil
+		state.tick_cache.veil_echo=nil
 	end
 	state.active_mode = mode
 	if mode~="COMBO" and (state.tick_cache.dance or state.tick_cache.dance_pin) then H.drop_dance() end
@@ -25260,7 +25609,10 @@ function script.OnUpdate()
 
 	local before = state.orders.serial
 	if H.tick_auto_dodge(me, now) or H.tick_auto_parry(me, mode == "COMBO", now) or H.tick_auto_save(me, now) then
-		if state.tick_cache.manual_echo and state.orders.serial~=before then H.drop_manual_echo(now,"defense_order") end
+		if state.orders.serial~=before then
+			state.tick_cache.veil_echo=nil
+			if state.tick_cache.manual_echo then H.drop_manual_echo(now,"defense_order") end
+		end
 		if mode == "COMBO" then H.capture_defense_step(me, now, before) end
 		return
 	end

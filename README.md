@@ -4,7 +4,7 @@ Better Kez (Kez Pro, патч 7.42) для Umbrella (Dota 2): адаптивно
 
 Better Kez (Kez Pro, Patch 7.42) for Umbrella Dota 2: adaptive silence-resilient combo with lethal/save economy, Scepter 3s discipline and Shard Blink behind, smart Raptor Dance (with strike repositioning) and Raven's Veil, 4-slot Combo Builder and full config profiles, per-draft defenses (with Rubick and Morphling support), Attack Parry and Auto-Dodge (including Spirit Breaker, Grimstroke, Techies, Earthshaker, Viper, Huskar, Gyro, Glimpse, X, Tornado, Supernova and Wheel) with built-in Dodger controls, Tree Escape, 18 active neutrals, inventory badges, and 6-source auto-updater. Early open beta: expect bugs in live matches.
 
-Latest Version: **v1.1.8** (`1185148` bytes, SHA-256 `747644C7395D`)
+Latest Version: **v1.1.9** (`1207227` bytes, SHA-256 `FF96A72A7388`)
 
 ---
 
@@ -28,16 +28,18 @@ Latest Version: **v1.1.8** (`1185148` bytes, SHA-256 `747644C7395D`)
 
 ---
 
-## What's New in v1.1.8 / Что нового в v1.1.8
+## What's New in v1.1.9 / Что нового в v1.1.9
 
 ### Русский
-- Парирование (E) в комбо: в шестерёнке Парирование (E) добавлен переключатель Выход после блока в комбо (включён по умолчанию). При зажатой клавише комбо Кез быстрее выходит из собственного автопарирования после успешного блока, если не летит следующий опасный удар. Ручное парирование и явные шаги E в слотах остаются под вашим контролем.
-- Защита вне комбо и быстрая атака в комбо: новый переключатель работает отдельно от общей Мгновенной отмены парирования. Чтобы сохранять защиту при ручной игре, но сразу переходить в атаку после блока во время комбо, выключите Мгновенную отмену парирования и оставьте Выход после блока в комбо включённым.
-- Проверка дальности урона для ручной Echo Slash (Q): в шестерёнке Ручного Q катаны по курсору добавлен переключатель Проверять дальность урона (выключен по умолчанию, чтобы сохранить привычное дальнее наведение). При включении Кез проверяет достижимость точки курсора по дальности и ширине удара до доворота и перед кастом, не тратя Q на слишком далёкую точку.
-- Совместимость: обе новые настройки сохраняются в конфигах, а все прежние профили, слоты и ваши бинды остаются без изменений.
+- Новая связка через Raven's Veil и Echo Slash (Q): в режиме Авто с адаптивным расходом и умной ультой саев Кез может начинать комбо с Raven's Veil, переключения стойки и удара Echo Slash по метке.
+- Добивание с критом и игра по нескольким целям: на одиночную цель связка включается, когда усиленный меткой первый удар Q позволяет добить врага там, где обычной Q не хватает. В драке Кез подбирает линию через основную цель и хотя бы ещё одного героя, чтобы реализовать несколько меток с возможностью оглушения.
+- Точный расчёт и подготовка: перед запуском учитываются мана, перезарядки, броня, барьеры, регенерация, вражеские сейвы, отражение урона, опасные зоны, приоритет лечения и доступность смены стойки (с Аганимом и без него). Перед применением Q скрипт дожидается фактического наложения своей метки, а при включённом орбволке может сделать короткий шаг в невидимости для сближения.
+- Новая настройка и приоритеты: в Настройках комбо -> Способности Кеза -> Raven's Veil -> шестерёнка добавлен переключатель Q катаны по меткам (включён по умолчанию). Экстренная защита, срочный контроль, ручная Q, пользовательские слоты и ручные приказы игрока сохраняют приоритет, а отключение опции оставляет обычную логику Raven's Veil.
+- Совместимость: обновлены русская и английская инструкции, новая настройка сохраняется в конфигах, а все ваши профили, слоты и бинды остаются без изменений.
 
 ### English
-- Parry exit during combo: added Exit after block in combo under the Attack Parry (E) gear (enabled by default). While holding combo, Kez exits his own auto-parry faster after a confirmed block unless another dangerous follow-up hit is incoming. Manual parries and explicit E steps in custom slots remain under your control.
-- Guard outside combo, fast attack in combo: this setting works independently from Instant Parry Cancel. To stay guarded during manual play while immediately resuming attacks after a block in combo, turn Instant Parry Cancel off and leave Exit after block in combo on.
-- Damage range check for manual Echo Slash (Q): added Check damage range under the Manual Katana Q to cursor gear (off by default to preserve distant directional aiming). When enabled, Kez checks cursor reach and slash width before turning and before casting so Q is not spent on an unreachable point.
-- Compatibility: both new options are saved in configs, while all existing profiles, custom slots and keybinds remain unchanged.
+- New Raven's Veil into Echo Slash (Q) opener: in Auto mode with Adaptive spending and Smart Raven's Veil, Kez can open with Raven's Veil, switch stance and follow up with a marked Echo Slash.
+- Marked crit finishes and multi-target lines: against a single target, Kez uses the opener when the marked first slash can secure a kill that an unmarked Q would miss. In group fights, he looks for a line through the selected target and at least one more hero to trigger multiple marks for potential multi-target stuns.
+- Careful checks and setup: evaluates mana, cooldowns, armor, barriers, regeneration, enemy saves, damage reflection, danger zones, healing priority and stance-switch availability (with or without Scepter). Kez waits for his own mark to appear before casting Q, and with Orbwalk enabled can take a short invisible step to close into range.
+- New toggle and priority rules: added Katana Q on Veil marks under Combo Settings -> Kez Abilities -> Raven's Veil -> gear (enabled by default). Emergency defenses, urgent disables, manual Q, custom slots and manual player orders keep priority, and turning the option off preserves regular Raven's Veil behavior.
+- Compatibility: updated Russian and English guides, saved the new toggle in configs, and kept all existing profiles, custom slots and keybinds unchanged.
