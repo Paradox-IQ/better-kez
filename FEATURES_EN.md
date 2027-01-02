@@ -1,8 +1,8 @@
-# Kez Pro 1.1.6 · Player guide
+# Kez Pro 1.1.7 · Player guide
 
 [Русский](FEATURES.md) · English
 
-This guide covers **v1.1.6**. Reload Lua in Umbrella after replacing the script.
+This guide covers **v1.1.7**. Reload Lua in Umbrella after replacing the script.
 
 **Upgrading from 1.1.0** removes the triple-stack bind and the experimental head-on Tornado hook. Hook Spirit Breaker and Side hook vs Tornado have independent switches. Neither inherits the old Invoker setting.
 
@@ -14,6 +14,8 @@ This guide covers **v1.1.6**. Reload Lua in Umbrella after replacing the script.
 4. Optionally bind **Tree Escape**. Manual Echo Slash uses your regular Dota key.
 
 Under target selection, **Adaptive** keeps the chosen enemy and looks near your cursor for a replacement if the target is lost or very far away. **Hold** stays on one target for the entire press. **Cursor** follows your aim.
+
+In Auto with Adaptive targeting, point at another available enemy if the current visible target has been unavailable for 0.55 s. The new target must be within 160 units of your cursor. This preserves Eul timing, TP handling and the return to your original target after R.
 
 ## When Kez is silenced
 
@@ -104,6 +106,8 @@ After the strikes, Kez resumes the original target if it is alive, visible and w
 
 **Combo Settings -> Kez Abilities -> Manual Katana Q to cursor** is on by default. Open the gear to set **Turn time limit** from 450 to 1000 ms. By default Kez has up to one second from the key press. He casts as soon as he faces the clicked point. If the turn stalls, he may make up to two short corrections within the original travel limit. Stop or another order cancels the turn. Shift queues stay under game control. Keep the equivalent built-in Kez setting off. Look for `manual_Q` in the combat trace.
 
+The same gear includes **Facing tolerance** from 2 to 12°, with 10° as the default. Lower values favor precision. A wider angle can release Q sooner after turning if the slash is wide enough. Auto, slot and escape turns are limited to two attempts. If the turn fails, Auto can use another action. A flexible slot may skip the step while a strict slot keeps your order and shows a reason.
+
 Check individual switches under **Dodge, Parry & Save**.
 
 - **Attack Parry (E)** checks turn time, stance change, cooldown and mana before reserving a parry against Phantom Assassin’s dagger. If the parry fails to start and the projectile is still approaching, an item may be available as a fallback. Against Stifling Dagger, Kez allows up to four ticks for confirmation when there is still time for a retry.
@@ -145,6 +149,8 @@ Dodge switches are independent of combos and HP saves. Budget the full cost of R
 ## Reporting a problem
 
 Enable **Debug Combat Trace** in the **Main Settings -> Enable** gear before reproducing the issue. Find `[KezPro]` entries in the relevant session of `debug.log`. `TRACK` records a projectile, `PLAN` explains the choice, `ORDER` is a Kez Pro order, `OBSERVED` records an observed command and `EFFECT` indicates an observed effect. Compare with HP and video timing. Disable tracing afterwards.
+
+If combo pauses while held, look for `WAIT combo` and check elapsed time, target, slot and step. `YIELD combo_Q` and `YIELD combo_D` report turns or weapon swaps that yielded control. Recovery between attacks is a normal wait.
 
 `YIELD` shows that Kez Pro deferred based on settings. It cannot confirm what another script cast. `OVERLAP` marks an R effect during the estimated flight of an observed hook or an active pull. `unknown` means order attribution was unavailable. For Spirit Breaker, `shot_dt`, `pull_dt`, `stun_dt` and `R_dt` in `CHECK` are seconds since the W order. A value of -1 means the event was not observed. `hp_low` is the largest observed health drop in that interval, regardless of damage source.
 
